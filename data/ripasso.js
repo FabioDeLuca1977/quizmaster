@@ -674,6 +674,13 @@ window.REVIEW = [
     "color": "#0ea5e9",
     "items": [
       {
+        "id": "inf-binario",
+        "topic": "Numeri binari · conversioni",
+        "title": "🔢 Da decimale a binario e ritorno",
+        "html": "ripasso/informatica-conversioni-binario.html",
+        "pages": "Dalla dispensa del prof: potenze di 2, divisioni successive, la prova. Esercizi guidati della Serie A"
+      },
+      {
         "id": "inf-1",
         "topic": "Modulo A1 · Informatica e computer",
         "title": "Informatica e computer",

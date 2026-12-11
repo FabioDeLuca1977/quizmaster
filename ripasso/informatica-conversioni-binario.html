@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informatica: conversioni binario e decimale</title>
+<style>
+:root { --acc:#7c3aed; --ink:#1b1b1b; --soft:#f1eafe; --hint:#fff6dd; --blue:#1d4ed8; --th:#fffbe6; }
+* { box-sizing:border-box; }
+body { margin:0; background:#ece6f8; color:var(--ink); font:19px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+main { max-width:560px; margin:0 auto; min-height:100svh; padding:12px 16px 90px; }
+.top { display:flex; justify-content:space-between; font-size:14px; color:#555; }
+.progress { height:8px; background:#d9cdf3; border-radius:6px; margin:8px 0 12px; overflow:hidden; }
+.bar { height:100%; width:0; background:var(--acc); transition:width .2s; }
+.card { display:none; background:#fff; border-radius:14px; padding:14px 16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.card.on { display:block; }
+.lab { font-size:13px; font-weight:700; color:var(--acc); text-transform:uppercase; letter-spacing:.04em; }
+h1 { font-size:23px; margin:4px 0 10px; }
+.box { background:var(--soft); border-left:5px solid var(--acc); border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th { background:var(--th); border:2px solid #e9c46a; border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th b.t { color:#b45309; font-size:14px; letter-spacing:.04em; }
+.noi { color:var(--blue); }
+details { background:var(--hint); border-radius:8px; padding:6px 10px; margin:6px 0; font-size:17px; }
+summary { cursor:pointer; font-weight:600; }
+ol, ul { padding-left:24px; } li { margin:6px 0; }
+svg { display:block; margin:6px auto; max-width:100%; }
+.nav { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px; justify-content:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:#ece6f8ee; }
+.nav button { font:inherit; font-size:17px; padding:10px 22px; border-radius:12px; border:0; background:var(--acc); color:#fff; min-width:130px; }
+.nav button.sec { background:#d9cdf3; color:#1b1b1b; }
+.pot{border-collapse:collapse;margin:8px 0;font-size:1.05em}.pot th,.pot td{border:1px solid #c4b5fd;padding:4px 7px;text-align:center}.pot th{background:#f3eefe}
+</style>
+</head>
+<body><main>
+<div class="top"><span>💻 Informatica · numeri binari</span><span id="count"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<section class="card">
+<div class="lab">Si parte da una cosa che sai già</div>
+<h1>Il valore dipende dal posto</h1>
+<p>Nel numero <b>333</b> le tre cifre sono uguali, ma valgono in modo diverso: 300, 30 e 3.</p>
+<p>Il prof lo dice così: <b>il valore di una cifra dipende dalla sua posizione</b>. Vale per il sistema decimale e anche per il binario.</p>
+<div class="box"><b>Decimale (base 10):</b> cifre da 0 a 9.<br><b>Binario (base 2):</b> solo 0 e 1.<br>Il numero piccolo in basso dice la base: (13)<sub>10</sub>, (1101)<sub>2</sub>.</div>
+</section>
+
+<section class="card">
+<div class="lab">Lo strumento che serve sempre</div>
+<h1>Le potenze di 2</h1>
+<p>Ogni posto del numero binario vale una <b>potenza di 2</b>. Si parte da destra, dalla posizione 0.</p>
+<table class="pot">
+<tr><th>posizione</th><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th>vale</th><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+</table>
+<table class="pot">
+<tr><th>posizione</th><td>8</td><td>7</td><td>6</td><td>5</td></tr>
+<tr><th>vale</th><td>256</td><td>128</td><td>64</td><td>32</td></tr>
+</table>
+<p>La dispensa arriva fino alla posizione 13: 512, 1024, 2048, 4096, 8192.</p>
+<p class="noi">👉 Ogni valore è il doppio di quello alla sua destra. Così la tabella la puoi rifare da solo.</p>
+</section>
+
+<section class="card">
+<div class="lab">Da binario a decimale · i passi del prof</div>
+<h1>Somma delle potenze di 2</h1>
+<ol>
+<li>Numera le posizioni <b>da destra verso sinistra</b>, partendo da <b>0</b>.</li>
+<li>Moltiplica ogni cifra per <b>2 elevato alla sua posizione</b>.</li>
+<li><b>Somma</b> tutti i prodotti.</li>
+</ol>
+<p><b>Esempio della dispensa:</b> (1101)<sub>2</sub></p>
+<table class="pot">
+<tr><th>cifra</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th>posizione</th><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th>valore</th><td>8</td><td>4</td><td>0</td><td>1</td></tr>
+</table>
+<p>1 + 0 + 4 + 8 = <b>(13)<sub>10</sub></b></p>
+<p class="noi">👉 In pratica: sommi i valori dei posti dove c'è un 1. Dove c'è 0, non aggiungi niente.</p>
+</section>
+
+<section class="card">
+<div class="lab">Prova tu · Serie A, esercizio 4</div>
+<h1>(101111)<sub>2</sub> = ( ? )<sub>10</sub></h1>
+<details><summary>1. Quante cifre ha? Fino a che posizione arrivi?</summary>6 cifre: posizioni da 0 a 5.</details>
+<details><summary>2. Scrivi sotto ogni cifra il suo valore</summary>Da sinistra: 32, 16, 8, 4, 2, 1.</details>
+<details><summary>3. Quali valori sommi?</summary>Quelli sotto un 1. C'è solo uno 0: in posizione 4, quindi il 16 non lo sommi.</details>
+<details><summary>4. Prova</summary>Il numero finisce per 1, quindi il risultato deve essere <b>dispari</b>.</details>
+<p>Poi fai da solo l'esercizio 5, (100001)<sub>2</sub>, e il 6, (110011001)<sub>2</sub>.</p>
+</section>
+
+<section class="card">
+<div class="lab">Da decimale a binario · i passi del prof</div>
+<h1>Divisioni successive per 2</h1>
+<ol>
+<li>Dividi il numero per 2: scrivi <b>quoziente</b> e <b>resto</b> (0 oppure 1).</li>
+<li>Dividi di nuovo per 2 il quoziente.</li>
+<li>Continua <b>finché il quoziente diventa 0</b>.</li>
+<li>Leggi i resti <b>dall'ultimo al primo</b>.</li>
+</ol>
+<p><b>Esempio della dispensa:</b> (13)<sub>10</sub></p>
+<table class="pot">
+<tr><th>divisione</th><th>quoziente</th><th>resto</th></tr>
+<tr><td>13 : 2</td><td>6</td><td>1</td></tr>
+<tr><td>6 : 2</td><td>3</td><td>0</td></tr>
+<tr><td>3 : 2</td><td>1</td><td>1</td></tr>
+<tr><td>1 : 2</td><td>0</td><td>1</td></tr>
+</table>
+<p>Resti letti <b>dal basso verso l'alto ↑</b>: (13)<sub>10</sub> = <b>(1101)<sub>2</sub></b></p>
+</section>
+
+<section class="card">
+<div class="lab">Prova tu · Serie A, esercizio 2</div>
+<h1>(21)<sub>10</sub> = ( ? )<sub>2</sub></h1>
+<details><summary>1. Prima divisione</summary>21 : 2 fa 10, resto 1.</details>
+<details><summary>2. Poi?</summary>Dividi 10 per 2. Scrivi quoziente e resto. Vai avanti così.</details>
+<details><summary>3. Quando ti fermi?</summary>Quando il quoziente è 0. L'ultima divisione è sempre 1 : 2 = 0, resto 1.</details>
+<details><summary>4. Come leggi i resti?</summary>Dal basso verso l'alto. L'errore più comune è leggerli dall'alto.</details>
+<details><summary>5. Prova</summary>Rifai la conversione al contrario, con le potenze di 2: devi ritrovare 21.</details>
+<p>Poi fai da solo l'esercizio 1, (15)<sub>10</sub>, e il 3, (64)<sub>10</sub>.</p>
+</section>
+
+<section class="card">
+<div class="lab">Controlla sempre · dalla dispensa</div>
+<h1>La prova</h1>
+<p>Fai la <b>conversione inversa</b>. Esempio del prof: (26)<sub>10</sub> = (11010)<sub>2</sub>; infatti 0 + 2 + 0 + 8 + 16 = 26. In classe si scrive <b>c.v.d.</b> (come volevasi dimostrare).</p>
+<ul>
+<li>Un binario che <b>finisce per 1</b> è <b>dispari</b>; se finisce per 0 è pari.</li>
+<li>L'errore più comune: leggere i resti <b>dall'alto verso il basso</b>.</li>
+</ul>
+<div class="th"><b class="t">PER LA SERIE B DI LUNEDÌ</b><br>Su foglio protocollo, <b>tutti i passaggi e la prova</b>. Per i numeri lunghi (12 o 14 cifre) ti serve la tabella delle potenze fino a 8192.</div>
+</section>
+
+<section class="card">
+<div class="lab">Fatto!</div>
+<h1>Rispondi a voce, senza guardare</h1>
+<ol>
+<li>Da decimale a binario: che cosa fai e quando ti fermi?</li>
+<li>Da binario a decimale: da che parte inizi a contare le posizioni?</li>
+<li>Come fai la prova?</li>
+</ol>
+</section>
+
+<div class="nav"><button class="sec" id="prev" type="button">← Indietro</button><button id="next" type="button">Avanti →</button></div>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.card')];let i=0;
+const bar=document.getElementById('bar'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(){cards.forEach((c,k)=>c.classList.toggle('on',k===i));bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=(i+1)+' / '+cards.length;prev.disabled=i===0;next.textContent=i===cards.length-1?'Ricomincia':'Avanti →';window.scrollTo(0,0);}
+prev.onclick=()=>{if(i>0){i--;show();}};next.onclick=()=>{i=i===cards.length-1?0:i+1;show();};
+show();
+</script>
+</body></html>
