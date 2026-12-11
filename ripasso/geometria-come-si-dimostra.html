@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geometria: come si fa una dimostrazione</title>
+<style>
+:root { --acc:#7c3aed; --ink:#1b1b1b; --soft:#f1eafe; --hint:#fff6dd; --blue:#1d4ed8; --th:#fffbe6; }
+* { box-sizing:border-box; }
+body { margin:0; background:#ece6f8; color:var(--ink); font:19px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+main { max-width:560px; margin:0 auto; min-height:100svh; padding:12px 16px 90px; }
+.top { display:flex; justify-content:space-between; font-size:14px; color:#555; }
+.progress { height:8px; background:#d9cdf3; border-radius:6px; margin:8px 0 12px; overflow:hidden; }
+.bar { height:100%; width:0; background:var(--acc); transition:width .2s; }
+.card { display:none; background:#fff; border-radius:14px; padding:14px 16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.card.on { display:block; }
+.lab { font-size:13px; font-weight:700; color:var(--acc); text-transform:uppercase; letter-spacing:.04em; }
+h1 { font-size:23px; margin:4px 0 10px; }
+.box { background:var(--soft); border-left:5px solid var(--acc); border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th { background:var(--th); border:2px solid #e9c46a; border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th b.t { color:#b45309; font-size:14px; letter-spacing:.04em; }
+.noi { color:var(--blue); }
+details { background:var(--hint); border-radius:8px; padding:6px 10px; margin:6px 0; font-size:17px; }
+summary { cursor:pointer; font-weight:600; }
+ol, ul { padding-left:24px; } li { margin:6px 0; }
+svg { display:block; margin:6px auto; max-width:100%; }
+.nav { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px; justify-content:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:#ece6f8ee; }
+.nav button { font:inherit; font-size:17px; padding:10px 22px; border-radius:12px; border:0; background:var(--acc); color:#fff; min-width:130px; }
+.nav button.sec { background:#d9cdf3; color:#1b1b1b; }
+</style>
+</head>
+<body><main>
+<div class="top"><span>📐 Geometria · le dimostrazioni</span><span id="count"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<section class="card">
+<div class="lab">Si parte da una cosa che sai già</div>
+<h1>Come si fa una dimostrazione</h1>
+<p>Sai già che <b>gli angoli opposti al vertice sono congruenti</b>. L'hai visto disegnato tante volte.</p>
+<p>Una <b>dimostrazione</b> spiega <b>perché</b> è vero. Parte da quello che sai (l'<b>ipotesi</b>) e arriva a quello che devi provare (la <b>tesi</b>).</p>
+<div class="box">Il libro (p. G19): «è utile scrivere ipotesi e tesi e disegnare la figura prima di affrontare la dimostrazione vera e propria».</div>
+<p>In questa scheda: i passi, due esempi del libro, poi i triangoli.</p>
+</section>
+
+<section class="card">
+<div class="lab">I passi · libro pp. G19 e G33</div>
+<h1>Quattro passi, sempre gli stessi</h1>
+<ol>
+<li><b>Disegna la figura</b>, con le lettere.</li>
+<li><b>Riscrivi l'enunciato</b> nella forma <b>«se…, allora…»</b>.</li>
+<li><b>Scrivi ipotesi e tesi</b> in breve.<br>Ipotesi = quello che viene dopo <b>«se»</b>.<br>Tesi = quello che viene dopo <b>«allora»</b>.</li>
+<li><b>Dimostrazione</b>: un passaggio alla volta, fino alla tesi.</li>
+</ol>
+<div class="th"><b class="t">REGOLA D'ORO · p. G33</b><br>«Quando scriviamo la dimostrazione, dobbiamo <b>giustificare ogni passaggio</b>.»<br>Ogni riga ha il suo <b>perché</b>.</div>
+</section>
+
+<section class="card">
+<div class="lab">Passo 2 · p. G19</div>
+<h1>«Se…, allora…»</h1>
+<p>Enunciato del libro: <b>«Angoli supplementari di angoli congruenti sono congruenti.»</b></p>
+<p>Il libro lo riscrive così:</p>
+<div class="box"><b>Se</b> l'angolo β è supplementare dell'angolo α, l'angolo δ è supplementare di γ e α è congruente a γ, <b>allora</b> β è congruente a δ.</div>
+<p><b>Ipotesi:</b> α e β supplementari; γ e δ supplementari; α ≅ γ.<br><b>Tesi:</b> β ≅ δ.</p>
+<details><summary>✋ Prova a dire: che cosa c'è dopo «allora»?</summary>La tesi: β ≅ δ. È quello che devi dimostrare.</details>
+</section>
+
+<section class="card">
+<div class="lab">Esempio 1 · p. G20</div>
+<h1>Gli angoli opposti al vertice</h1>
+<svg viewBox="0 0 300 150" width="280"><line x1="20" y1="20" x2="280" y2="130" stroke="#333" stroke-width="2"/><line x1="20" y1="130" x2="280" y2="20" stroke="#333" stroke-width="2"/><text x="143" y="48" font-size="18" fill="#7c3aed">α</text><text x="143" y="115" font-size="18" fill="#7c3aed">β</text><text x="215" y="80" font-size="18" fill="#b45309">γ</text><text x="146" y="72" font-size="13">V</text></svg>
+<p><b>Ipotesi:</b> α e β opposti al vertice. <b>Tesi:</b> α ≅ β.</p>
+<p><b>Dimostrazione</b> (libro):</p>
+<ul>
+<li>α + γ ≅ angolo piatto, <b>perché</b> i loro lati esterni stanno su una stessa retta;</li>
+<li>β + γ ≅ angolo piatto, <b>per lo stesso motivo</b>;</li>
+<li>α e β sono supplementari dello stesso angolo γ, quindi, <b>per il teorema precedente</b>, sono congruenti: α ≅ β.</li>
+</ul>
+<p class="noi">👉 Guarda: ogni riga ha il suo «perché».</p>
+</section>
+
+<section class="card">
+<div class="lab">Esempio 2 · p. G33</div>
+<h1>Il punto medio</h1>
+<svg viewBox="0 0 300 60" width="280"><line x1="15" y1="30" x2="285" y2="30" stroke="#333" stroke-width="2"/><g font-size="15"><circle cx="15" cy="30" r="3"/><text x="9" y="52">A</text><circle cx="65" cy="30" r="3"/><text x="59" y="52">C</text><circle cx="150" cy="30" r="3"/><text x="144" y="52">M</text><circle cx="235" cy="30" r="3"/><text x="229" y="52">D</text><circle cx="285" cy="30" r="3"/><text x="279" y="52">B</text></g><text x="35" y="22" fill="#7c3aed">/</text><text x="255" y="22" fill="#7c3aed">/</text></svg>
+<p>Dalla figura: AC ≅ DB. Dimostriamo che M, punto medio di CD, è anche il punto medio di AB.</p>
+<p><b>1. Ipotesi:</b> AC ≅ DB; M punto medio di CD.<br><b>Tesi:</b> M punto medio di AB.</p>
+<p><b>2.</b> Scrivo AM e MB come somme: AM ≅ AC + CM, MB ≅ MD + DB.</p>
+<p><b>3.</b> AC ≅ DB <b>per ipotesi</b>; CM ≅ MD <b>perché</b> M è punto medio di CD (ipotesi). Quindi AM ≅ MB <b>perché somme di segmenti congruenti</b>. Allora M è il punto medio di AB.</p>
+</section>
+
+<section class="card">
+<div class="lab">Con i triangoli</div>
+<h1>Quando c'è un criterio</h1>
+<p>Nei problemi sui triangoli il passo 4 si fa così (dalla scheda sui criteri):</p>
+<ol>
+<li>Scrivo <b>ipotesi e tesi</b>.</li>
+<li>Trovo <b>i due triangoli</b> che contengono gli elementi della tesi.</li>
+<li>Elenco <b>3 coppie</b> di elementi congruenti, ognuna con il suo <b>perché</b>.</li>
+<li>Scrivo <b>quale criterio</b> uso e la <b>conclusione</b>.</li>
+</ol>
+<div class="box"><b>1° criterio (LAL):</b> due lati e l'angolo <b>compreso</b> tra essi.<br><b>2° criterio (ALA):</b> un lato e i due angoli <b>adiacenti</b> a esso.</div>
+<p class="noi">👉 Se i triangoli sono congruenti, sono congruenti anche gli altri lati e angoli che si corrispondono. Da lì viene la tesi.</p>
+</section>
+
+<section class="card">
+<div class="lab">Esempio dal quaderno · problema 6</div>
+<h1>Il primo criterio, passo per passo</h1>
+<svg viewBox="0 0 350 175" width="300"><polygon points="20,150 150,20 200,150" fill="none" stroke="#333" stroke-width="2"/><line x1="20" y1="150" x2="330" y2="20" stroke="#333" stroke-width="2"/><line x1="200" y1="150" x2="330" y2="20" stroke="#333" stroke-width="2"/><circle cx="175" cy="85" r="3"/><g font-size="15"><text x="5" y="166">A</text><text x="200" y="168">B</text><text x="140" y="15">C</text><text x="330" y="15">P</text><text x="182" y="100">H</text></g><g stroke="#dc2626" stroke-width="2"><line x1="158" y1="50" x2="168" y2="56"/><line x1="183" y1="115" x2="193" y2="121"/></g><g stroke="#7c3aed" stroke-width="2"><line x1="95" y1="112" x2="100" y2="124"/><line x1="100" y1="110" x2="105" y2="122"/><line x1="250" y1="48" x2="255" y2="60"/><line x1="255" y1="46" x2="260" y2="58"/></g></svg>
+<p><b>Ipotesi:</b> AH mediana, quindi CH ≅ HB; HP ≅ AH.<br><b>Tesi:</b> BP ≅ AC.</p>
+<p><b>Triangoli:</b> ACH e BPH.</p>
+<ul>
+<li>AH ≅ HP <b>per ipotesi</b>;</li>
+<li>CH ≅ HB <b>per ipotesi</b> (AH è mediana);</li>
+<li>AĤC ≅ PĤB <b>perché opposti al vertice</b>.</li>
+</ul>
+<p>Due lati e l'angolo compreso: <b>1° criterio</b>. Di conseguenza <b>AC ≅ BP</b>.</p>
+<p class="noi">👉 Sul quaderno la mediana si chiama AH; sulla scheda di matematika.it si chiama AM.</p>
+</section>
+
+<section class="card">
+<div class="lab">I «perché» più usati</div>
+<h1>Le giustificazioni</h1>
+<ul>
+<li><b>per ipotesi</b></li>
+<li><b>lato in comune</b>: è congruente a se stesso</li>
+<li><b>perché opposti al vertice</b></li>
+<li><b>perché somme</b> (o differenze) <b>di segmenti congruenti</b></li>
+<li><b>perché metà di angoli congruenti</b> (con le bisettrici)</li>
+<li><b>perché angoli alla base di un triangolo isoscele</b></li>
+<li><b>per il 1° criterio</b> / <b>per il 2° criterio</b></li>
+</ul>
+<div class="th"><b class="t">ERRORI DA EVITARE</b><br>Nel 1° criterio l'angolo deve essere <b>compreso</b> tra i due lati.<br>Nel 2° criterio gli angoli devono essere <b>adiacenti</b> al lato.<br><span class="noi">👉 Non scrivere una congruenza «perché si vede dal disegno»: serve sempre un perché.</span></div>
+</section>
+
+<section class="card">
+<div class="lab">Prova tu</div>
+<h1>Un problema della scheda</h1>
+<p>Prendi il <b>problema 1</b> della scheda di matematika.it. Rispondi una domanda alla volta.</p>
+<details><summary>1. Che figura disegni?</summary>Il triangolo isoscele e i due prolungamenti oltre il vertice A. Metti tutte le lettere.</details>
+<details><summary>2. Qual è l'ipotesi? Qual è la tesi?</summary>Ipotesi: quello che il testo ti dà (il triangolo è isoscele, i due prolungamenti sono congruenti). Tesi: quello che chiede «Dimostra che…».</details>
+<details><summary>3. In quali due triangoli stanno i segmenti della tesi?</summary>BD sta nel triangolo ABD, CE nel triangolo ACE.</details>
+<details><summary>4. Quali 3 coppie sono congruenti, e perché?</summary>Pensa a: AB e AC (lati del triangolo isoscele); AD e AE (per ipotesi); gli angoli in A dei due triangoli (guarda bene: le rette si incrociano in A).</details>
+<details><summary>5. Quale criterio?</summary>Guarda se l'angolo sta tra i due lati (1°) oppure se il lato sta tra i due angoli (2°).</details>
+</section>
+
+<section class="card">
+<div class="lab">Fatto!</div>
+<h1>Rispondi a voce, senza guardare</h1>
+<ol>
+<li>Quali sono i quattro passi di una dimostrazione?</li>
+<li>Che cosa sono l'ipotesi e la tesi? Dove le trovi nella frase «se…, allora…»?</li>
+<li>Che differenza c'è tra il 1° e il 2° criterio?</li>
+</ol>
+<p>Poi rifai a voce il problema 6, senza guardare: disegno, ipotesi, tesi, triangoli, 3 coppie, criterio.</p>
+</section>
+
+<div class="nav"><button class="sec" id="prev" type="button">← Indietro</button><button id="next" type="button">Avanti →</button></div>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.card')];let i=0;
+const bar=document.getElementById('bar'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(){cards.forEach((c,k)=>c.classList.toggle('on',k===i));bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=(i+1)+' / '+cards.length;prev.disabled=i===0;next.textContent=i===cards.length-1?'Ricomincia':'Avanti →';window.scrollTo(0,0);}
+prev.onclick=()=>{if(i>0){i--;show();}};next.onclick=()=>{i=i===cards.length-1?0:i+1;show();};
+show();
+</script>
+</body></html>
