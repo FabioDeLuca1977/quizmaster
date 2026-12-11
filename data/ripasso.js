@@ -289,6 +289,7 @@ window.REVIEW = [
     "items": [
       { "id": "geo-isoscele", "topic": "Geometria · cap. G2 Triangoli", "title": "📐 Il triangolo isoscele: teoremi e dimostrazioni", "html": "ripasso/geometria-triangolo-isoscele.html", "pages": "Matematica multimediale.blu, §4 pp. G57-G59: le parole, il teorema e l'inverso passo per passo, bisettrice = mediana = altezza" },
       { "id": "geo-isoscele-pdf", "topic": "Geometria · cap. G2 Triangoli", "title": "🖨️ Il triangolo isoscele da stampare (3 pagine)", "pdf": "stampa/geometria-triangolo-isoscele.pdf", "pdfPages": 3, "pages": "Tutte le schermate su carta, con le dimostrazioni passo per passo" },
+      { "id": "geo-gradi-es-pdf", "topic": "Geometria · gradi, primi e secondi", "title": "🖨️ Esercizi sui gradi da stampare (2 pagine)", "pdf": "stampa/geometria-gradi-esercizi.pdf", "pdfPages": 2, "pages": "Esercizi della prof di ripetizioni: passaggi tra gradi decimali e sessagesimali, operazioni con gradi, primi e secondi" },
       {
         "id": "vid-p01",
         "topic": "Inizia da qui",

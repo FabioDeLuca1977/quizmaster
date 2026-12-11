@@ -109,18 +109,22 @@ window.VERIFICHE = [
     ]
   },
   {
-    id:      "geo-isoscele",
-    from:    "2026-12-10",
+    id:      "geo-compito-16",
+    from:    "2026-12-11",
     subject: "matematica",
-    date:    "2026-12-12",
-    title:   "📐 Geometria: il triangolo isoscele",
-    what:    "L'argomento in corso (cap. G2, pp. G57-G59): due sessioni brevi",
-    when:    "giovedì 10 e sabato 12",
+    date:    "2026-12-16",
+    title:   "📐 Compito in classe di geometria",
+    what:    "Argomenti non scritti sul registro: dalle lezioni, angoli e gradi (p. G22), criteri di congruenza, triangolo isoscele (pp. G57-G59). Fatti dire dal prof che cosa c'è",
+    when:    "mercoledì 16 dicembre, ore 10-11",
     steps: [
-      { k: "Giovedì 10", d: "Prima lettura: le parti del triangolo isoscele, il teorema e la sua dimostrazione",
+      { k: "Sabato 12", d: "Triangolo isoscele: il teorema e l'inverso. Poi rifai a voce la dimostrazione, senza guardare: disegno, ipotesi, tesi, passaggi",
         items: ["geo-isoscele", "geo-isoscele-pdf"] },
-      { k: "Sabato 12", d: "Il teorema inverso e bisettrice = mediana = altezza. Poi rifai a voce la dimostrazione del teorema, senza guardare: disegno, ipotesi, tesi, passaggi",
-        items: ["geo-isoscele", "geo-isoscele-pdf"] }
+      { k: "Domenica 13", d: "Gradi: la scheda stampata, parti A e B (passaggi). Poi il quiz",
+        items: ["geo-gradi-es-pdf"], tests: ["gradi-1", "gradi-2"] },
+      { k: "Lunedì 14", d: "Gradi: la scheda stampata, parte C (operazioni). Poi il quiz",
+        items: ["geo-gradi-es-pdf"], tests: ["gradi-3"] },
+      { k: "Martedì 15", d: "Criteri di congruenza: rileggi i problemi 3 e 6 svolti sul quaderno, poi fai i problemi 1 e 4 della scheda di matematika.it. Infine le domande a voce del ripasso",
+        items: ["cri-1", "pdf-2"], tests: ["criteri-2", "criteri-3"] }
     ]
   },
   {
