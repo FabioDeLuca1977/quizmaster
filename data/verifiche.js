@@ -109,6 +109,21 @@ window.VERIFICHE = [
     ]
   },
   {
+    id:      "inf-conversioni-14",
+    from:    "2026-12-11",
+    subject: "informatica",
+    date:    "2026-12-14",
+    title:   "💻 Esercizi sulle conversioni da consegnare",
+    what:    "Scheda conversioni binario ↔ decimale: Serie A e Serie B, su foglio protocollo, con tutti i passaggi e la prova",
+    when:    "lunedì 14 dicembre",
+    steps: [
+      { k: "Sabato 12", d: "Prima la scheda guidata. Poi la Serie A (6 esercizi) su foglio protocollo, con le tabelle e la prova",
+        items: ["inf-binario"] },
+      { k: "Domenica 13", d: "Serie B, esercizi 6-10 (da decimale a binario, il metodo più facile). Poi gli esercizi 1-5. Tieni davanti la tabella delle potenze di 2 fino a 8192",
+        items: ["inf-binario"] }
+    ]
+  },
+  {
     id:      "geo-compito-16",
     from:    "2026-12-11",
     subject: "matematica",
