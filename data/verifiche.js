@@ -129,17 +129,17 @@ window.VERIFICHE = [
     subject: "matematica",
     date:    "2026-12-16",
     title:   "📐 Compito in classe di geometria",
-    what:    "Argomenti non scritti sul registro: dalle lezioni, angoli e gradi (p. G22), criteri di congruenza, triangolo isoscele (pp. G57-G59). Fatti dire dal prof che cosa c'è",
+    what:    "Argomenti non scritti sul registro. I più probabili: criteri di congruenza e triangolo isoscele, poi assiomi e angoli. I gradi sono da confermare: chiedi a un compagno o al prof che cosa c'è",
     when:    "mercoledì 16 dicembre, ore 10-11",
     steps: [
-      { k: "Sabato 12", d: "Prima la scheda «Come si fa una dimostrazione». Poi il triangolo isoscele: il teorema e l'inverso, e rifai a voce la dimostrazione senza guardare: disegno, ipotesi, tesi, passaggi",
+      { k: "Sabato 12", d: "Prima la scheda «Come si fa una dimostrazione». Poi il triangolo isoscele: il teorema, e la dimostrazione a voce senza guardare",
         items: ["geo-dimostrazione", "geo-isoscele", "geo-isoscele-pdf"] },
-      { k: "Domenica 13", d: "Gradi: la scheda stampata, parti A e B (passaggi). Poi il quiz",
-        items: ["geo-gradi-es-pdf"], tests: ["gradi-1", "gradi-2"] },
-      { k: "Lunedì 14", d: "Gradi: la scheda stampata, parte C (operazioni). Poi il quiz",
-        items: ["geo-gradi-es-pdf"], tests: ["gradi-3"] },
-      { k: "Martedì 15", d: "Criteri di congruenza: rileggi i problemi 3 e 6 svolti sul quaderno, poi fai i problemi 1 e 4 della scheda di matematika.it. Infine le domande a voce del ripasso",
-        items: ["geo-dimostrazione", "cri-1", "pdf-2"], tests: ["criteri-2", "criteri-3"] }
+      { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
+        items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
+      { k: "Lunedì 14", d: "Un problema nuovo della scheda di matematika.it: l'1 o il 4. Disegno, ipotesi, tesi, tre coppie con il perché, criterio. Chiedi che cosa c'è nel compito",
+        items: ["geo-dimostrazione"], tests: ["criteri-3"] },
+      { k: "Martedì 15", d: "Ripasso a voce: i criteri, il teorema del triangolo isoscele, gli assiomi. I gradi solo se sono nel compito, o se avanza tempo",
+        items: ["pdf-2", "html-1", "geo-gradi-es-pdf"], tests: ["gradi-1"] }
     ]
   },
   {
