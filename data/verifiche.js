@@ -129,17 +129,17 @@ window.VERIFICHE = [
     subject: "matematica",
     date:    "2026-12-16",
     title:   "📐 Compito in classe di geometria",
-    what:    "Angoli, assiomi e triangoli da riconoscere",
+    what:    "Angoli, gradi (con primi e secondi), assiomi e triangoli da riconoscere",
     when:    "mercoledì 16 dicembre, ore 10-11",
     steps: [
       { k: "Sabato 12", d: "Prima la scheda «Come si fa una dimostrazione». Poi il triangolo isoscele: il teorema, e la dimostrazione a voce senza guardare",
         items: ["geo-dimostrazione", "geo-isoscele", "geo-isoscele-pdf"] },
       { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
         items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
-      { k: "Lunedì 14", d: "Angoli e triangoli: leggi la scheda, poi gli esercizi 1, 2 e 4 del foglio. Alla fine di' a voce gli assiomi da 1 a 5",
-        items: ["geo-angoli-tri", "geo-angoli-tri-pdf", "html-1"] },
-      { k: "Martedì 15", d: "Esercizi 3, 5, 6 e 7 del foglio. Poi gli assiomi da 6 a 10 a voce, e le tre domande ✋. I due criteri solo per un ripasso veloce",
-        items: ["geo-angoli-tri-pdf", "html-1", "pdf-2"], tests: ["assiomi-g1"] }
+      { k: "Lunedì 14", d: "1) Angoli e triangoli: la scheda, poi gli esercizi 1, 2 e 4 del foglio. 2) Gradi: dal foglio dei gradi A2, A4 e B1. 3) Di' a voce gli assiomi da 1 a 5. Una pausa tra un pezzo e l'altro",
+        items: ["geo-angoli-tri", "geo-angoli-tri-pdf", "geo-gradi-es-pdf", "mat-12", "html-1"], tests: ["gradi-1"] },
+      { k: "Martedì 15", d: "1) Gradi: C2, C4 e C7. 2) Dal foglio su angoli e triangoli: esercizi 3 e 6. 3) Di' a voce gli assiomi da 6 a 10 e i due criteri. Gli esercizi 5 e 7 solo se avanza tempo",
+        items: ["geo-gradi-es-pdf", "geo-angoli-tri-pdf", "html-1", "pdf-2"], tests: ["assiomi-g1"] }
     ]
   },
   {
