@@ -59,6 +59,7 @@
 <script src="data/matematica/lezione-gradi-primi-secondi.js"></script>
 <script src="data/matematica/gradi-esercizi.js"></script>
 <script src="data/matematica/diagnosi-basi.js"></script>
+<script src="data/matematica/geometria-simulazione.js"></script>
 <script src="data/matematica/lezione-segni.js"></script>
 <script src="data/matematica/lezione-mcd-mcm.js"></script>
 <script src="data/matematica/basi-esercizi.js"></script>
@@ -2444,8 +2445,8 @@ function diagMap() {
     if (x.rip) { const f = reviewItem(x.rip); return f ? `<button class="dg-go" onclick="openItem('${x.rip}')">${f.it.lesson ? '📖' : '🎬'} ${escHtml(f.it.title)}</button>` : ''; }
     const d = window.QUIZ_BANK?.[x.quiz]; return d ? `<button class="dg-go" onclick="startQuiz('${x.quiz}')">📝 ${escHtml(d.title)}</button>` : '';
   };
-  return `<div class="dg"><div class="dg-h">🧭 La mappa delle tue basi</div>
-    <div class="dg-sub">${first ? `Riparti da qui: <b>${escHtml(first.an.nome)}</b>. Gli anelli sono in ordine: ognuno serve per quelli dopo.` : 'Tutte le basi reggono! 🎉'}</div>`
+  return `<div class="dg"><div class="dg-h">${escHtml(D.titolo || '🧭 La mappa delle tue basi')}</div>
+    <div class="dg-sub">${first ? `Riparti da qui: <b>${escHtml(first.an.nome)}</b>. ${escHtml(D.nota || 'Gli anelli sono in ordine: ognuno serve per quelli dopo.')}` : escHtml(D.tuttoOk || 'Tutte le basi reggono! 🎉')}</div>`
     + rows.map(r => `<div class="dg-r ${r.st}"><div class="dg-t"><span>${r.st === 'ok' ? '✅' : r.st === 'mid' ? '🟡' : '❌'} ${escHtml(r.an.nome)}</span><b>${r.ok}/${r.n}</b></div>
       <div class="dg-from">${escHtml(r.an.da)}</div>
       ${r.st === 'ok' ? '' : `<div class="dg-links">${r.an.ripassa.map(link).join('') || '<span class="dg-none">Nell\'app non c\'è ancora: avvisa papà, la prepara.</span>'}</div>`}</div>`).join('')
