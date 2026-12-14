@@ -129,17 +129,17 @@ window.VERIFICHE = [
     subject: "matematica",
     date:    "2026-12-16",
     title:   "📐 Compito in classe di geometria",
-    what:    "Gli argomenti del compito non sono scritti. Dalle lezioni sul registro, i più probabili: criteri di congruenza e triangolo isoscele, con le dimostrazioni. Poi assiomi e angoli (cap. G1). I gradi sul registro non ci sono",
+    what:    "Angoli, assiomi e triangoli da riconoscere",
     when:    "mercoledì 16 dicembre, ore 10-11",
     steps: [
       { k: "Sabato 12", d: "Prima la scheda «Come si fa una dimostrazione». Poi il triangolo isoscele: il teorema, e la dimostrazione a voce senza guardare",
         items: ["geo-dimostrazione", "geo-isoscele", "geo-isoscele-pdf"] },
       { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
         items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
-      { k: "Lunedì 14", d: "Dal foglio stampato: esercizi 2 e 3. Disegno, ipotesi, tesi, tre coppie con il perché, criterio. Poi i due criteri a voce. Guarda sul quaderno le lezioni del 9 e 10 dicembre: c'è scritto che cosa c'è nel compito?",
-        items: ["geo-dimostrazione", "pdf-2"], tests: ["criteri-3"] },
-      { k: "Martedì 15", d: "Dal foglio stampato: esercizio 6, il teorema del triangolo isoscele. Poi assiomi e angoli a voce. L'esercizio 4 solo se avanza tempo",
-        items: ["geo-isoscele", "html-1"], tests: ["assiomi-g1"] }
+      { k: "Lunedì 14", d: "Angoli e triangoli: leggi la scheda, poi gli esercizi 1, 2 e 4 del foglio. Alla fine di' a voce gli assiomi da 1 a 5",
+        items: ["geo-angoli-tri", "geo-angoli-tri-pdf", "html-1"] },
+      { k: "Martedì 15", d: "Esercizi 3, 5, 6 e 7 del foglio. Poi gli assiomi da 6 a 10 a voce, e le tre domande ✋. I due criteri solo per un ripasso veloce",
+        items: ["geo-angoli-tri-pdf", "html-1", "pdf-2"], tests: ["assiomi-g1"] }
     ]
   },
   {

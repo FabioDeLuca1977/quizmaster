@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geometria: angoli e triangoli da riconoscere</title>
+<style>
+:root { --acc:#7c3aed; --ink:#1b1b1b; --soft:#f1eafe; --hint:#fff6dd; --blue:#1d4ed8; --th:#fffbe6; }
+* { box-sizing:border-box; }
+body { margin:0; background:#ece6f8; color:var(--ink); font:19px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+main { max-width:560px; margin:0 auto; min-height:100svh; padding:12px 16px 90px; }
+.top { display:flex; justify-content:space-between; font-size:14px; color:#555; }
+.progress { height:8px; background:#d9cdf3; border-radius:6px; margin:8px 0 12px; overflow:hidden; }
+.bar { height:100%; width:0; background:var(--acc); transition:width .2s; }
+.card { display:none; background:#fff; border-radius:14px; padding:14px 16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.card.on { display:block; }
+.lab { font-size:13px; font-weight:700; color:var(--acc); text-transform:uppercase; letter-spacing:.04em; }
+h1 { font-size:23px; margin:4px 0 10px; }
+.box { background:var(--soft); border-left:5px solid var(--acc); border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th { background:var(--th); border:2px solid #e9c46a; border-radius:8px; padding:8px 12px; margin:8px 0; }
+.th b.t { color:#b45309; font-size:14px; letter-spacing:.04em; }
+.noi { color:var(--blue); }
+details { background:var(--hint); border-radius:8px; padding:6px 10px; margin:6px 0; font-size:17px; }
+summary { cursor:pointer; font-weight:600; }
+ol, ul { padding-left:24px; } li { margin:6px 0; }
+svg { display:block; margin:6px auto; max-width:100%; }
+.nav { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px; justify-content:center; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:#ece6f8ee; }
+.nav button { font:inherit; font-size:17px; padding:10px 22px; border-radius:12px; border:0; background:var(--acc); color:#fff; min-width:130px; }
+.nav button.sec { background:#d9cdf3; color:#1b1b1b; }
+.fig{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin:8px 0}.fig>div{width:46%;text-align:center}.fig p{margin:2px 0;line-height:1.3;font-size:16px}
+</style>
+</head>
+<body><main>
+<div class="top"><span>📐 Geometria · angoli e triangoli</span><span id="count"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<section class="card">
+<div class="lab">Parti da una cosa che sai già · p. G8</div>
+<h1>Che cos’è un angolo</h1>
+<p>Due semirette con la stessa origine dividono il piano in <b>due parti</b>. Ogni parte, con le semirette, è un <b>angolo</b>.</p><ul><li><b>vertice</b>: il punto V da cui partono le semirette;</li><li><b>lati</b>: le due semirette.</li></ul><div class="fig"><div><svg viewBox="0 0 170 110" width="170"><line x1="60.0" y1="80.0" x2="128.9" y2="67.8" stroke="#333" stroke-width="2"/><line x1="60.0" y1="80.0" x2="95.0" y2="19.4" stroke="#333" stroke-width="2"/><path d="M60 80L83.6 75.8A24 24 0 0 0 72.0 59.2Z" fill="#7c3aed22" stroke="none"/><path d="M83.6 75.8A24 24 0 0 0 72.0 59.2" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="60.0" cy="80.0" r="3.2" fill="#333"/></svg><p><b>convesso</b></p></div><div><svg viewBox="0 0 170 110" width="170"><line x1="80.0" y1="60.0" x2="148.9" y2="47.8" stroke="#333" stroke-width="2"/><line x1="80.0" y1="60.0" x2="115.0" y2="-0.6" stroke="#333" stroke-width="2"/><path d="M80 60L92.0 39.2A24 24 0 1 0 103.6 55.8Z" fill="#7c3aed22" stroke="none"/><path d="M92.0 39.2A24 24 0 1 0 103.6 55.8" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="80.0" cy="60.0" r="3.2" fill="#333"/></svg><p><b>concavo</b></p></div></div><div class="box"><b>Concavo</b>: contiene i prolungamenti dei suoi lati.<br><b>Convesso</b>: non li contiene.</div>
+</section>
+
+<section class="card">
+<div class="lab">I tipi di angolo · pp. G9 e G18</div>
+<h1>Retto, acuto, ottuso, piatto</h1>
+<div class="fig"><div><svg viewBox="0 0 170 110" width="170"><line x1="60.0" y1="80.0" x2="130.0" y2="80.0" stroke="#333" stroke-width="2"/><line x1="60.0" y1="80.0" x2="60.0" y2="10.0" stroke="#333" stroke-width="2"/><path d="M73.0 80.0L73.0 67.0L60.0 67.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="60.0" cy="80.0" r="3.2" fill="#333"/></svg><p><b>retto</b><br>metà di un angolo piatto</p></div><div><svg viewBox="0 0 170 110" width="170"><line x1="60.0" y1="80.0" x2="130.0" y2="80.0" stroke="#333" stroke-width="2"/><line x1="60.0" y1="80.0" x2="113.6" y2="35.0" stroke="#333" stroke-width="2"/><path d="M60 80L84.0 80.0A24 24 0 0 0 78.4 64.6Z" fill="#7c3aed22" stroke="none"/><path d="M84.0 80.0A24 24 0 0 0 78.4 64.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="60.0" cy="80.0" r="3.2" fill="#333"/></svg><p><b>acuto</b><br>minore di un retto</p></div><div><svg viewBox="0 0 170 110" width="170"><line x1="85.0" y1="80.0" x2="155.0" y2="80.0" stroke="#333" stroke-width="2"/><line x1="85.0" y1="80.0" x2="40.0" y2="26.4" stroke="#333" stroke-width="2"/><path d="M85 80L109.0 80.0A24 24 0 0 0 69.6 61.6Z" fill="#7c3aed22" stroke="none"/><path d="M109.0 80.0A24 24 0 0 0 69.6 61.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="85.0" cy="80.0" r="3.2" fill="#333"/></svg><p><b>ottuso</b><br>maggiore di un retto, minore di un piatto</p></div><div><svg viewBox="0 0 170 110" width="170"><line x1="85.0" y1="80.0" x2="155.0" y2="80.0" stroke="#333" stroke-width="2"/><line x1="85.0" y1="80.0" x2="15.0" y2="80.0" stroke="#333" stroke-width="2"/><path d="M85 80L109.0 80.0A24 24 0 0 0 61.0 80.0Z" fill="#7c3aed22" stroke="none"/><path d="M109.0 80.0A24 24 0 0 0 61.0 80.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><circle cx="85.0" cy="80.0" r="3.2" fill="#333"/></svg><p><b>piatto</b><br>i lati sono semirette opposte</p></div></div><div class="box"><b>Angolo giro</b>: i lati coincidono, contiene tutti i punti del piano.<br><b>Angolo nullo</b>: i lati coincidono, contiene solo la semiretta.</div><p class="noi">👉 In gradi: retto 90°, piatto 180°, giro 360°.</p>
+</section>
+
+<section class="card">
+<div class="lab">Due angoli vicini · p. G9</div>
+<h1>Consecutivi, adiacenti, opposti al vertice</h1>
+<div class="fig"><div><svg viewBox="0 0 170 125" width="170"><line x1="70.0" y1="95.0" x2="131.8" y2="89.6" stroke="#333" stroke-width="2"/><line x1="70.0" y1="95.0" x2="113.8" y2="51.2" stroke="#333" stroke-width="2"/><line x1="70.0" y1="95.0" x2="59.2" y2="33.9" stroke="#333" stroke-width="2"/><path d="M70 95L93.9 92.9A24 24 0 0 0 87.0 78.0Z" fill="#7c3aed22" stroke="none"/><path d="M93.9 92.9A24 24 0 0 0 87.0 78.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M70 95L91.2 73.8A30 30 0 0 0 64.8 65.5Z" fill="#c2410c22" stroke="none"/><path d="M91.2 73.8A30 30 0 0 0 64.8 65.5" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="70.0" cy="95.0" r="3.2" fill="#333"/><text x="103.5" y="79.4" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="82.9" y="54.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>consecutivi</b><br>in comune solo il vertice e un lato</p></div><div><svg viewBox="0 0 170 125" width="170"><line x1="85.0" y1="90.0" x2="147.0" y2="90.0" stroke="#333" stroke-width="2"/><line x1="85.0" y1="90.0" x2="124.9" y2="42.5" stroke="#333" stroke-width="2"/><line x1="85.0" y1="90.0" x2="23.0" y2="90.0" stroke="#333" stroke-width="2"/><path d="M85 90L109.0 90.0A24 24 0 0 0 100.4 71.6Z" fill="#7c3aed22" stroke="none"/><path d="M109.0 90.0A24 24 0 0 0 100.4 71.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M85 90L104.3 67.0A30 30 0 0 0 55.0 90.0Z" fill="#c2410c22" stroke="none"/><path d="M104.3 67.0A30 30 0 0 0 55.0 90.0" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="85.0" cy="90.0" r="3.2" fill="#333"/><text x="118.5" y="74.4" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="66.8" y="51.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>adiacenti</b><br>consecutivi, e gli altri due lati sono semirette opposte</p></div><div><svg viewBox="0 0 170 125" width="170"><line x1="85.0" y1="62.0" x2="141.2" y2="35.8" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="28.8" y2="35.8" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="28.8" y2="88.2" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="141.2" y2="88.2" stroke="#333" stroke-width="2"/><path d="M85 62L106.8 72.1A24 24 0 0 0 106.8 51.9Z" fill="#7c3aed22" stroke="none"/><path d="M106.8 72.1A24 24 0 0 0 106.8 51.9" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M85 62L57.8 49.3A30 30 0 0 0 57.8 74.7Z" fill="#c2410c22" stroke="none"/><path d="M57.8 49.3A30 30 0 0 0 57.8 74.7" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="85.0" cy="62.0" r="3.2" fill="#333"/><text x="122.0" y="62.0" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="42.0" y="62.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>opposti al vertice</b><br>i lati di uno sono le semirette opposte dei lati dell’altro</p></div></div><p class="noi">👉 Gli angoli adiacenti sono sempre anche consecutivi. Il contrario non è sempre vero.</p>
+</section>
+
+<section class="card">
+<div class="lab">La somma di due angoli · p. G18</div>
+<h1>Complementari, supplementari, esplementari</h1>
+<div class="fig"><div><svg viewBox="0 0 170 125" width="170"><line x1="50.0" y1="100.0" x2="112.0" y2="100.0" stroke="#333" stroke-width="2"/><line x1="50.0" y1="100.0" x2="97.5" y2="60.1" stroke="#333" stroke-width="2"/><line x1="50.0" y1="100.0" x2="50.0" y2="38.0" stroke="#333" stroke-width="2"/><path d="M50 100L74.0 100.0A24 24 0 0 0 68.4 84.6Z" fill="#7c3aed22" stroke="none"/><path d="M74.0 100.0A24 24 0 0 0 68.4 84.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M50 100L73.0 80.7A30 30 0 0 0 50.0 70.0Z" fill="#c2410c22" stroke="none"/><path d="M73.0 80.7A30 30 0 0 0 50.0 70.0" fill="none" stroke="#c2410c" stroke-width="2.5"/><path d="M60.0 100.0L60.0 90.0L50.0 90.0" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="50.0" cy="100.0" r="3.2" fill="#333"/><text x="84.8" y="87.3" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="68.2" y="61.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>complementari</b><br>somma = angolo retto</p></div><div><svg viewBox="0 0 170 125" width="170"><line x1="85.0" y1="90.0" x2="147.0" y2="90.0" stroke="#333" stroke-width="2"/><line x1="85.0" y1="90.0" x2="124.9" y2="42.5" stroke="#333" stroke-width="2"/><line x1="85.0" y1="90.0" x2="23.0" y2="90.0" stroke="#333" stroke-width="2"/><path d="M85 90L109.0 90.0A24 24 0 0 0 100.4 71.6Z" fill="#7c3aed22" stroke="none"/><path d="M109.0 90.0A24 24 0 0 0 100.4 71.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M85 90L104.3 67.0A30 30 0 0 0 55.0 90.0Z" fill="#c2410c22" stroke="none"/><path d="M104.3 67.0A30 30 0 0 0 55.0 90.0" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="85.0" cy="90.0" r="3.2" fill="#333"/><text x="118.5" y="74.4" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="66.8" y="51.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>supplementari</b><br>somma = angolo piatto</p></div><div><svg viewBox="0 0 170 125" width="170"><line x1="85.0" y1="62.0" x2="147.0" y2="62.0" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="63.8" y2="3.7" stroke="#333" stroke-width="2"/><path d="M85 62L109.0 62.0A24 24 0 0 0 76.8 39.4Z" fill="#7c3aed22" stroke="none"/><path d="M109.0 62.0A24 24 0 0 0 76.8 39.4" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M85 62L74.7 33.8A30 30 0 1 0 115.0 62.0Z" fill="#c2410c22" stroke="none"/><path d="M74.7 33.8A30 30 0 1 0 115.0 62.0" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="85.0" cy="62.0" r="3.2" fill="#333"/><text x="106.2" y="31.7" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="60.3" y="97.2" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p><b>esplementari</b><br>somma = angolo giro</p></div></div><p class="noi">👉 In gradi: 90°, 180°, 360°. Esempio: il complementare di 30° è 60°, il supplementare di 30° è 150°.</p>
+</section>
+
+<section class="card">
+<div class="lab">Bisettrice e teoremi · pp. G17, G19, G20</div>
+<h1>Tre cose da sapere</h1>
+<ul><li>La <b>bisettrice</b> di un angolo è la semiretta che lo divide in <b>due angoli congruenti</b>.</li></ul><div class="th"><b class="t">TEOREMA</b><br>Angoli <b>supplementari</b> di angoli congruenti sono congruenti.</div><div class="th"><b class="t">TEOREMA</b><br>Angoli <b>opposti al vertice</b> sono congruenti.</div><div class="fig"><div><svg viewBox="0 0 170 125" width="170"><line x1="85.0" y1="62.0" x2="141.2" y2="35.8" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="28.8" y2="35.8" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="28.8" y2="88.2" stroke="#333" stroke-width="2"/><line x1="85.0" y1="62.0" x2="141.2" y2="88.2" stroke="#333" stroke-width="2"/><path d="M85 62L106.8 72.1A24 24 0 0 0 106.8 51.9Z" fill="#7c3aed22" stroke="none"/><path d="M106.8 72.1A24 24 0 0 0 106.8 51.9" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M85 62L57.8 49.3A30 30 0 0 0 57.8 74.7Z" fill="#c2410c22" stroke="none"/><path d="M57.8 49.3A30 30 0 0 0 57.8 74.7" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="85.0" cy="62.0" r="3.2" fill="#333"/><text x="122.0" y="62.0" font-size="16" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">α</text><text x="42.0" y="62.0" font-size="16" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">β</text></svg><p>α ≅ β</p></div></div>
+</section>
+
+<section class="card">
+<div class="lab">Riconoscere i triangoli · p. G52</div>
+<h1>Guarda gli angoli</h1>
+<div class="fig"><div><svg viewBox="0 0 170 120" width="170"><polygon points="38.3,100.0 131.7,100.0 94.4,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><path d="M38.33939214541167 100.0L54.3 100.0A16 16 0 0 0 47.5 86.9Z" fill="#7c3aed22" stroke="none"/><path d="M54.3 100.0A16 16 0 0 0 47.5 86.9" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M131.66060785458833 100.0L124.9 85.5A16 16 0 0 0 115.7 100.0Z" fill="#7c3aed22" stroke="none"/><path d="M124.9 85.5A16 16 0 0 0 115.7 100.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M94.35599520218845 20.0L85.2 33.1A16 16 0 0 0 101.1 34.5Z" fill="#7c3aed22" stroke="none"/><path d="M85.2 33.1A16 16 0 0 0 101.1 34.5" fill="none" stroke="#7c3aed" stroke-width="2.5"/><text x="27.8" y="105.7" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="141.9" y="106.3" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="95.7" y="8.1" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>acutangolo</b><br>tre angoli acuti</p></div><div><svg viewBox="0 0 170 120" width="170"><polygon points="27.9,100.0 142.1,100.0 27.9,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><path d="M39.9 100.0L39.9 88.0L27.9 88.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><text x="18.0" y="106.9" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="153.5" y="104.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="20.9" y="10.2" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>rettangolo</b><br>un angolo retto</p></div><div><svg viewBox="0 0 170 120" width="170"><polygon points="65.2,100.0 142.1,100.0 27.9,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><path d="M65.17869238271531 100.0L81.2 100.0A16 16 0 0 0 58.4 85.5Z" fill="#7c3aed22" stroke="none"/><path d="M81.2 100.0A16 16 0 0 0 58.4 85.5" fill="none" stroke="#7c3aed" stroke-width="2.5"/><text x="59.9" y="110.8" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="153.2" y="104.6" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="19.6" y="11.3" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>ottusangolo</b><br>un angolo ottuso</p></div></div><div class="box">Nel triangolo <b>rettangolo</b>:<br><b>cateti</b> = i due lati adiacenti all’angolo retto;<br><b>ipotenusa</b> = il lato opposto all’angolo retto.</div>
+</section>
+
+<section class="card">
+<div class="lab">Riconoscere i triangoli · p. G52</div>
+<h1>Guarda i lati</h1>
+<div class="fig"><div><svg viewBox="0 0 170 120" width="170"><polygon points="38.8,100.0 131.2,100.0 85.0,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><line x1="85.0" y1="93.0" x2="85.0" y2="107.0" stroke="#dc2626" stroke-width="2.5"/><line x1="102.0" y1="63.5" x2="114.2" y2="56.5" stroke="#dc2626" stroke-width="2.5"/><line x1="55.8" y1="56.5" x2="68.0" y2="63.5" stroke="#dc2626" stroke-width="2.5"/><text x="28.4" y="106.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="141.6" y="106.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="85.0" y="8.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>equilatero</b><br>tre lati congruenti</p></div><div><svg viewBox="0 0 170 120" width="170"><polygon points="52.7,100.0 117.3,100.0 85.0,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><line x1="62.3" y1="57.4" x2="75.3" y2="62.6" stroke="#dc2626" stroke-width="2.5"/><line x1="94.7" y1="62.6" x2="107.7" y2="57.4" stroke="#dc2626" stroke-width="2.5"/><text x="43.4" y="107.6" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="126.6" y="107.6" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="85.0" y="8.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>isoscele</b><br>due lati congruenti</p></div><div><svg viewBox="0 0 170 120" width="170"><polygon points="26.6,100.0 143.4,100.0 122.0,20.0" fill="#f7f3ff" stroke="#333" stroke-width="2"/><text x="15.4" y="104.2" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">A</text><text x="153.8" y="106.0" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">B</text><text x="127.0" y="9.1" font-size="14" fill="#1b1b1b" text-anchor="middle" dominant-baseline="middle">C</text></svg><p><b>scaleno</b><br>nessun lato congruente</p></div></div><div class="box">I trattini uguali vogliono dire <b>lati congruenti</b>.<br>Un triangolo <b>equilatero</b> è anche <b>isoscele</b>.</div>
+</section>
+
+<section class="card">
+<div class="lab">Il trucco</div>
+<h1>Due domande, due nomi</h1>
+<ol><li><b>Come sono gli angoli?</b> Acutangolo, rettangolo o ottusangolo.</li><li><b>Come sono i lati?</b> Equilatero, isoscele o scaleno.</li></ol><div class="fig"><div><svg viewBox="0 0 170 120" width="170"><polygon points="20.0,92.5 150.0,92.5 85.0,27.5" fill="#f7f3ff" stroke="#333" stroke-width="2"/><line x1="47.6" y1="55.1" x2="57.4" y2="64.9" stroke="#dc2626" stroke-width="2.5"/><line x1="112.6" y1="64.9" x2="122.4" y2="55.1" stroke="#dc2626" stroke-width="2.5"/><path d="M76.5 36.0L85.0 44.5L93.5 36.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/></svg><p>un angolo retto + due lati congruenti = <b>rettangolo isoscele</b></p></div></div><p class="noi">👉 Ogni triangolo ha sempre due nomi: uno per gli angoli e uno per i lati.</p>
+</section>
+
+<section class="card">
+<div class="lab">I segmenti nel triangolo · p. G53</div>
+<h1>Bisettrice, mediana, altezza</h1>
+<ul><li><b>bisettrice</b>: divide l’angolo in due angoli congruenti;</li><li><b>mediana</b>: va dal vertice al <b>punto medio</b> del lato opposto;</li><li><b>altezza</b>: va dal vertice al lato opposto, o al suo prolungamento, e forma <b>angoli retti</b>.</li></ul><div class="box">Di ognuna ce ne sono <b>tre</b> in ogni triangolo.</div>
+</section>
+
+<section class="card">
+<div class="lab">Due triangoli congruenti · pp. G54-G56</div>
+<h1>I due criteri</h1>
+<div class="box"><b>1° criterio:</b> due lati e l’angolo <b>compreso</b> tra essi.<br><b>2° criterio:</b> un lato e i due angoli <b>adiacenti</b> a esso.</div><p class="noi">👉 Li conosci già. Servono se nel compito devi riconoscere due triangoli congruenti.</p>
+</section>
+
+<section class="card">
+<div class="lab">Fatto!</div>
+<h1>Rispondi a voce, senza guardare</h1>
+<ol><li>Che differenza c’è tra angoli consecutivi e angoli adiacenti?</li><li>Quali sono i tre tipi di triangolo rispetto agli angoli? E rispetto ai lati?</li><li>Che cosa dice l’assioma che parla di due punti e di una retta?</li></ol>
+</section>
+
+<div class="nav"><button class="sec" id="prev" type="button">← Indietro</button><button id="next" type="button">Avanti →</button></div>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.card')];let i=0;
+const bar=document.getElementById('bar'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(){cards.forEach((c,k)=>c.classList.toggle('on',k===i));bar.style.width=((i+1)/cards.length*100)+'%';count.textContent=(i+1)+' / '+cards.length;prev.disabled=i===0;next.textContent=i===cards.length-1?'Ricomincia':'Avanti →';window.scrollTo(0,0);}
+prev.onclick=()=>{if(i>0){i--;show();}};next.onclick=()=>{i=i===cards.length-1?0:i+1;show();};
+show();
+</script>
+</body></html>

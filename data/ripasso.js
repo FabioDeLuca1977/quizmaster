@@ -287,6 +287,8 @@ window.REVIEW = [
     "icon": "📐",
     "color": "#7c3aed",
     "items": [
+      { "id": "geo-angoli-tri", "topic": "Geometria · compito di mercoledì 16 dicembre", "title": "📐 Angoli e triangoli da riconoscere", "html": "ripasso/geometria-angoli-triangoli.html", "pages": "Libro pp. G8-G9, G17-G20, G52-G56: tipi di angolo, coppie di angoli, triangoli rispetto agli angoli e ai lati" },
+      { "id": "geo-angoli-tri-pdf", "topic": "Geometria · compito di mercoledì 16 dicembre", "title": "🖨️ Angoli, assiomi e triangoli: scheda ed esercizi (6 pagine)", "pdf": "stampa/geometria-angoli-triangoli.pdf", "pdfPages": 6, "pages": "La scheda su carta, poi gli esercizi: riconosci l'angolo, il triangolo e l'assioma" },
       { "id": "geo-dimostrazione", "topic": "Geometria · le dimostrazioni", "title": "✍️ Come si fa una dimostrazione", "html": "ripasso/geometria-come-si-dimostra.html", "pages": "Libro pp. G19-G20 e G33: i quattro passi, ipotesi e tesi, i «perché»; con i triangoli: il problema 6 del quaderno passo per passo" },
       { "id": "geo-isoscele", "topic": "Geometria · cap. G2 Triangoli", "title": "📐 Il triangolo isoscele: teoremi e dimostrazioni", "html": "ripasso/geometria-triangolo-isoscele.html", "pages": "Matematica multimediale.blu, §4 pp. G57-G59: le parole, il teorema e l'inverso passo per passo, bisettrice = mediana = altezza" },
       { "id": "geo-isoscele-pdf", "topic": "Geometria · cap. G2 Triangoli", "title": "🖨️ Il triangolo isoscele da stampare (3 pagine)", "pdf": "stampa/geometria-triangolo-isoscele.pdf", "pdfPages": 3, "pages": "Tutte le schermate su carta, con le dimostrazioni passo per passo" },
