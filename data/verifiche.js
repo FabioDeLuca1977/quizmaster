@@ -136,10 +136,10 @@ window.VERIFICHE = [
         items: ["geo-dimostrazione", "geo-isoscele", "geo-isoscele-pdf"] },
       { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
         items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
-      { k: "Lunedì 14", d: "1) Angoli e triangoli: la scheda, poi gli esercizi 1, 2 e 4 del foglio. 2) Gradi: dal foglio dei gradi A2, A4 e B1. 3) Di' a voce gli assiomi da 1 a 5. Una pausa tra un pezzo e l'altro",
-        items: ["geo-angoli-tri", "geo-angoli-tri-pdf", "geo-gradi-es-pdf", "mat-12", "html-1"], tests: ["gradi-1"] },
-      { k: "Martedì 15", d: "1) Gradi: C2, C4 e C7. 2) Dal foglio su angoli e triangoli: esercizi 3 e 6. 3) Di' a voce gli assiomi da 6 a 10 e i due criteri. Gli esercizi 5 e 7 solo se avanza tempo",
-        items: ["geo-gradi-es-pdf", "geo-angoli-tri-pdf", "html-1", "pdf-2"], tests: ["assiomi-g1"] }
+      { k: "Lunedì 14", d: "Dal fascicolo, una parte alla volta con una pausa in mezzo. Parte 1: angoli. Parte 2: triangoli. Parte 3: gradi, le conversioni. Parte 4: assiomi da 1 a 5 a voce",
+        items: ["geo-tutto-pdf", "geo-angoli-tri", "mat-12", "html-1"], tests: ["gradi-1"] },
+      { k: "Martedì 15", d: "Dal fascicolo. Parte 5: gradi, le operazioni. Parte 6: assiomi da 6 a 10. Parte 7: i due criteri e le domande a voce. Gli esercizi 8 e 9 solo se avanza tempo",
+        items: ["geo-tutto-pdf", "html-1", "pdf-2"], tests: ["assiomi-g1"] }
     ]
   },
   {
