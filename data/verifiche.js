@@ -137,9 +137,9 @@ window.VERIFICHE = [
       { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
         items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
       { k: "Lunedì 14", d: "Dal fascicolo, una parte alla volta con una pausa in mezzo. Parte 1: angoli. Parte 2: triangoli. Parte 3: gradi, le conversioni. Parte 4: assiomi da 1 a 5 a voce",
-        items: ["geo-tutto-pdf", "geo-angoli-tri", "mat-12", "html-1"], tests: ["gradi-1"] },
+        items: ["geo-tutto-pdf", "geo-angoli-tri", "mat-12", "html-1"], tests: ["assiomi-completa-1", "gradi-1"] },
       { k: "Martedì 15", d: "Dal fascicolo. Parte 5: gradi, le operazioni. Parte 6: assiomi da 6 a 10. Parte 7: i due criteri e le domande a voce. Alla fine, dopo una pausa, la simulazione della verifica: sul foglio o qui nell'app",
-        items: ["geo-tutto-pdf", "geo-simulazione-pdf", "html-1", "pdf-2"], tests: ["geometria-simulazione", "assiomi-g1"] }
+        items: ["geo-tutto-pdf", "geo-simulazione-pdf", "html-1", "pdf-2"], tests: ["assiomi-completa-2", "geometria-simulazione", "assiomi-g1"] }
     ]
   },
   {

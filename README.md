@@ -169,6 +169,14 @@ Il controllo guarda i concetti, non l'ordine delle parole.
 Sul telefono: per «ordina» si toccano gli elementi dal primo all'ultimo (un tocco su uno già scelto lo rimette giù);
 per «classifica» si sceglie la categoria di ogni elemento. In modalità Sfida i giochi hanno almeno 60 secondi.
 
+### Frase da completare (`type: "cloze"`)
+
+```js
+{ type:"cloze", q:"Completa l'assioma 1.", text:"Ogni piano è un [[insieme]] di [[punti]].", extra:["segmento"], explanation:"…" }
+```
+I buchi sono tra doppie quadre; `extra` sono parole in più che non servono. Si toccano le parole per riempire i buchi;
+toccando un buco pieno la parola torna giù. Attenzione: due parole scambiabili senza cambiare il senso non vanno messe entrambe nei buchi.
+
 ### Cifre significative (`sig`) e problemi a passi (`type: "steps"`) — novità v1.6
 
 ```js

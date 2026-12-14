@@ -9,7 +9,7 @@ window.QUIZ_BANK["geometria-simulazione"] = {
     { id:"angoli", nome:"Angoli", da:"fascicolo, parte 1", ripassa:[ {rip:"geo-angoli-tri"} ] },
     { id:"triangoli", nome:"Triangoli e criteri", da:"fascicolo, parti 2 e 7", ripassa:[ {rip:"geo-angoli-tri"}, {rip:"cri-1"}, {quiz:"criteri-2"} ] },
     { id:"gradi", nome:"Gradi, primi e secondi", da:"fascicolo, parti 3 e 5", ripassa:[ {rip:"mat-12"}, {quiz:"gradi-2"}, {quiz:"gradi-3"} ] },
-    { id:"assiomi", nome:"Assiomi", da:"fascicolo, parti 4 e 6", ripassa:[ {rip:"html-1"}, {quiz:"assiomi-g1"} ] }
+    { id:"assiomi", nome:"Assiomi", da:"fascicolo, parti 4 e 6", ripassa:[ {rip:"html-1"}, {quiz:"assiomi-completa-1"}, {quiz:"assiomi-completa-2"} ] }
   ]},
   questions: [
     { a:"angoli", q:"Che angolo è quello colorato?", img:"img/matematica/sim16-ottuso.svg", imgAlt:"figura",

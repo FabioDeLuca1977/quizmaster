@@ -128,6 +128,8 @@ window.QUIZ_REGISTRY = [
         enabled:       true
       },
       { id:"geometria-simulazione", title:"Simulazione della verifica di geometria", description:"Angoli, triangoli, gradi e assiomi · 19 domande, alla fine vedi che cosa ripassare", icon:"📝", questionCount:19, enabled:true },
+      { id:"assiomi-completa-1", title:"Completa gli assiomi da 1 a 5", description:"Tocca le parole che mancano, poi una domanda per capire · 16 esercizi", icon:"🧩", questionCount:16, enabled:true },
+      { id:"assiomi-completa-2", title:"Completa gli assiomi da 6 a 10", description:"Tocca le parole che mancano, poi una domanda per capire · 11 esercizi", icon:"🧩", questionCount:11, enabled:true },
       { id:"bma-1", title:"Bisettrice, mediana, altezza", description:"Definizioni precise e disegni · 9 esercizi", icon:"📐", questionCount:9, enabled:true },
       { id:"criteri-1", title:"Criteri di congruenza — Livello 1", description:"Le parole della geometria · 11 esercizi", icon:"🟢", questionCount:11, enabled:true },
       { id:"criteri-2", title:"Criteri di congruenza — Livello 2", description:"Quale criterio? Che cosa manca? · 11 esercizi", icon:"🟡", questionCount:11, enabled:true },

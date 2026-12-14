@@ -60,6 +60,7 @@
 <script src="data/matematica/gradi-esercizi.js"></script>
 <script src="data/matematica/diagnosi-basi.js"></script>
 <script src="data/matematica/geometria-simulazione.js"></script>
+<script src="data/matematica/assiomi-completa.js"></script>
 <script src="data/matematica/lezione-segni.js"></script>
 <script src="data/matematica/lezione-mcd-mcm.js"></script>
 <script src="data/matematica/basi-esercizi.js"></script>
@@ -572,6 +573,11 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .g-pill { border:1.5px solid rgba(255,255,255,.5); background:transparent; color:#fff; border-radius:20px; padding:7px 12px; font-weight:700; font-size:.82rem; cursor:pointer; }
 .g-pill.on { background:#fff; color:#111; border-color:#fff; }
 .g-pill.right { outline:2px solid var(--ok); outline-offset:2px; }
+.cz-txt { background:#fff; color:#111; border-radius:18px; padding:14px 16px; font-size:1.08rem; font-weight:600; line-height:2.15; }
+.cz { font:inherit; font-weight:800; display:inline-block; line-height:1.35; padding:3px 9px; border-radius:9px; border:2px dashed #9a86c9; background:#f4f0fc; color:#111; min-width:74px; text-align:center; cursor:pointer; }
+.cz.cur { border:2px solid #7c3aed; background:#e4d8fb; } .cz.in { border-style:solid; }
+span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; background:#e3f6ec; color:#0b5d3a; } .cz.ko { border:2px solid #c62842; background:#fde8ec; color:#a11830; text-decoration:line-through; }
+.cz-pool { display:flex; flex-wrap:wrap; gap:8px; } .cz-pool .g-chip { width:auto; font-size:1rem; } .cz-pool .g-chip.used { opacity:.25; }
 .g-go { margin-top:4px; padding:15px; border:none; border-radius:18px; background:#111; color:#fff; font-weight:900; font-size:1rem; cursor:pointer; }
 .g-go:disabled { opacity:.4; cursor:default; }
 /* GIOCO «TRASCINA AL POSTO GIUSTO» */
@@ -1589,6 +1595,7 @@ function renderQ() {
   else if (isOrderQ(q)) renderOrder(q);
   else if (isClassQ(q)) renderClass(q);
   else if (isPlaceQ(q)) renderPlace(q);
+  else if (isClozeQ(q)) renderCloze(q);
   else if (isDefineQ(q)) renderDefine(q);
   else if (isOpenQ(q)) renderOpen(q);
   else if (isNumQ(q)) {
@@ -1700,7 +1707,39 @@ function isClassQ(q) { return q && q.type === 'classify'; }
 //          mettere l'etichetta di una zona-cerchio, name: come la zona compare nel resoconto}]
 //   texts: [{x, y, t, size}] scritte fisse; items: [{t:"etichetta", z:indice_zona_giusta}]
 function isPlaceQ(q) { return q && q.type === 'place'; }
-function isGameQ(q) { return isOrderQ(q) || isClassQ(q) || isPlaceQ(q); }
+// type:"cloze" → frase da completare toccando le parole.
+//   text: la frase, con i buchi tra doppie quadre «[[parola]]»; extra: parole in più che non servono.
+function isClozeQ(q) { return q && q.type === 'cloze'; }
+function clozeParts(q) { return q.text.split(/\[\[(.+?)\]\]/); }             // dispari = le parole giuste
+function clozeWords(q) { return clozeParts(q).filter((_, i) => i % 2); }
+function renderCloze(q) {
+  G._opts = null; G._corrOrig = null;
+  const words = [...clozeWords(q), ...(q.extra || [])];
+  G.clz = { words, pool: shuffle(words.map((_, i) => i)), at: clozeWords(q).map(() => null), cur: 0 };
+  drawCloze(false);
+}
+function drawCloze(done) {
+  const q = G.qs[G.idx], c = G.clz, sol = clozeWords(q), all = c.at.every(x => x !== null);
+  const phrase = clozeParts(q).map((p, i) => {
+    if (!(i % 2)) return escHtml(p);
+    const k = (i - 1) / 2, w = c.at[k] === null ? '' : c.words[c.at[k]];
+    if (done) return w === sol[k] ? `<span class="cz ok">${escHtml(w)}</span>` : `${w ? `<span class="cz ko">${escHtml(w)}</span> ` : ''}<span class="cz ok">${escHtml(sol[k])}</span>`;
+    return `<button class="cz ${w ? 'in' : ''} ${c.cur === k ? 'cur' : ''}" aria-label="${w ? escHtml(w) + ', tocca per togliere' : 'buco ' + (k + 1)}" onclick="clozeHole(${k})">${w ? escHtml(w) : '&nbsp;'}</button>`;
+  }).join('');
+  document.getElementById('opts').innerHTML = `<div class="game">
+    <div class="cz-txt">${phrase}</div>
+    ${done ? '' : `<div class="g-lab">${all ? 'Frase completa: rileggila e conferma' : 'Tocca le parole che mancano. Alcune sono in più'}</div>
+    <div class="cz-pool">${c.pool.map(i => `<button class="g-chip ${c.at.includes(i) ? 'used' : ''}" ${c.at.includes(i) || all ? 'disabled' : ''} onclick="clozePick(${i})">${escHtml(c.words[i])}</button>`).join('')}</div>
+    <button class="g-go" ${all ? '' : 'disabled'} onclick="confirmGame(false)">Conferma</button>`}
+  </div>`;
+}
+function clozePick(i) {
+  if (Date.now() < (G.lockUntil || 0)) return;
+  const c = G.clz; if (c.cur < 0 || c.at.includes(i)) return;
+  c.at[c.cur] = i; c.cur = c.at.indexOf(null); drawCloze(false);
+}
+function clozeHole(k) { if (Date.now() < (G.lockUntil || 0)) return; G.clz.at[k] = null; G.clz.cur = k; drawCloze(false); }
+function isGameQ(q) { return isOrderQ(q) || isClassQ(q) || isPlaceQ(q) || isClozeQ(q); }
 function renderPlace(q) {
   G._opts = null; G._corrOrig = null;
   G.plc = { pool: shuffle(q.items.map((_, i) => i)), at: {}, sel: null };
@@ -1829,7 +1868,7 @@ function confirmGame(timeout) {
   if (!timeout && Date.now() < (G.lockUntil || 0)) return;
   if (document.getElementById('btn-next').classList.contains('on')) return;
   stopTmr();
-  let ok, chosen, correct, part;
+  let ok, chosen, correct, part, tot = q.items?.length;
   if (isOrderQ(q)) {
     const seq = G.ord.seq;
     ok = seq.length === q.items.length && seq.every((x, k) => x.i === k);
@@ -1845,6 +1884,14 @@ function confirmGame(timeout) {
     chosen = q.items.map((x, i) => `${x.t}: ${at[i] !== undefined ? plZoneName(q, at[i]) : '—'}`).join('; ');
     correct = q.items.map(x => `${x.t}: ${plZoneName(q, x.z)}`).join('; ');
     drawPlace(true);
+  } else if (isClozeQ(q)) {
+    const c = G.clz, sol = clozeWords(q), put = c.at.map(i => i === null ? '—' : c.words[i]);
+    tot = sol.length;
+    part = put.filter((w, k) => w === sol[k]).length / tot;
+    ok = part === 1;
+    chosen = put.join(' · ');
+    correct = sol.join(' · ');
+    drawCloze(true);
   } else {
     const c = G.cls;
     ok = q.items.every((x, i) => c.sel[i] === x.c);
@@ -1859,10 +1906,10 @@ function confirmGame(timeout) {
   else pts = Math.round(PTS.mid * part * 0.8);           // punti in proporzione, anche se non è tutto giusto
   G.score += pts;
   G.ans.push({ q:q.q, ok, chosen: chosen || '—', correct, exp:q.explanation || '' });
-  const nOk = Math.round(part * q.items.length);
+  const nOk = Math.round(part * tot);
   showFB(ok, pts, (ok ? '' : 'Soluzione: ' + correct + '. ') + (q.explanation || ''), !!timeout);
   if (!ok && !timeout && nOk > 0)
-    document.getElementById('fb-main').textContent = `Quasi! ${nOk} su ${q.items.length} al posto giusto · +${pts} punti`;
+    document.getElementById('fb-main').textContent = `Quasi! ${nOk} su ${tot} al posto giusto · +${pts} punti`;
   document.getElementById('slive').textContent = `⭐ ${G.score}`;
   document.getElementById('btn-next').classList.add('on');
 }
