@@ -129,17 +129,17 @@ window.VERIFICHE = [
     subject: "matematica",
     date:    "2026-12-16",
     title:   "📐 Compito in classe di geometria",
-    what:    "Argomenti non scritti sul registro. I più probabili: criteri di congruenza e triangolo isoscele, poi assiomi e angoli. I gradi sono da confermare: chiedi a un compagno o al prof che cosa c'è",
+    what:    "Gli argomenti del compito non sono scritti. Dalle lezioni sul registro, i più probabili: criteri di congruenza e triangolo isoscele, con le dimostrazioni. Poi assiomi e angoli (cap. G1). I gradi sul registro non ci sono",
     when:    "mercoledì 16 dicembre, ore 10-11",
     steps: [
       { k: "Sabato 12", d: "Prima la scheda «Come si fa una dimostrazione». Poi il triangolo isoscele: il teorema, e la dimostrazione a voce senza guardare",
         items: ["geo-dimostrazione", "geo-isoscele", "geo-isoscele-pdf"] },
       { k: "Domenica 13", d: "Criteri di congruenza: di' a voce i due enunciati. Poi rifai da solo uno dei problemi già svolti (3, 6, 7 o 8), con ipotesi, tesi e conclusione",
         items: ["cri-1", "pdf-2"], tests: ["criteri-2"] },
-      { k: "Lunedì 14", d: "Un problema nuovo della scheda di matematika.it: l'1 o il 4. Disegno, ipotesi, tesi, tre coppie con il perché, criterio. Chiedi che cosa c'è nel compito",
-        items: ["geo-dimostrazione"], tests: ["criteri-3"] },
-      { k: "Martedì 15", d: "Ripasso a voce: i criteri, il teorema del triangolo isoscele, gli assiomi. I gradi solo se sono nel compito, o se avanza tempo",
-        items: ["pdf-2", "html-1", "geo-gradi-es-pdf"], tests: ["gradi-1"] }
+      { k: "Lunedì 14", d: "Dal foglio stampato: esercizi 2 e 3. Disegno, ipotesi, tesi, tre coppie con il perché, criterio. Poi i due criteri a voce. Guarda sul quaderno le lezioni del 9 e 10 dicembre: c'è scritto che cosa c'è nel compito?",
+        items: ["geo-dimostrazione", "pdf-2"], tests: ["criteri-3"] },
+      { k: "Martedì 15", d: "Dal foglio stampato: esercizio 6, il teorema del triangolo isoscele. Poi assiomi e angoli a voce. L'esercizio 4 solo se avanza tempo",
+        items: ["geo-isoscele", "html-1"], tests: ["assiomi-g1"] }
     ]
   },
   {
