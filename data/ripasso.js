@@ -143,6 +143,8 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#dc2626",
     "items": [
+      { "id": "sto-pers5", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🌳 Le guerre persiane in 5 passi: lo schema che cresce", "html": "ripasso/storia-guerre-persiane-5-passi.html", "pages": "5 giorni da circa 15 minuti, slide del prof e pp. 214-220: i nomi delle parti li pensi tu" },
+      { "id": "sto-pers5-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Le guerre persiane in 5 passi, da stampare (6 pagine)", "pdf": "stampa/storia-guerre-persiane-5-passi.pdf", "pdfPages": 6, "pages": "Lo stesso percorso sul foglio, con la linea del tempo" },
       { "id": "sto7-sintesi-html", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 Sparta e Atene fino a Solone: la sintesi (telefono e PC)", "html": "ripasso/storia-cap7-sintesi.html", "pages": "pp. 184-195 e le slide del prof: tre gruppi sociali, rhétra di Licurgo, arconti, Dracone, Solone, confronto" },
       { "id": "sto7-sintesi-pdf", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 La sintesi da stampare (5 pagine)", "pdf": "stampa/storia-cap7-sintesi.pdf", "pdfPages": 5, "pages": "Con 3 domande a voce per ogni parte" },
       { "id": "sto7-tutor", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "🎤 Il tutor (ChatGPT con la voce): pezzi 11 e 12", "html": "ripasso/storia-interrogazione.html", "pages": "Stesso tutor di storia: scegli Sparta o Atene" },
