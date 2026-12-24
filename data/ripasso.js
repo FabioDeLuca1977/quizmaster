@@ -9,6 +9,8 @@ window.REVIEW = [
     "icon": "🧪",
     "color": "#0891b2",
     "items": [
+      { "id": "chim-green5", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🌳 La Green Chemistry in 5 passi: lo schema che cresce", "html": "ripasso/chimica-green-5-passi.html", "pages": "5 giorni da circa 15 minuti, pp. 94-95: i 12 principi li dividi tu in gruppi" },
+      { "id": "chim-green5-pdf", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🖨️ La Green Chemistry in 5 passi, da stampare (5 pagine)", "pdf": "stampa/chimica-green-5-passi.pdf", "pdfPages": 5, "pages": "Lo stesso percorso sul foglio" },
       { "id": "chim-v1", "topic": "Chimica · interrogazione", "title": "Ripasso lampo (video, 45 secondi)", "file": "video/scienze/chimica-ripasso-lampo.mp4", "dur": 44, "pages": "Tutto in 45 secondi", "test": "chim-verifica" },
       { "id": "chim-esempi", "topic": "Chimica · interrogazione", "title": "🎤 Il tutor con gli esempi: studio, ripasso veloce o interrogazione (ChatGPT con la voce)", "html": "ripasso/chimica-esempi-tutor.html", "pages": "Ogni idea parte da un esempio del libro: acqua di mare, ruggine, ghiaccio secco, pentola a pressione" },
       { "id": "chim-interr", "topic": "Chimica · interrogazione", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/chimica-interrogazione.html", "pages": "Solo il tuo libro: un pezzo alla volta, oppure domande come all'orale" },
@@ -144,7 +146,7 @@ window.REVIEW = [
     "color": "#dc2626",
     "items": [
       { "id": "sto-pers5", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🌳 Le guerre persiane in 5 passi: lo schema che cresce", "html": "ripasso/storia-guerre-persiane-5-passi.html", "pages": "5 giorni da circa 15 minuti, slide del prof e pp. 214-220: i nomi delle parti li pensi tu" },
-      { "id": "sto-pers5-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Le guerre persiane in 5 passi, da stampare (6 pagine)", "pdf": "stampa/storia-guerre-persiane-5-passi.pdf", "pdfPages": 6, "pages": "Lo stesso percorso sul foglio, con la linea del tempo" },
+      { "id": "sto-pers5-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Le guerre persiane in 5 passi, da stampare (6 pagine)", "pdf": "stampa/storia-guerre-persiane-5-passi.pdf", "pdfPages": 6, "pages": "Lo stesso percorso sul foglio, con la linea del tempo e i nomi in più del libro" },
       { "id": "sto7-sintesi-html", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 Sparta e Atene fino a Solone: la sintesi (telefono e PC)", "html": "ripasso/storia-cap7-sintesi.html", "pages": "pp. 184-195 e le slide del prof: tre gruppi sociali, rhétra di Licurgo, arconti, Dracone, Solone, confronto" },
       { "id": "sto7-sintesi-pdf", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 La sintesi da stampare (5 pagine)", "pdf": "stampa/storia-cap7-sintesi.pdf", "pdfPages": 5, "pages": "Con 3 domande a voce per ogni parte" },
       { "id": "sto7-tutor", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "🎤 Il tutor (ChatGPT con la voce): pezzi 11 e 12", "html": "ripasso/storia-interrogazione.html", "pages": "Stesso tutor di storia: scegli Sparta o Atene" },

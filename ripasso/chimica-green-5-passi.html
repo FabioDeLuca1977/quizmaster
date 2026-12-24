@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scienze · La Green Chemistry in 5 passi</title>
+<style>
+:root{--acc:#15803d;--noi:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1b1b1b;font:19px/1.5 "Segoe UI",Verdana,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:25px;line-height:1.25;color:var(--acc);margin:4px 0 8px} h2{font-size:22px;line-height:1.3;margin:6px 0 8px}
+p{margin:8px 0} sub{font-size:70%;line-height:0} ol,ul{padding-left:26px;margin:8px 0} li{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top button{border:0;background:#f3f4f6;border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px;white-space:nowrap}
+.bar{flex:1;height:10px;background:#eee;border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--acc)}
+.k{font-size:16px;font-weight:700;color:#555;margin:0}
+.noi{color:var(--noi);font-weight:600}
+.day{display:block;width:100%;text-align:left;border:2px solid #cfe8d7;background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.day b{display:block;font-size:20px}.day span{color:#555;font-size:17px}
+.go{display:block;width:100%;border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:16px;min-height:54px}
+.go[hidden]{display:none}
+.op{display:block;width:100%;text-align:left;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 16px;margin:9px 0;min-height:52px}
+.op.ok{border-color:#15803d;background:#ecfdf3;font-weight:700}.op.no{opacity:.45;text-decoration:line-through}
+.op:disabled{cursor:default;color:inherit}
+.fb{border-radius:12px;padding:10px 14px;background:#fff8e1;margin-top:10px}.fb.si{background:#ecfdf3}
+.ex{border-left:6px solid var(--c,var(--acc));background:#faf7f5;border-radius:8px;padding:12px 16px;font-size:21px;display:flex;gap:14px;align-items:center}
+.bs{flex-shrink:0;width:88px}
+.gap{display:inline-block;min-width:80px;border-bottom:3px solid var(--c,#555);text-align:center;font-weight:700}
+.ra{border:2px solid var(--c);border-radius:14px;margin:12px 0;overflow:hidden}
+.ra>.h{background:var(--c);color:#fff;padding:8px 14px;width:100%;border:0;text-align:left;display:block}
+.ra>.h b{display:block;font-size:20px}.ra>.h span{font-size:16px}
+.ra .in{padding:4px 12px 10px}
+.gr{font-size:16px;font-weight:700;color:#555;margin-top:8px}
+.fo{border-left:4px solid var(--c);padding:4px 0 4px 12px;margin:7px 0}.fo b.n{color:var(--c)}
+.fo.vu{border-left-style:dashed;color:#666}
+.fo small{display:block;font-size:17px}
+.inp{font:inherit;width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:3px 0 8px}
+.cop{display:block;width:100%;text-align:left;border:2px dashed var(--c,#888);border-radius:12px;background:#fff;padding:12px 14px;margin:9px 0;min-height:52px}
+.sc{border:2px solid var(--c,#888);border-radius:12px;padding:10px 14px;margin:9px 0}
+.due{display:flex;gap:8px;margin-top:8px}.due button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px;min-height:46px;font-size:17px}
+.due button[aria-pressed=true]{border-color:#1b1b1b;background:#f3f4f6;font-weight:700}
+label.ck{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:44px}label.ck input{width:24px;height:24px;flex-shrink:0}
+.lk{border:0;background:none;text-decoration:underline;color:#444;padding:12px 0;font-size:17px}
+details{background:#eefaf1;border-radius:12px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:30px}
+</style></head><body><main id="m"></main>
+<script>
+const C=["#15803d", "#c2410c", "#1d4ed8", "#7c3aed"], KEY='quizmaster:schema-green-chemistry';
+/* v: '', titolo, '', spiegazione con ___, [parole: giusta per prima], [], pagina */
+const R=[{"n": "Meno scarti", "q": "Come produco meno rifiuti?", "t": "principi 1, 2, 8", "p": "94-95", "v": [["", "1. Evitare la produzione di scarti", "", "È meglio ___ gli scarti che trattarli dopo. Danneggiano l’ambiente e smaltirli ha un ___.", [["evitare", "aumentare", "nascondere"], ["costo", "vantaggio", "colore"]], [], "94"], ["", "2. Massimizzare l’economia atomica (atom economy)", "", "Il maggior numero possibile di ___ deve finire nel prodotto. Quelli non usati sono uno ___.", [["atomi", "solventi", "rifiuti"], ["scarto", "guadagno", "catalizzatore"]], [], "94"], ["", "8. Diminuire il numero dei passaggi di sintesi", "", "Sintesi: preparare una sostanza partendo da altre. Ogni passaggio richiede ___ e genera ___.", [["energia", "plastica", "enzimi"], ["rifiuti", "atomi nuovi", "alberi"]], [], "94"]]}, {"n": "Sostanze più sicure", "q": "Quali sostanze scelgo?", "t": "principi 3, 4, 5", "p": "94-95", "v": [["", "3. Progettare sintesi meno pericolose", "", "Le ___ devono essere il meno possibile pericolose per l’uomo e per l’ambiente.", [["materie prime", "magliette", "temperature"]], [], "94"], ["", "4. Progettare composti più sicuri", "", "Farmaci, cosmetici, conservanti: devono funzionare e non essere ___.", [["tossici", "utili", "sicuri"]], [], "94"], ["", "5. Usare solventi e condizioni di reazione più sicuri", "", "Solventi: servono a portare in soluzione le sostanze. Non devono essere ___ né dannosi per la salute.", [["infiammabili", "rinnovabili", "facili da smaltire"]], [], "94"]]}, {"n": "Energia e materiali", "q": "Come li uso meglio?", "t": "principi 6, 7, 9", "p": "94-95", "v": [["", "6. Migliorare l’efficienza energetica", "", "Reazioni a temperatura vicina a quella ___ e a bassa ___.", [["ambiente", "del fuoco", "dell’acqua che bolle"], ["pressione", "qualità", "sicurezza"]], [], "94"], ["", "7. Utilizzare materie prime rinnovabili", "", "Per esempio di origine ___. Così si dipende meno dal ___.", [["vegetale", "minerale", "industriale"], ["petrolio", "sole", "vento"]], [], "94"], ["", "9. Usare processi catalitici", "", "Il catalizzatore rende la reazione più ___ e non si ___. Gli enzimi sono catalizzatori naturali.", [["veloce", "lenta", "pericolosa"], ["consuma", "rigenera", "usa"]], [], "94"]]}, {"n": "Controlli e dopo l’uso", "q": "Che cosa può succedere?", "t": "principi 10, 11, 12", "p": "94-95", "v": [["", "10. Progettare reagenti e prodotti che si degradano dopo l’uso", "", "Degradarsi: scomporsi. La ___ ci mette molto tempo e mette in pericolo la vita marina.", [["plastica", "carta", "frutta"]], [], "94"], ["", "11. Effettuare analisi in tempi reali", "", "Si controlla ogni ___ della produzione, per avere prodotti puri.", [["fase", "negozio", "legge"]], [], "95"], ["", "12. Minimizzare il pericolo di incidenti", "", "Sostanze non infiammabili né ___. Impianti con ___ contro polveri e gas inquinanti.", [["esplosive", "naturali", "vegetali"], ["filtri", "finestre", "solventi"]], [], "95"]]}];
+const L1=[["La chimica verde è un insieme di ___ per ricercare e produrre in modo ___ (che non danneggia l’ambiente).", [["principi", "macchine", "rifiuti"], ["ecocompatibile", "economico", "veloce"]], "94"], ["Il suo obiettivo è ridurre, o al limite eliminare, le sostanze ___ per l’uomo e per l’ambiente.", [["nocive", "utili", "rinnovabili"]], "94"]],
+L2=[["Economia ___: nulla va sprecato. È diversa dall’economia lineare.", [["circolare", "lineare", "atomica"]], "95"], ["LCA (Life Cycle Assessment): valuta l’impronta ___ di un prodotto lungo tutto il suo ___.", [["ambientale", "digitale", "economica"], ["ciclo di vita", "prezzo", "peso"]], "95"]];
+const FO=["1. ___<br>2. ___<br>3. ___<br>4. ___<br>5. post-consumo", [["pre-produzione", "consumo", "distribuzione"], ["produzione", "consumo", "distribuzione"], ["distribuzione", "consumo", "riciclo"], ["consumo", "pre-produzione", "produzione"]], "95"], FC=["pre-produzione: materie prime", "produzione: energia ed emissioni", "distribuzione: trasporto", "consumo: energia ed emissioni", "post-consumo: smaltimento, riuso o riciclo"], RI=["Riduzione", "Riuso", "Riciclo", "Raccolta", "Recupero"];
+const PP=[["Che cos’è? Che cosa vuole?", "p. 94, in alto", "Che cos’è"], ["Quali regole segue?", "pp. 94-95", "I 12 principi"], ["Come giudico un prodotto?", "p. 95, riquadro rosa", "La vita di un prodotto"], ["Che cosa posso fare io?", "p. 95, in basso", "Le cinque R"]], CP=["#be185d", "#15803d", "#0f766e", "#b45309"], CH=["La chimica verde è un insieme di principi per ricercare e produrre in modo ecocompatibile (che non danneggia l’ambiente).", "Il suo obiettivo è ridurre, o al limite eliminare, le sostanze nocive per l’uomo e per l’ambiente."];
+const D3=[["Che cos’è la green chemistry e qual è il suo obiettivo?", "È un insieme di principi per ricercare e produrre in modo ecocompatibile. Vuole ridurre, o eliminare, le sostanze nocive per l’uomo e per l’ambiente.", "94"], ["Scegli tre principi e spiegali con parole tue.", "Vanno bene tre qualsiasi: conta che la spiegazione corrisponda a quella dello schema qui sopra.", "94-95"], ["Che cosa succede a una maglietta, dalle materie prime a quando non la usi più?", "Deve dire le cinque fasi in ordine: pre-produzione, produzione, distribuzione, consumo, post-consumo. L’esempio del libro per la pre-produzione: coltivare il cotone consuma molta acqua; un rimedio è il cotone sostenibile o biologico.", "95"]];
+const G=[['1° giorno','Passi 1 e 2 · Guarda, poi lo schema generale'],['2° giorno','Passo 3 · I 12 principi in quattro gruppi'],['3° giorno','Passo 4 · Che cos’è, e i primi due gruppi'],['4° giorno','Passo 4 · Gli altri due gruppi, e la vita di un prodotto'],['5° giorno','Passo 5 · A libro chiuso']];
+
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+for(const k of['n','d','w','pos','done','riv'])if(!S[k]||typeof S[k]!='object')S[k]={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pag=p=>(p.includes('-')?'pp. ':'p. ')+p;
+/* frase con i buchi: i primi k sono riempiti */
+const frase=(d,g,k)=>{let i=0;return d.replace(/___/g,()=>{const s=i<k?`<b class="gap">${g[i][0]}</b>`:'<span class="gap" aria-label="parola che manca">?</span>';i++;return s})};
+
+/* lo schema, con quello che è stato trovato finora */
+function albero(rami=[0,1,2,3],tutto){
+  return rami.map(k=>{const r=R[k];
+    return `<div class="ra" style="--c:${C[k]}"><div class="h"><b>${r.n}</b><span>${r.q}</span></div><div class="in">`+r.v.map((x,i)=>{
+      const id=k+'.'+i,n=tutto||S.n[id]||S.d[id];
+      return (n?`<div class="fo"><b class="n">${x[1]}</b>${tutto||S.d[id]?`<small>${frase(x[3],x[4],9)}</small>`:''}</div>`:'<div class="fo vu">ancora da trovare</div>')}).join('')+'</div></div>'}).join('')}
+
+/* ---- le schermate di ogni giorno ---- */
+const testo=(k,h)=>({k,h}), T3='Passo 3 · In quale gruppo?', T4='Passo 4 · Le spiegazioni';
+const prima=rami=>({k:'Prima di cominciare',h:`<h2>Di’ a voce lo schema dell’altra volta</h2><p>Bastano due minuti. Poi controlla.</p><button class="cop" data-schema="${rami}">Tocca per controllare</button>`});
+const ORD=R.flatMap((r,k)=>r.v.map((x,i)=>[k,i,parseInt(x[1])])).sort((a,b)=>a[2]-b[2]);
+const nome=(k,i)=>{const x=R[k].v[i];return{k:T3,qs:[[k,...[0,1,2,3].filter(j=>j!=k)].map(j=>`<b style="color:${C[j]}">${R[j].n}</b><br>${R[j].q}`)],p:x[6],no:'Noi l’abbiamo messo in un altro gruppo. Se sai dire perché lo metti qui, va bene anche la tua idea. Ora prova un altro gruppo.',brk:R[k].n,
+  h:`<h2>Dove lo metti?</h2><div class="ex"><b>${x[1]}</b></div><p>Se non è chiaro, leggilo a ${pag(x[6])}.</p>`,
+  ok:()=>{S.n[k+'.'+i]=1},dopo:`Ora è nel gruppo <b>${R[k].n}</b>.`}};
+const def=(k,i)=>{const x=R[k].v[i];return{k:T4,c:k,qs:x[4],p:x[6],
+  h:n=>`<h2 style="color:${C[k]}">${x[1]}</h2><div class="ex"><span>${frase(x[3],x[4],n)}</span></div>`,
+  ok:()=>{S.d[k+'.'+i]=1},dopo:'👉 Ora copri lo schermo e dilla a voce.'}};
+const coll=([d,o,p,e])=>({k:'Passo 4 · Completa',qs:o,p,h:n=>`<h2>Completa</h2><div class="ex"><span>${frase(d,o,n)}</span></div>`,dopo:e||'👉 Ora dilla a voce, tutta intera.'});
+const cresce=(ramo,t)=>({k:'Lo schema cresce',h:()=>`<h2>${t}</h2>${albero([ramo])}`});
+const fine=t=>({k:'Fatto',h:`<h2>Per oggi basta così</h2><p>${t}</p>`,fine:1});
+function giorno(g){
+  if(g==0)return[
+   testo('Passo 1 · Guarda','<h2>Comincia da quello che sai</h2><p>Di’ a voce <b>tre cose che a casa buttate nella raccolta differenziata</b>.</p>'),
+   testo('Passo 1 · Guarda','<h2>Guarda le pagine 94 e 95 del libro di chimica</h2><p>Solo titoli, disegni e parole in grassetto. Tocca quello che trovi:</p>'+["il disegno del cestino", "il disegno del teschio", "il disegno del fulmine", "la tabella della maglietta", "le cinque «R»"].map(t=>`<label class="ck"><input type="checkbox"><span>${t}</span></label>`).join('')),
+   testo('Passo 2 · Schema generale','<h2>L’argomento ha quattro parti</h2><p>Per ogni parte c’è una domanda. Il nome lo pensi <b>tu</b>.</p><p class="noi">👉 Green chemistry, chimica verde e chimica sostenibile sono la stessa cosa.</p>'),
+   ...PP.map(([q,p],k)=>({k:'Passo 2 · Schema generale',h:()=>`<div class="ra" style="--c:${CP[k]}"><div class="h"><b>Parte ${k+1}</b><span>${p}</span></div></div><h2>${q}</h2><p>Guarda il libro, ${p}.</p><p><label for="w">Che nome dai a questa parte? Bastano <b>due o tre parole</b>.</label></p><input class="inp" id="w" data-w="${k}" maxlength="40" autocomplete="off" value="${esc(S.w[k]||'')}"><p>Se preferisci, dillo solo a voce.</p>`})),
+   {k:'Passo 2 · Schema generale',h:()=>'<h2>I tuoi nomi e i nostri</h2><p>Possono essere diversi. Va bene, se il tuo ti fa ricordare che cosa c’è dentro.</p>'+PP.map(([q,p,n],k)=>`<div class="ra" style="--c:${CP[k]}"><div class="h"><b>${n}</b><span>${q}</span></div>${S.w[k]?`<div class="in"><p>Il tuo nome: <b>${esc(S.w[k])}</b></p></div>`:''}</div>`).join('')},
+   {k:'Passo 2 · Schema generale',h:'<h2>Di’ a voce le quattro parti</h2><p>Per ogni parte, anche la sua domanda. Poi tocca e controlla.</p>'+PP.map(([q,p,n],k)=>`<button class="cop" style="--c:${CP[k]}" data-sc="<b>${n}</b><br>${q}">Parte ${k+1}</button>`).join('')},
+   fine('Hai le quattro parti grandi. La prossima volta metti in gruppi i 12 principi.')];
+  if(g==1)return[
+   {k:'Prima di cominciare',h:'<h2>Di’ a voce le quattro parti</h2><p>Poi tocca e controlla.</p>'+PP.map(([q,p,n],k)=>`<button class="cop" style="--c:${CP[k]}" data-sc="<b>${n}</b><br>${q}">Parte ${k+1}</button>`).join('')},
+   testo(T3,'<h2>Dodici principi, quattro gruppi</h2><p>Dodici regole in fila sono difficili da ricordare. Quattro gruppi da tre sono più facili.</p>'+R.map((r,k)=>`<div class="fo" style="--c:${C[k]}"><b class="n">${r.n}</b><small>${r.q}</small></div>`).join('')+'<p class="noi">👉 I gruppi sono nostri. Il libro mette i principi in fila, da 1 a 12.</p>'),
+   ...ORD.map(([k,i])=>nome(k,i)),
+   {k:'Lo schema cresce',h:()=>'<h2>I tuoi 12 principi</h2>'+albero()},
+   {k:'Passo 3 · La vita di un prodotto',qs:FO[1],p:FO[2],h:n=>`<h2>Metti in ordine le fasi</h2><p>Una maglietta, dall’inizio alla fine:</p><div class="ex"><span>${frase(FO[0],FO[1],n)}</span></div>`,dopo:'👉 Ora dille a voce, in ordine.'},
+   {k:'Passo 3 · Le cinque R',h:'<h2>Cinque parole che cominciano con R</h2><p>Sono in basso a p. 95. Cercale e dille a voce, poi tocca.</p>'+RI.map((x,k)=>`<button class="cop" data-sc="<b>${x}</b>">R ${k+1}</button>`).join('')},
+   fine('I 12 principi sono nei gruppi. La prossima volta aggiungi le spiegazioni dei primi due gruppi.')];
+  if(g==2||g==3){const ra=g==2?[0,1]:[2,3];return[
+   prima(g==2?'nomi':'0,1'),
+   ...(g==2?L1.map(coll):[]),
+   ...ra.flatMap(k=>[...R[k].v.map((_,i)=>def(k,i)),cresce(k,'Questo gruppo adesso')]),
+   ...(g==3?L2.map(coll):[]),
+   fine(g==2?'I primi due gruppi sono completi. La prossima volta gli altri due.':'Lo schema è completo. La prossima volta lo rifai a libro chiuso.')]}
+  return[
+   testo('Passo 5 · A libro chiuso','<h2>Chiudi il libro</h2><p>Una parte alla volta: di’ a voce i principi e le spiegazioni. Poi tocca e controlla.</p><p>Se preferisci, disegna lo schema su un foglio e usa l’app per controllare.</p>'),
+   {k:'Passo 5 · A libro chiuso',h:'<h2>Quali sono le quattro parti?</h2>'+PP.map(([q,p,n],k)=>`<button class="cop" style="--c:${CP[k]}" data-sc="<b>${n}</b><br>${q}">Parte ${k+1}</button>`).join('')},
+   {k:'Passo 5 · A libro chiuso',h:'<h2>Che cos’è la green chemistry?</h2><p>E che cosa vuole? Dillo a voce, poi tocca.</p>'+CH.map((x,k)=>`<button class="cop" data-sc="${x}">${k?'Che cosa vuole':'Che cos’è'}</button>`).join('')},
+   {k:'Passo 5 · A libro chiuso',h:'<h2>Quali sono i quattro gruppi?</h2>'+R.map((r,k)=>`<button class="cop" style="--c:${C[k]}" data-sc="<b>${r.n}</b><br>${r.q}">Gruppo ${k+1}</button>`).join('')},
+   ...R.map((r,k)=>({k:'Passo 5 · A libro chiuso',h:()=>`<h2 style="color:${C[k]}">${r.n}</h2><p>${r.q} Qui ci sono <b>${r.v.length} principi</b>. Dilli, poi tocca.</p>`+r.v.map((x,i)=>`<div><button class="cop" style="--c:${C[k]}" data-riv="${k}.${i}">Principio ${i+1}</button></div>`).join('')})),
+   {k:'Passo 5 · A libro chiuso',h:'<h2>Le cinque fasi della vita di un prodotto</h2><p>Dille in ordine, poi tocca.</p>'+FC.map((x,k)=>`<button class="cop" data-sc="<b>${k+1}.</b> ${x}">Fase ${k+1}</button>`).join('')},
+   {k:'Passo 5 · A libro chiuso',h:'<h2>Le cinque R</h2><p>Dille a voce, poi tocca.</p>'+RI.map((x,k)=>`<button class="cop" data-sc="<b>${x}</b>">R ${k+1}</button>`).join('')},
+   {k:'Passo 5 · Che cosa rivedere',h:()=>{const l=R.flatMap((r,k)=>r.v.map((x,i)=>[k,i,x])).filter(([k,i])=>S.riv[k+'.'+i]);
+     return l.length?'<h2>Da rivedere sul libro</h2>'+l.map(([k,,x])=>`<div class="fo" style="--c:${C[k]}"><b class="n">${x[1]}</b><small>${pag(x[6])}</small></div>`).join('')+'<p>Rileggi solo questi, poi dilli di nuovo a voce.</p>':'<h2>Niente segnato da rivedere</h2><p>Se un principio ti ha fatto pensare a lungo, torna indietro e segnalo.</p>'}},
+   ...D3.map(([q,a,p],i)=>({k:`Domanda a voce ${i+1} di 3`,h:`<h2>${q}</h2><p>Rispondi a voce, senza guardare.</p><button class="cop" data-sc="${a}<br><b>${pag(p)}</b>">Tocca per controllare</button>`})),
+   fine('Hai rifatto lo schema a memoria. Rifallo ancora prima del test: puoi ripetere questo giorno quando vuoi.')];
+}
+
+/* ---- motore ---- */
+let g=-1,i=0,sc=[],buco=0;
+function menu(){g=-1;document.documentElement.style.setProperty('--acc',C[0]);
+  $('#m').innerHTML='<h1>La Green Chemistry: studiare in 5 passi</h1><p>Libro di chimica, pp. 94-95. Lo schema è uno solo e cresce un po’ ogni giorno. Circa 15 minuti alla volta.</p>'+
+  G.map((x,k)=>`<button class="day" data-g="${k}"><b>${S.done[k]?'✓ ':''}${x[0]}${S.pos[k]?' · riprendi':''}</b><span>${x[1]}</span></button>`).join('')+
+  '<p class="noi">👉 Le informazioni sono quelle del libro. I quattro gruppi di principi sono nostri: servono per ricordare.</p>'+
+  '<details><summary>Il metodo, per ogni materia</summary><ol><li><b>Guarda.</b> Di che cosa parla?</li><li><b>Schema generale.</b> Quali sono le parti grandi?</li><li><b>Più dettagliato.</b> Che cosa c’è in ogni parte? Solo i nomi.</li><li><b>Completo.</b> Che cosa vuol dire? Con che cosa si collega?</li><li><b>A libro chiuso.</b> Che cosa so davvero?</li></ol><p>Tre regole: parole, non frasi. Un colore per ramo. Se un ramo ha più di 5 nomi, dividilo in due.</p><p>Che forma ha l’argomento? Se è una lista lunga, dividila in gruppi, come qui.</p></details>'+
+  '<button class="lk" data-tutto>Guarda lo schema fatto finora</button>';scrollTo(0,0)}
+function apri(k){g=k;i=S.pos[k]||0;
+  if(!i){ if(k==1)S.n={}; if(k==4)S.riv={}; if(k==2||k==3)for(const id in S.d)if((k==2?'01':'23').includes(id[0]))delete S.d[id]; save()}
+  sc=giorno(k); if(i>=sc.length)i=0; mostra()}
+function mostra(){const s=sc[i];buco=0;S.pos[g]=i;save();
+  $('#m').innerHTML=`<div class="top"><button data-menu>‹ Giorni</button><div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="${sc.length}" aria-valuenow="${i+1}"><div style="width:${100*(i+1)/sc.length}%"></div></div>${i?'<button data-ind>Indietro</button>':''}</div><p class="k">${s.k}</p><div id="c" style="${s.c!=null?'--c:'+C[s.c]:''}"></div><div id="o"></div><div id="f" aria-live="polite"></div><button class="go" data-av ${s.qs?'hidden':''}>${s.fine?'Chiudi':'Avanti'}</button>`;
+  corpo();if(s.qs)scelte();scrollTo(0,0)}
+function corpo(){const s=sc[i];$('#c').innerHTML=typeof s.h=='function'?s.h(buco):s.h}
+function scelte(){const o=sc[i].qs[buco];sc[i].err=0;
+  $('#o').innerHTML=(sc[i].qs.length>1?`<p class="k">Parola ${buco+1} di ${sc[i].qs.length}</p>`:'')+mix(o.map((t,k)=>`<button class="op" data-op="${k}">${t}</button>`)).join('')}
+function scegli(b){const s=sc[i],ok=b.dataset.op==='0',f=$('#f');
+  if(!ok){b.classList.add('no');b.disabled=true;s.err++;
+    const restano=document.querySelectorAll('.op:not(:disabled)').length;
+    if(restano>1){f.className='fb';f.innerHTML=`${s.no||`Non è questa. Cerca a <b>${pag(s.p)}</b> e riprova.`}`;return}}
+  const giusta=s.qs[buco][0];buco++;corpo();
+  if(buco<s.qs.length){f.className='fb'+(ok?' si':'');f.innerHTML=ok?'Sì. Ora l’altra parola.':`È <b>${giusta}</b> (${pag(s.p)}). Ora l’altra parola.`;scelte();return}
+  document.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.op==='0')x.classList.add('ok')});
+  f.className='fb'+(ok?' si':'');f.innerHTML=(ok?'Sì. ':`${s.brk?'':`È <b>${giusta}</b>: lo trovi a ${pag(s.p)}. `}`)+s.dopo;
+  if(s.ok){s.ok();save()}
+  const a=$('.go');a.hidden=false;a.focus({preventScroll:true});a.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('g'in d)apri(+d.g);
+  else if('menu'in d)menu();
+  else if('ind'in d){i--;mostra()}
+  else if('av'in d){if(sc[i].fine){S.done[g]=1;S.pos[g]=0;save();menu()}else{i++;mostra()}}
+  else if('op'in d)scegli(b);
+  else if('sc'in d){const x=document.createElement('div');x.className='sc';x.style.cssText=b.style.cssText;x.innerHTML=d.sc;b.replaceWith(x)}
+  else if('schema'in d){const x=document.createElement('div');x.innerHTML=d.schema=='nomi'?R.map((r,k)=>`<div class="ra" style="--c:${C[k]}"><div class="h"><b>${r.n}</b><span>${r.q}</span></div><div class="in">${r.v.map(v=>`<div class="fo"><b class="n">${v[1]}</b></div>`).join('')}</div></div>`).join(''):albero(d.schema.split(',').map(Number),1);b.replaceWith(x)}
+  else if('riv'in d){const[k,j]=d.riv.split('.'),x=R[k].v[j],p=b.parentNode;p.innerHTML=`<div class="sc" style="--c:${C[k]}"><b>${x[1]}</b><br>${frase(x[3],x[4],9)}<div class="due"><button data-seg="0" data-id="${d.riv}" aria-pressed="false">Lo sapevo</button><button data-seg="1" data-id="${d.riv}" aria-pressed="${!!S.riv[d.riv]}">Da rivedere</button></div></div>`}
+  else if('seg'in d){if(d.seg=='1')S.riv[d.id]=1;else delete S.riv[d.id];save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}
+  else if('tutto'in d){$('#m').innerHTML='<div class="top"><button data-menu>‹ Giorni</button></div><h1>La Green Chemistry</h1>'+albero();scrollTo(0,0)}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.w!=null){S.w[e.target.dataset.w]=e.target.value.trim();save()}});
+menu();
+</script></body></html>
