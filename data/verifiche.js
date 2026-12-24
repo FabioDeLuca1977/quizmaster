@@ -44,9 +44,9 @@ window.VERIFICHE = [
     steps: [
       { k: "Da sabato 2 a martedì 5 · Lo schema, giorni 1-4", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
         items: ["fis-schema5", "fis-schema5-pdf"] },
-      { k: "Sabato 9 · A libro chiuso, poi esercizi", d: "Il 5° giorno dello schema. Pausa. Poi le regole per gli esercizi e p. 73 n. 19 e 20",
+      { k: "Sabato 9 · A libro chiuso, poi esercizi", d: "Il 5° giorno dello schema. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
         items: ["fis-schema5", "fis-es-p73-pdf", "fis-es-p73"] },
-      { k: "Domenica 10 · Esercizi", d: "p. 73 n. 26 e p. 74 n. 29",
+      { k: "Domenica 10 · Esercizi", d: "p. 73 n. 19 e 20",
         items: ["fis-es-p73"] },
       { k: "Lunedì 11 · A memoria", d: "Di nuovo il 5° giorno dello schema, a libro chiuso",
         items: ["fis-schema5"] },
