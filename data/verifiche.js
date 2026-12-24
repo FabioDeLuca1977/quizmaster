@@ -10,6 +10,27 @@
 
 window.VERIFICHE = [
   {
+    id:      "fis-verifica-14gen",
+    from:    "2027-01-02",
+    subject: "fisica",
+    date:    "2027-01-14",
+    title:   "Fisica: verifica scritta",
+    what:    "La misura e l'incertezza (cap. 2 fino a p. 59)",
+    when:    "giovedì 14 gennaio",
+    steps: [
+      { k: "Da sabato 2 a mercoledì 6 · Lo schema in 5 passi", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
+        items: ["fis-schema5", "fis-schema5-pdf"] },
+      { k: "Sabato 9 · Esercizi", d: "Le regole per gli esercizi, poi p. 73 n. 19 e 20",
+        items: ["fis-es-p73-pdf", "fis-es-p73"] },
+      { k: "Domenica 10 · Esercizi", d: "p. 73 n. 26 e p. 74 n. 29",
+        items: ["fis-es-p73"] },
+      { k: "Lunedì 11 · A memoria", d: "Di nuovo il 5° giorno dello schema, a libro chiuso",
+        items: ["fis-schema5"] },
+      { k: "Martedì 12 e mercoledì 13", d: "Gli esercizi dove ti sei fermato. Poi un ripasso breve: lo schema a voce",
+        items: ["fis-es-p73", "fis-schema5"] }
+    ]
+  },
+  {
     id:      "piano-4",
     subject: "storia",
     date:    "2026-12-04",
