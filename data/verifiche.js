@@ -10,6 +10,16 @@
 
 window.VERIFICHE = [
   {
+    // page: la scheda apre direttamente una pagina e sta sempre per prima
+    id:      "tabella-2gen",
+    page:    "ripasso/tabella-di-lavoro.html",
+    icon:    "✅",
+    date:    "2027-01-14",
+    title:   "Che cosa faccio oggi",
+    what:    "Le attività del giorno, da spuntare quando hai finito",
+    steps:   []
+  },
+  {
     id:      "civ-green-8gen",
     subject: "scienze",
     date:    "2027-01-08",

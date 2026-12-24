@@ -1304,7 +1304,7 @@ function openRipasso(subj) {
 function verList() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   return (window.VERIFICHE || []).filter(v => (!v.date || new Date(v.date + 'T23:59:59') >= today) && (!v.from || new Date(v.from + 'T00:00:00') <= today))
-    .sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
+    .sort((a, b) => !!b.page - !!a.page || ((a.date || '9') < (b.date || '9') ? -1 : 1));
 }
 function verSubj(v) { return (window.QUIZ_REGISTRY || []).find(s => s.subject === v.subject) || { subject:v.subject, subjectColor:DEF_ACC, subjectIcon:'📌' }; }
 function verDays(v) {
@@ -1316,10 +1316,10 @@ function verDays(v) {
 function buildVerHome() {
   const el = document.getElementById('ver-home'); if (!el) return;
   el.innerHTML = verList().map(v => { const s = verSubj(v);
-    return `<button class="ver-card" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')">
-      <span class="vc-ico">${s.subjectIcon}</span>
-      <span class="vc-txt"><span class="vc-k">📌 Verifica in arrivo${verDays(v)}</span><b>${escHtml(v.title)}</b>
-        <span class="vc-w">${escHtml(v.what)} · ${escHtml(v.when)}</span></span>
+    return `<button class="ver-card" style="--acc:${s.subjectColor}" onclick="${v.page ? `location.href='${v.page}'` : `openVer('${v.id}')`}">
+      <span class="vc-ico">${v.icon || s.subjectIcon}</span>
+      <span class="vc-txt"><span class="vc-k">${v.page ? '📅 La mia tabella' : '📌 Verifica in arrivo' + verDays(v)}</span><b>${escHtml(v.title)}</b>
+        <span class="vc-w">${escHtml(v.what)}${v.when ? ' · ' + escHtml(v.when) : ''}</span></span>
       <span class="vc-go">›</span></button>`; }).join('');
 }
 function openVer(id) {
