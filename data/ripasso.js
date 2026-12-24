@@ -751,6 +751,8 @@ window.REVIEW = [
     "icon": "🇬🇧",
     "color": "#7c3aed",
     "items": [
+      { "id": "en-myday", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🌳 My day: esercizi, e lo schema lo crei tu", "html": "ripasso/inglese-my-day.html", "pages": "4 giorni da circa 15 minuti: le azioni, le ore, he/she/it, il racconto" },
+      { "id": "en-myday-pdf", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🖨️ My day, da stampare (5 pagine)", "pdf": "stampa/inglese-my-day.pdf", "pdfPages": 5, "pages": "Gli stessi esercizi sul foglio, con lo schema da riempire" },
       { "id": "en-wordlist-146", "topic": "Word list p. 146 (per il 4 dicembre)", "title": "📝 Word list di p. 146 ed esercizio 1: la scheda", "html": "ripasso/inglese-word-list-p146.html", "pages": "New Identity A2-B1, p. 146: daily routines, smartphones, le ore, keep it real; un aiuto per le parole difficili" },
       { "id": "en-daily", "topic": "Daily routine · scheda del prof (1 dicembre)", "title": "🎧 Daily routine: ascolta, ripeti, racconta la tua giornata", "html": "ripasso/inglese-daily-routine.html", "pages": "Pearson pp. 39-42: dialogo, 12 azioni, usually, la giornata di Albert. Con gli audio" },
       { "id": "en-gt-1", "topic": "Grammar test · venerdì 27 novembre", "title": "Le regole, una scheda per argomento", "html": "ripasso/inglese-regole-schede.html", "pages": "To be, have got, 's, there is/are, articoli, possessivi, can, this/that, question words, adverbs of manner" },

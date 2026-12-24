@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglese · My day</title>
+<style>
+:root{--acc:#0e7490;--noi:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1b1b1b;font:19px/1.5 "Segoe UI",Verdana,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:25px;line-height:1.25;color:var(--acc);margin:4px 0 8px} h2{font-size:22px;line-height:1.3;margin:6px 0 8px}
+p{margin:8px 0} sub{font-size:70%;line-height:0} ol,ul{padding-left:26px;margin:8px 0} li{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top button{border:0;background:#f3f4f6;border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px;white-space:nowrap}
+.bar{flex:1;height:10px;background:#eee;border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--acc)}
+.k{font-size:16px;font-weight:700;color:#555;margin:0}
+.noi{color:var(--noi);font-weight:600}
+.day{display:block;width:100%;text-align:left;border:2px solid #c5e3ea;background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.day b{display:block;font-size:20px}.day span{color:#555;font-size:17px}
+.go{display:block;width:100%;border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:16px;min-height:54px}
+.go[hidden]{display:none}
+.op{display:block;width:100%;text-align:left;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 16px;margin:9px 0;min-height:52px}
+.op.ok{border-color:#15803d;background:#ecfdf3;font-weight:700}.op.no{opacity:.45;text-decoration:line-through}
+.op:disabled{cursor:default;color:inherit}
+.fb{border-radius:12px;padding:10px 14px;background:#fff8e1;margin-top:10px}.fb.si{background:#ecfdf3}
+.ex{border-left:6px solid var(--c,var(--acc));background:#faf7f5;border-radius:8px;padding:12px 16px;font-size:21px;display:flex;gap:14px;align-items:center}
+.bs{flex-shrink:0;width:88px}
+.gap{display:inline-block;min-width:80px;border-bottom:3px solid var(--c,#555);text-align:center;font-weight:700}
+.ra{border:2px solid var(--c);border-radius:14px;margin:12px 0;overflow:hidden}
+.ra>.h{background:var(--c);color:#fff;padding:8px 14px;width:100%;border:0;text-align:left;display:block}
+.ra>.h b{display:block;font-size:20px}.ra>.h span{font-size:16px}
+.ra .in{padding:4px 12px 10px}
+.gr{font-size:16px;font-weight:700;color:#555;margin-top:8px}
+.fo{border-left:4px solid var(--c);padding:4px 0 4px 12px;margin:7px 0}.fo b.n{color:var(--c)}
+.fo.vu{border-left-style:dashed;color:#666}
+.fo small{display:block;font-size:17px}
+.inp{font:inherit;width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:3px 0 8px}
+.cop{display:block;width:100%;text-align:left;border:2px dashed var(--c,#888);border-radius:12px;background:#fff;padding:12px 14px;margin:9px 0;min-height:52px}
+.sc{border:2px solid var(--c,#888);border-radius:12px;padding:10px 14px;margin:9px 0}
+.due{display:flex;gap:8px;margin-top:8px}.due button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px;min-height:46px;font-size:17px}
+.due button[aria-pressed=true]{border-color:#1b1b1b;background:#f3f4f6;font-weight:700}
+label.ck{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:44px}label.ck input{width:24px;height:24px;flex-shrink:0}
+.lk{border:0;background:none;text-decoration:underline;color:#444;padding:12px 0;font-size:17px}
+details{background:#eef8fa;border-radius:12px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:30px}
+textarea.inp{min-height:130px;resize:vertical}.mie{white-space:pre-line;margin:6px 0}
+</style></head><body><main id="m"></main>
+<script>
+const C=['#c2410c','#1d4ed8','#0f766e','#7c3aed'], KEY='quizmaster:my-day';
+const G=[['1° giorno','Le parole della giornata'],['2° giorno','Che ore sono?'],['3° giorno','He, she, it'],['4° giorno','Racconto la mia giornata']];
+/* i quattro rami: domanda, aiuto, che cosa scriverci */
+const RA=[['Che cosa faccio?','Pensa alle azioni della giornata.','Scegli le parole che servono per la <b>tua</b> giornata.'],
+ ['A che ora?','Pensa a come si dicono le ore.','Come fai a ricordare quando si usa <b>past</b> e quando <b>to</b>? Scrivilo a modo tuo.'],
+ ['Come cambia il verbo con he, she, it?','Pensa alla fine del verbo.','Bastano le finali e <b>un esempio tuo</b> per ognuna.'],
+ ['Come lo racconto?','Pensa alle parole che aiutano a raccontare.','Scrivi le parole che ti hanno aiutato a raccontare.']];
+/* verbo che manca: parole dopo, [giusta, altre] */
+const VB=[['breakfast',['have','do','go'],'colazione'],['dressed',['get','have','do'],'vestirsi'],['my teeth',['brush','do','listen'],'lavarsi i denti'],['to bed',['go','have','do'],'andare a letto'],['my homework',['do','have','go'],'fare i compiti'],['to music',['listen','do','have'],'ascoltare musica'],['a snack',['have','do','go'],'fare merenda'],['a shower',['have','do','go'],'fare la doccia']];
+const OR=[[7,10,'past','It’s ___ past seven.',['ten','twenty','five']],[8,45,'to','It’s a quarter to ___.',['nine','eight','seven']],[6,30,'past','It’s ___ past six.',['half','ten','twenty']],[11,50,'to','It’s ten to ___.',['twelve','eleven','ten']],[5,20,'past','It’s ___ past five.',['twenty','ten','forty']],[10,35,'to','It’s ___ to eleven.',['twenty-five','thirty-five','five']]];
+const AT=[['I have breakfast ___ ___.','7:20',['twenty past seven','twenty to seven','seven past twenty']],['I start school ___ ___.','8:15',['a quarter past eight','a quarter to eight','a quarter past nine']],['I go to bed ___ ___.','10:30',['half past ten','half to ten','half past eleven']]];
+const F3=[['start','-s','starts'],['brush','-es','brushes'],['study','-ies','studies'],['do','-es','does'],['read','-s','reads'],['watch','-es','watches'],['fly','-ies','flies'],['relax','-es','relaxes']];
+const RG=[['quasi tutti','aggiungo <b>-s</b>','get → gets'],['-o, -s, -sh, -ch, -x','aggiungo <b>-es</b>','finish → finishes'],['consonante + y','tolgo la y e aggiungo <b>-ies</b>','cry → cries'],['vocale + y','aggiungo <b>-s</b>','play → plays'],['have','cambia tutto','have → <b>has</b>']];
+const P3=[['I get up at seven.','She ___ up at seven.',['gets','get','getes']],['I have lunch at school.','He ___ lunch at school.',['has','haves','have']],['I go to bed at ten.','She ___ to bed at ten.',['goes','gos','go']],['I listen to music.','He ___ to music.',['listens','listenes','listen']],['I do my homework.','She ___ her homework.',['does','dos','do']]];
+const SAM='Sam wakes up at seven o’clock. He has a shower and gets dressed. He has breakfast at half past seven. He starts school at ten past eight. In the afternoon he does his homework and listens to music. He goes to bed at a quarter to eleven.';
+const QS=[['What time do you wake up?','I wake up at…'],['What do you have for breakfast?','I have…'],['What time do you start school?','I start school at…'],['What do you usually do in the afternoon?','I usually…'],['What do you usually do in the evening?','I usually…'],['What time do you go to bed?','I go to bed at…']];
+const D3=[['Come dici 8:40? Perché?','<b>It’s twenty to nine.</b><br>I minuti sono più di 30: uso «to» e l’ora che viene dopo.'],['Quando aggiungi -es? Fai un esempio.','Quando il verbo finisce in <b>-o, -s, -sh, -ch, -x</b>.<br>Per esempio: go, goes.'],['What do you usually do in the evening?','La risposta è la tua. Comincia con <b>I usually…</b>']];
+
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+for(const k of['w','pos','done'])if(!S[k]||typeof S[k]!='object')S[k]={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* frase con i buchi: i primi k sono riempiti */
+const frase=(d,g,k)=>{let i=0;return d.replace(/___/g,()=>{const s=i<k?`<b class="gap">${g[i][0]}</b>`:'<span class="gap" aria-label="parola che manca">?</span>';i++;return s})};
+
+/* il suo schema: nomi e parole li scrive lui */
+const mio=(rami=[0,1,2,3])=>rami.map(k=>`<div class="ra" style="--c:${C[k]}"><div class="h"><b>${esc(S.w['n'+k]||'Ramo '+(k+1))}</b><span>${RA[k][0]}</span></div><div class="in">${S.w['p'+k]?`<p class="mie">${esc(S.w['p'+k])}</p>`:'<p>Qui non hai ancora scritto. Se l’hai fatto sul foglio, guarda lì.</p>'}</div></div>`).join('')+(rami.length==4&&S.w.link?`<p><b>Il collegamento:</b> ${esc(S.w.link)}</p>`:'');
+function orologio(h,m){const L=(g,r)=>{const a=(g-90)*Math.PI/180;return[50+r*Math.cos(a),50+r*Math.sin(a)].map(x=>x.toFixed(1))};
+  let t='<svg viewBox="0 0 100 100" width="150" style="flex-shrink:0" role="img" aria-label="Orologio"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#333" stroke-width="2.5"/>';
+  for(let k=0;k<12;k++){const[x,y]=L(k*30,37);t+=`<text x="${x}" y="${y}" font-size="11" text-anchor="middle" dominant-baseline="central">${k||12}</text>`}
+  for(const[g,r,w]of[[h%12*30+m/2,20,4],[m*6,29,2.4]]){const[x,y]=L(g,r);t+=`<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#c2410c" stroke-width="${w}" stroke-linecap="round"/>`}
+  return t+'<circle cx="50" cy="50" r="3" fill="#c2410c"/></svg>'}
+const DUE='<p><b>1.</b> I minuti sono fino a 30? Uso <b>past</b> e l’ora che c’è.<br>2:20 = twenty <b>past two</b></p><p><b>2.</b> I minuti sono più di 30? Uso <b>to</b> e l’ora che viene dopo.<br>2:40 = twenty <b>to three</b></p>';
+const regole=()=>RG.map(([a,b,c])=>`<div class="fo" style="--c:${C[2]}"><b class="n">${a}</b><small>${b}</small><small>${c}</small></div>`).join('');
+
+/* ---- le schermate di ogni giorno ---- */
+const testo=(k,h)=>({k,h}), ex=t=>`<div class="ex"><span>${t}</span></div>`;
+const prima=rami=>testo('Prima di cominciare',`<h2>Di’ a voce ${rami.length>1?'i rami '+rami.map(x=>x+1).join(' e ').replace('1 e 2 e 3','1, 2 e 3'):'il ramo 1'} del tuo schema</h2><p>Bastano due minuti. Poi controlla.</p><button class="cop" data-schema="${rami}">Tocca per controllare</button>`);
+const nomeRamo=k=>({k:'Il tuo schema · I rami',c:k,h:()=>`<h2 style="color:${C[k]}">Ramo ${k+1}</h2>${ex('<b>'+RA[k][0]+'</b>')}<p>${RA[k][1]}</p><p><label for="w">Che nome gli dai? Bastano una o due parole.</label></p><input class="inp" id="w" data-w="n${k}" maxlength="30" autocomplete="off" value="${esc(S.w['n'+k]||'')}"><p>Puoi scriverlo anche sul foglio.</p>`});
+const ramo=k=>({k:'Il tuo schema · Ramo '+(k+1),c:k,h:()=>`<h2 style="color:${C[k]}">${esc(S.w['n'+k]||'Ramo '+(k+1))}</h2><p><b>${RA[k][0]}</b></p><p><label for="w">${RA[k][2]}</label></p><textarea class="inp" id="w" data-w="p${k}" maxlength="400">${esc(S.w['p'+k]||'')}</textarea><p>Parole, non frasi. Se preferisci, scrivile o disegnale sul foglio.</p>`});
+const fine=t=>({k:'Fatto',h:`<h2>Per oggi basta così</h2><p>${t}</p>`,fine:1});
+function giorno(g){
+  if(g==0)return[
+   testo('Per cominciare','<h2>Parti da quello che sai</h2><p>Di’ in inglese <b>tre cose che fai la mattina</b>. Bastano le parole.</p>'),
+   ...VB.map(([t,o,it])=>({k:'Quale verbo manca?',qs:[o],h:n=>`<h2>${it}</h2>${ex(frase('___ '+t,[o],n))}`,no:'Non è questo. Cerca la figura nella scheda Daily routines della prof, poi riprova.',dopo:'👉 Ora dillo a voce, tutto intero.'})),
+   {k:'Attenzione a «fare»',qs:[['have','do','go'],['do','have','go'],['have','do','go']],h:n=>`<h2>In italiano dici sempre «fare». E in inglese?</h2>${ex(frase('fare colazione =<br>___ breakfast<br>fare i compiti =<br>___ my homework<br>fare la doccia =<br>___ a shower',[['have'],['do'],['have']],n))}`,no:'Non è questo. Ripensa alle parole di prima, poi riprova.',dopo:'👉 «Fare» diventa have oppure do.'},
+   {k:'Metti in ordine',qs:[['have breakfast','have lunch','go to bed'],['start school','have dinner','go to bed'],['have lunch','have dinner','go to bed'],['have dinner','go to bed','have breakfast']],h:n=>`<h2>La giornata in ordine</h2>${ex(frase('1. wake up<br>2. ___<br>3. ___<br>4. ___<br>5. ___<br>6. go to bed',[['have breakfast'],['start school'],['have lunch'],['have dinner']],n))}`,no:'Non è questa. Che cosa succede prima?',dopo:'👉 Ora dille a voce, in ordine.'},
+   testo('Il tuo schema · I rami','<h2>Lo schema lo crei tu</h2><p>Al centro c’è <b>MY DAY</b>. Intorno ci sono quattro rami.</p><p>Ogni ramo risponde a una domanda. <b>Il nome lo scegli tu.</b></p>'),
+   ...[0,1,2,3].map(nomeRamo),ramo(0),
+   fine('Hai i quattro rami, e il primo è cominciato. La prossima volta: le ore.')];
+  if(g==1)return[prima([0]),
+   testo('Le ore','<h2>Due domande, sempre queste</h2>'+DUE),
+   ...OR.map(([h,m,pt,d,o])=>({k:'Past o to?',qs:[pt=='past'?['past','to']:['to','past'],o],h:n=>`<h2>${n?'Adesso di’ che ore sono':'Past o to?'}</h2><div class="ex">${orologio(h,m)}<b>${h}:${String(m).padStart(2,'0')}</b></div>${n?ex(frase(d,[o],n-1)):''}`,no:pt=='to'&&m==35?'Non è questa. Quanti minuti mancano alle 11? Riprova.':pt=='to'?'Non è questa. Con «to» si dice l’ora che viene dopo. Riprova.':'Non è questa. Conta i minuti sull’orologio e riprova.',dopo:'👉 Ora dillo a voce, tutto intero.'})),
+   ...AT.map(([d,t,o])=>({k:'A che ora succede?',qs:[['at','in','on'],o],h:n=>`<h2>Completa: ${t}</h2>${ex(frase(d,[['at'],o],n))}`,no:n=>n?'Non è questa. Guarda i minuti: past o to?':'Non è questa. Guarda le frasi della scheda Talking about your daily routine.',dopo:'👉 Per dire l’ora di un’azione si usa <b>at</b>.'})),
+   ramo(1),fine('Anche il ramo delle ore è fatto. La prossima volta: he, she, it.')];
+  if(g==2)return[prima([0,1]),
+   testo('He, she, it','<h2>Con he, she, it il verbo cambia alla fine</h2><p>Guarda come finisce il verbo:</p>'+regole()),
+   ...F3.map(([v,f,t])=>({k:'Come finisce?',qs:[[f,...['-s','-es','-ies'].filter(x=>x!=f)]],h:n=>`<h2>Che cosa succede alla fine?</h2>${ex(`I <b>${v}</b><br>He ${n?`<b class="gap">${t}</b>`:'<span class="gap">?</span>'}`)}<button class="cop" data-regole>Rivedi le regole</button>`,no:'Non è questa. Guarda le ultime lettere del verbo e riprova.',dopo:`${v} → <b>${t}</b>. Dillo a voce.`})),
+   ...P3.map(([a,d,o])=>({k:'Da me a un’altra persona',qs:[o],h:n=>`<h2>Cambia la persona</h2><p>${a}</p>${ex(frase(d,[o],n))}<button class="cop" data-regole>Rivedi le regole</button>`,no:'Non è questa. Guarda le regole e riprova.',dopo:'👉 Ora dilla a voce, tutta intera.'})),
+   ramo(2),fine('Tre rami su quattro. La prossima volta racconti la tua giornata.')];
+  return[prima([0,1,2]),
+   testo('La giornata di Sam',`<h2>Leggi la giornata di Sam</h2><p>${SAM}</p>`),
+   ...[['A che ora comincia la scuola?',['8:10','7:50','10:08']],['A che ora va a letto?',['10:45','11:15','11:45']]].map(([q,o])=>({k:'La giornata di Sam',qs:[o],h:()=>`<h2>${q}</h2>${ex(SAM)}`,no:'Non è questa. Cerca l’ora nel testo: past o to?',dopo:'👉 Ora leggi quella frase ad alta voce.'})),
+   testo('La giornata di Sam',`<h2>Trova i verbi</h2>${ex(SAM)}<p>Dilli a voce, poi tocca.</p><button class="cop" data-sc="Sono 8: <b>wakes up, has, gets, has, starts, does, listens, goes</b>.">Controlla i verbi</button>`),
+   {k:'Usually',qs:[['I usually read','I read usually','Usually read I']],h:'<h2>«Usually» vuol dire «di solito»</h2><p>Va <b>prima del verbo</b>. Quale frase è giusta?</p>',no:'Non è questa. Dove sta il verbo?',dopo:'👉 Usually va prima del verbo.'},
+   ...QS.map(([q,a])=>testo('Adesso tocca a te, a voce',`<h2>${q}</h2><p>Rispondi a voce, con una frase breve.</p>${ex('<b>'+a+'</b>')}`)),
+   testo('Adesso tocca a te, a voce','<h2>La giornata di una persona di casa</h2><p>Scegli una persona e di’ <b>tre frasi</b>.</p><p>Ricorda: con he e she il verbo cambia.</p><button class="cop" data-regole>Rivedi le regole</button>'),
+   ramo(3),
+   {k:'Il tuo schema · Un collegamento',h:()=>`<h2>Collega due rami</h2>${mio()}<p><label for="w">Scrivi una frase tua che usa <b>due rami insieme</b>.</label></p><input class="inp" id="w" data-w="link" maxlength="120" autocomplete="off" value="${esc(S.w.link||'')}"><p>Se preferisci, dilla a voce.</p>`},
+   testo('A memoria','<h2>Rifai lo schema a memoria</h2><p>Prendi un foglio bianco e rifai i quattro rami. Poi tocca e confronta.</p><p>Aggiungi <b>in rosso</b> quello che mancava.</p><button class="cop" data-schema="0,1,2,3">Confronta con il tuo schema</button>'),
+   ...D3.map(([q,a],i)=>testo(`Domanda a voce ${i+1} di 3`,`<h2>${q}</h2><p>Rispondi a voce, senza guardare.</p><button class="cop" data-sc="${esc(a)}">Tocca per controllare</button>`)),
+   fine('Lo schema è completo e l’hai fatto tu. Puoi ripetere un giorno quando vuoi.')];
+}
+
+/* ---- motore ---- */
+let g=-1,i=0,sc=[],buco=0;
+function menu(){g=-1;document.documentElement.style.setProperty('--acc','#0e7490');
+  $('#m').innerHTML='<h1>My day</h1><p>Vocaboli, ore e present simple. Quattro giorni, circa 15 minuti alla volta. <b>Lo schema lo crei tu</b>, un ramo al giorno.</p><p>Tieni vicino le quattro schede della prof.</p>'+
+  G.map((x,k)=>`<button class="day" data-g="${k}"><b>${S.done[k]?'✓ ':''}${x[0]}${S.pos[k]?' · riprendi':''}</b><span>${x[1]}</span></button>`).join('')+
+  '<p class="noi">👉 Quello che scrivi resta su questo telefono.</p>'+
+  '<button class="lk" data-tutto>Guarda il tuo schema</button>';scrollTo(0,0)}
+function apri(k){g=k;i=S.pos[k]||0;
+  sc=giorno(k); if(i>=sc.length)i=0; mostra()}
+function mostra(){const s=sc[i];buco=0;S.pos[g]=i;save();
+  $('#m').innerHTML=`<div class="top"><button data-menu>‹ Giorni</button><div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="${sc.length}" aria-valuenow="${i+1}"><div style="width:${100*(i+1)/sc.length}%"></div></div>${i?'<button data-ind>Indietro</button>':''}</div><p class="k">${s.k}</p><div id="c" style="${s.c!=null?'--c:'+C[s.c]:''}"></div><div id="o"></div><div id="f" aria-live="polite"></div><button class="go" data-av ${s.qs?'hidden':''}>${s.fine?'Chiudi':'Avanti'}</button>`;
+  corpo();if(s.qs)scelte();scrollTo(0,0)}
+function corpo(){const s=sc[i];$('#c').innerHTML=typeof s.h=='function'?s.h(buco):s.h}
+function scelte(){const o=sc[i].qs[buco];sc[i].err=0;
+  $('#o').innerHTML=(sc[i].qs.length>1?`<p class="k">Parola ${buco+1} di ${sc[i].qs.length}</p>`:'')+mix(o.map((t,k)=>`<button class="op" data-op="${k}">${t}</button>`)).join('')}
+function scegli(b){const s=sc[i],ok=b.dataset.op==='0',f=$('#f');
+  if(!ok){b.classList.add('no');b.disabled=true;s.err++;
+    const restano=document.querySelectorAll('.op:not(:disabled)').length;
+    if(restano>1){f.className='fb';f.innerHTML=`${typeof s.no=='function'?s.no(buco):s.no}`;return}}
+  const giusta=s.qs[buco][0];buco++;corpo();
+  if(buco<s.qs.length){f.className='fb'+(ok?' si':'');f.innerHTML=ok?'Sì. Ora l’altra parola.':`È <b>${giusta}</b>. Ora l’altra parola.`;scelte();return}
+  document.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.op==='0')x.classList.add('ok')});
+  f.className='fb'+(ok?' si':'');f.innerHTML=(ok?'Sì. ':`È <b>${giusta}</b>. `)+s.dopo;
+  if(s.ok){s.ok();save()}
+  const a=$('.go');a.hidden=false;a.focus({preventScroll:true});a.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('g'in d)apri(+d.g);
+  else if('menu'in d)menu();
+  else if('ind'in d){i--;mostra()}
+  else if('av'in d){if(sc[i].fine){S.done[g]=1;S.pos[g]=0;save();menu()}else{i++;mostra()}}
+  else if('op'in d)scegli(b);
+  else if('sc'in d){const x=document.createElement('div');x.className='sc';x.style.cssText=b.style.cssText;x.innerHTML=d.sc;b.replaceWith(x)}
+  else if('schema'in d||'regole'in d){const x=document.createElement('div');x.innerHTML='regole'in d?regole():mio(d.schema.split(',').map(Number));b.replaceWith(x)}
+  else if('tutto'in d){$('#m').innerHTML='<div class="top"><button data-menu>‹ Giorni</button></div><h1>MY DAY</h1>'+mio();scrollTo(0,0)}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.w!=null){S.w[e.target.dataset.w]=e.target.value.trim();save()}});
+menu();
+</script></body></html>
