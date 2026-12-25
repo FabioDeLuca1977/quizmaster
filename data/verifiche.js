@@ -27,10 +27,12 @@ window.VERIFICHE = [
     what:    "I 12 principi della chimica verde (libro di chimica, pp. 94-95)",
     when:    "venerdì 8 gennaio",
     steps: [
-      { k: "Lo schema in 5 passi", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
+      { k: "Da domenica 27 a mercoledì 30 · Lo schema, giorni 1-4", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
         items: ["chim-green5", "chim-green5-pdf"] },
-      { k: "Il giorno prima · A memoria", d: "Di nuovo il 5° giorno dello schema, a libro chiuso",
-        items: ["chim-green5"] }
+      { k: "Mercoledì 6 · Il tuo foglio", d: "A libro chiuso fai i tuoi appunti, poi li migliori. Circa 20 minuti",
+        items: ["chim-appunti", "appunti-bene-pdf"] },
+      { k: "Giovedì 7 · Confronta e racconta", d: "Il tuo foglio, gli appunti disegnati e tre domande a voce",
+        items: ["chim-appunti", "chim-disegni-pdf"] }
     ]
   },
   {

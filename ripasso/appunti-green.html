@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Chemistry · i tuoi appunti</title>
+<style>
+:root{--acc:#15803d;--noi:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1b1b1b;font:19px/1.5 "Segoe UI",Verdana,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:25px;line-height:1.25;color:var(--acc);margin:4px 0 8px} h2{font-size:22px;line-height:1.3;margin:6px 0 8px}
+p{margin:8px 0} sub{font-size:70%;line-height:0} ol,ul{padding-left:26px;margin:8px 0} li{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top button{border:0;background:#f3f4f6;border-radius:10px;padding:8px 12px;min-height:44px;font-size:16px;white-space:nowrap}
+.bar{flex:1;height:10px;background:#eee;border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--acc)}
+.k{font-size:16px;font-weight:700;color:#555;margin:0}
+.noi{color:var(--noi);font-weight:600}
+.day{display:block;width:100%;text-align:left;border:2px solid #bbdfc7;background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.day b{display:block;font-size:20px}.day span{color:#555;font-size:17px}
+.go{display:block;width:100%;border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:16px;min-height:54px}
+.go[hidden]{display:none}
+.op{display:block;width:100%;text-align:left;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 16px;margin:9px 0;min-height:52px}
+.op.ok{border-color:#15803d;background:#ecfdf3;font-weight:700}.op.no{opacity:.45;text-decoration:line-through}
+.op:disabled{cursor:default;color:inherit}
+.fb{border-radius:12px;padding:10px 14px;background:#fff8e1;margin-top:10px}.fb.si{background:#ecfdf3}
+.ex{border-left:6px solid var(--c,var(--acc));background:#faf7f5;border-radius:8px;padding:12px 16px;font-size:21px;display:flex;gap:14px;align-items:center}
+.bs{flex-shrink:0;width:88px}
+.gap{display:inline-block;min-width:80px;border-bottom:3px solid var(--c,#555);text-align:center;font-weight:700}
+.ra{border:2px solid var(--c);border-radius:14px;margin:12px 0;overflow:hidden}
+.ra>.h{background:var(--c);color:#fff;padding:8px 14px;width:100%;border:0;text-align:left;display:block}
+.ra>.h b{display:block;font-size:20px}.ra>.h span{font-size:16px}
+.ra .in{padding:4px 12px 10px}
+.gr{font-size:16px;font-weight:700;color:#555;margin-top:8px}
+.fo{border-left:4px solid var(--c);padding:4px 0 4px 12px;margin:7px 0}.fo b.n{color:var(--c)}
+.fo.vu{border-left-style:dashed;color:#666}
+.fo small{display:block;font-size:17px}
+.inp{font:inherit;width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:3px 0 8px}
+.cop{display:block;width:100%;text-align:left;border:2px dashed var(--c,#888);border-radius:12px;background:#fff;padding:12px 14px;margin:9px 0;min-height:52px}
+.sc{border:2px solid var(--c,#888);border-radius:12px;padding:10px 14px;margin:9px 0}
+.due{display:flex;gap:8px;margin-top:8px}.due button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px;min-height:46px;font-size:17px}
+.due button[aria-pressed=true]{border-color:#1b1b1b;background:#f3f4f6;font-weight:700}
+label.ck{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:44px}label.ck input{width:24px;height:24px;flex-shrink:0}
+.lk{border:0;background:none;text-decoration:underline;color:#444;padding:12px 0;font-size:17px}
+details{background:#eef6f0;border-radius:12px;padding:10px 14px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:30px}
+textarea.inp{min-height:130px;resize:vertical}.mie{white-space:pre-line;margin:6px 0}
+.gr2{font-size:21px;border-left:7px solid var(--acc);background:#f7f9fb;border-radius:10px;padding:12px 16px;margin:12px 0}
+.im{display:block;border:2px solid #d5dbe3;border-radius:12px;overflow:hidden;margin:10px 0}.im img{display:block;width:100%;height:auto}
+a.go{text-align:center;text-decoration:none}.go.no{background:#fff;color:#1b1b1b;border:2px solid #cbd5e1;font-weight:400}
+.fo2{display:grid;gap:8px;margin:10px 0}.fo2 span{border:2px dashed #94a3b8;border-radius:10px;padding:8px 12px;color:#555}
+</style></head><body><main id="m"></main>
+<script>
+const KEY='quizmaster:appunti-green', CHAT='https://chatgpt.com/g/g-p-6b2e542156f4819186789f393f4af168/project';
+const G=[['Il tuo foglio','Fai i tuoi appunti, poi li migliori. Circa 20 minuti'],['Confronta e racconta','Il tuo foglio e gli appunti disegnati. Circa 15 minuti']];
+const CK=[['Corretto','C’è qualcosa di sbagliato, o nell’ordine sbagliato?'],['Completo','Manca una parte importante?'],['In gruppi','Le cose simili stanno insieme, sotto un nome?'],['Collegato','So dire che cosa significa ogni freccia?'],['Breve','Ci sono parole chiave, non frasi copiate?']];
+const DV=[["Che cos’è la green chemistry e qual è il suo obiettivo?", "È un insieme di principi per ricercare e produrre in modo ecocompatibile. Vuole ridurre, o eliminare, le sostanze nocive per l’uomo e per l’ambiente."], ["Scegli tre principi e spiegali con parole tue.", "Vanno bene tre qualsiasi. Controlla la spiegazione sul libro, pp. 94-95."], ["Che cosa succede a una maglietta, dalle materie prime a quando non la usi più?", "Cinque fasi in ordine: pre-produzione, produzione, distribuzione, consumo, post-consumo."]];
+const gr=t=>`<div class="gr2">${t}</div>`;
+const im=(n,alt)=>`<a class="im" href="green-disegno-${n}.jpg" target="_blank" rel="noopener"><img src="green-disegno-${n}.jpg" width="1176" height="832" alt="${alt}"></a><p>Tocca il disegno per vederlo più grande.</p>`;
+const FINE=t=>({t:'Fatto',h:gr(t),fine:1});
+const PASSI=[()=>[
+ {t:'Comincia da quello che sai',h:'<p>Prendi un foglio, una penna e un altro colore. Il libro resta chiuso.</p>'+gr('Scrivi in alto <b>GREEN CHEMISTRY</b>.<br>Sotto, tre parole che ricordi già.')+'<p>Il primo foglio può venire brutto. Dopo lo migliori.</p>'},
+ {t:'Trova le parti',h:gr('Scrivi i nomi delle <b>quattro parti</b> dell’argomento. Lasciale lontane tra loro.')+'<p>Vanno bene i nomi che avevi scelto tu.</p><details><summary>Non me le ricordo tutte</summary><p>Rispondi a queste domande: che cos’è? Quali regole segue? Come giudico un prodotto? Che cosa posso fare io?</p></details>'},
+ {t:'Metti le parole chiave',h:gr('Sotto ogni nome, <b>poche voci</b>. Ogni voce: da 1 a 4 parole.')+'<p>Per i 12 principi, usa i tuoi gruppi: una parola per ogni principio.</p><details><summary>Mi sono bloccato</summary><p>Lascia uno spazio vuoto e vai avanti. Alla fine apri il libro alle pp. 94-95 e riempi gli spazi con l’altro colore.</p></details>'},
+ {t:'Collega',h:gr('Fai le frecce. Su ogni freccia scrivi <b>una parola</b>: «serve a», «perché», «poi».')+'<p>Bastano due o tre frecce.</p>'},
+ {t:'Fatti fare le domande',h:'<p>Fai una foto al foglio, senza il tuo nome. Apri ChatGPT insieme a un genitore e manda la foto.</p>'+`<a class="go" href="${CHAT}" target="_blank" rel="noopener">Apri ChatGPT</a>`+'<p>Ti fa al massimo <b>tre domande</b>. Rispondi, poi correggi il foglio con l’altro colore. Quando hai finito, torna qui.</p><p>ChatGPT può sbagliare. Se non sei d’accordo, controlla il libro.</p><details><summary>Faccio senza ChatGPT</summary><p>Controlla il foglio con queste cinque domande:</p>'+CK.map(([a,b])=>`<label class="ck"><input type="checkbox"><span><b>${a}.</b> ${b}</span></label>`).join('')+'</details>'},
+ {t:'Raccontalo',h:gr('Guarda <b>solo il tuo foglio</b> e spiega la Green Chemistry a voce. Un minuto.')+'<p>Se c’è qualcuno con te, raccontala a chi è lì.</p>'},
+ FINE('Il foglio è tuo. Tienilo: domani lo confronti con gli appunti disegnati.')],
+ ()=>[
+ {t:'Prima racconta',h:(S.done[0]?'':'<div class="fb">Prima fai <b>il tuo foglio</b>. Se guardi subito i disegni, impari meno.</div>')+gr('Prendi il tuo foglio. Guardalo e racconta la Green Chemistry a voce.')+'<p>Fai un segno dove ti fermi.</p>'},
+ {t:'Confronta: i principi',h:im(1,'Appunti disegnati: i 12 principi in quattro gruppi')+gr('Che cosa c’è qui e <b>manca nel tuo foglio</b>? Aggiungi al massimo tre parole.')+'<p class="noi">👉 I quattro gruppi sono nostri: il libro mette i principi in fila, da 1 a 12. Se i tuoi gruppi sono diversi e sai dire perché, vanno bene.</p>'},
+ {t:'Confronta: il prodotto',h:im(2,'Appunti disegnati: la vita di un prodotto in cinque fasi, le cinque R, economia circolare, LCA')+gr('Le <b>cinque fasi</b> sono nello stesso ordine? Le <b>cinque R</b> ci sono tutte?')},
+ {t:'Un disegno tuo',h:gr('Scegli <b>un disegno</b> che ti aiuta e fallo sul tuo foglio, vicino alla parola giusta.')+'<p>Bastano pochi segni. Serve a te per ricordare.</p>'},
+ {t:'Tre domande a voce',h:'<p>Gira il foglio. Rispondi, poi controlla.</p>'+DV.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')},
+ FINE('Hai il tuo foglio, corretto e con un disegno. Prima del test guarda solo quello.')]];
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+for(const k of['pos','done'])if(!S[k]||typeof S[k]!='object')S[k]={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const M=document.getElementById('m'); let g=0,i=0,sc=[];
+function menu(){M.innerHTML='<h1>Green Chemistry: i tuoi appunti</h1><p>Prima il tuo foglio. Poi i disegni.</p>'+G.map(([a,b],k)=>`<button class="day" data-g="${k}"><b>${k+1}. ${a}${S.done[k]?' ✓':''}</b><span>${b}</span></button>`).join('')+'<p><a href="../index.html">Torna all’app</a></p>';scrollTo(0,0)}
+var mostra=function(){const x=sc[i];M.innerHTML=`<div class="top"><button data-menu>‹ Indice</button><div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${sc.length}" aria-valuenow="${i+1}"><div style="width:${(i+1)/sc.length*100}%"></div></div></div><p class="k">${G[g][0]} · ${i+1} di ${sc.length}</p><h1>${x.t}</h1>${x.h}<button class="go${x.t=='Fatti fare le domande'?' no':''}" data-av>${x.fine?'Ho finito':'Avanti'}</button>${i?'<button class="lk" data-ind>Indietro</button>':''}`;S.pos[g]=i;save();scrollTo(0,0)};
+function apri(k){g=k;sc=PASSI[k]();i=Math.min(S.pos[k]||0,sc.length-1);mostra()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('g'in d)apri(+d.g);else if('menu'in d)menu();else if('ind'in d){i--;mostra()}
+ else if('av'in d){if(sc[i].fine){S.done[g]=1;S.pos[g]=0;save();menu()}else{i++;mostra()}}});
+menu();
+</script>
+<script src="da-tabella.js"></script></body></html>
