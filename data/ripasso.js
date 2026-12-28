@@ -9,6 +9,7 @@ window.REVIEW = [
     "icon": "🧪",
     "color": "#0891b2",
     "items": [
+      { "id": "chim-riass", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "📖 Il riassunto e lo schema, con l’Agenda 2030 (2 fogli)", "pdf": "stampa/green-riassunto-schema.pdf", "pdfPages": 4, "pages": "Leggi una parte alla volta, nel giorno scritto accanto. Stampa fronte-retro" },
       { "id": "chim-green5", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🌳 La Green Chemistry in 5 passi: lo schema che cresce", "html": "ripasso/chimica-green-5-passi.html", "pages": "5 giorni da circa 15 minuti, pp. 94-95: i 12 principi li dividi tu in gruppi" },
       { "id": "chim-green5-pdf", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🖨️ La Green Chemistry in 5 passi, da stampare (5 pagine)", "pdf": "stampa/chimica-green-5-passi.pdf", "pdfPages": 5, "pages": "Lo stesso percorso sul foglio" },
       { "id": "chim-appunti", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-green.html", "pages": "Dopo i primi 4 giorni dello schema: prima il tuo foglio, poi gli appunti disegnati" },
@@ -148,6 +149,7 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#dc2626",
     "items": [
+      { "id": "sto-pers-riass", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/persiane-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema. Stampa fronte-retro" },
       { "id": "sto-pers5", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🌳 Le guerre persiane in 5 passi: lo schema che cresce", "html": "ripasso/storia-guerre-persiane-5-passi.html", "pages": "5 giorni da circa 15 minuti, slide del prof e pp. 214-220: i nomi delle parti li pensi tu" },
       { "id": "sto-pers5-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Le guerre persiane in 5 passi, da stampare (6 pagine)", "pdf": "stampa/storia-guerre-persiane-5-passi.pdf", "pdfPages": 6, "pages": "Lo stesso percorso sul foglio, con la linea del tempo e i nomi in più del libro" },
       { "id": "sto-pers-app", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-guerre-persiane.html", "pages": "Dopo i primi 4 giorni dello schema: prima il tuo foglio, poi gli appunti disegnati" },
