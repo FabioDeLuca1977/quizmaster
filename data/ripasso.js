@@ -203,6 +203,7 @@ window.REVIEW = [
     "icon": "🧲",
     "color": "#ea580c",
     "items": [
+      { "id": "fis-riass", "topic": "Cap. 2 · La misura di una grandezza", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/fisica-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema, pp. 51-59. Lo schema a pagina 4 si guarda dopo aver fatto il tuo. Stampa fronte-retro" },
       { "id": "fis-schema5", "topic": "Cap. 2 · La misura di una grandezza", "title": "🌳 Lo schema in 5 passi: un po' ogni giorno", "html": "ripasso/fisica-schema-5-passi.html", "pages": "5 giorni da circa 15 minuti, pp. 51-59: lo schema cresce e alla fine lo rifai a memoria" },
       { "id": "fis-schema5-pdf", "topic": "Cap. 2 · La misura di una grandezza", "title": "🖨️ Lo schema in 5 passi, da stampare (5 pagine)", "pdf": "stampa/fisica-schema-5-passi.pdf", "pdfPages": 5, "pages": "Lo stesso percorso sul foglio, pp. 51-59" },
       { "id": "fis-interr-m1", "topic": "Cap. 2 · La misura di una grandezza", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/fisica-interrogazione.html", "pages": "Solo il tuo libro: un pezzo alla volta, oppure domande come all'orale" },
