@@ -13,6 +13,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .w{border:0;background:none;padding:1px 2px;margin:0;border-radius:6px;font:inherit;line-height:inherit;border-bottom:2px dotted #b8c2cc}.w[aria-pressed=true]{background:#ffe680;font-weight:700;border-bottom-color:#a16207}
 .go{display:block;width:100%;border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:14px;padding:12px;margin-top:14px;min-height:58px}.go.no{background:#fff;color:#1b1b1b;border-color:#cbd5e1}.go:disabled{background:#e5e7eb;border-color:#e5e7eb;color:#555;cursor:default}
 .pa{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pa span{background:#ffe680;border-radius:9px;padding:4px 12px;font-weight:700}
+.di{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:36px;line-height:1.3;text-align:center;min-height:64px;margin:4px 0 8px}.di svg{max-width:100%;height:auto}.di img{width:230px;max-width:100%;height:auto;border-radius:12px}.tr .di img{width:104px;border-radius:8px}.tr{border-top:1px solid #dbe2ea;padding:6px 0}.tr{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}.tr .di{max-width:130px;font-size:25px;min-height:0;justify-content:flex-start;margin:4px 0}.tr .di svg{max-height:56px;width:auto}
 .gi{background:#fff6cc;border-radius:12px;padding:10px 14px}
 .r{display:flex;width:100%;justify-content:space-between;text-align:left;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:11px 14px;margin:8px 0;min-height:52px}
 details{margin-top:26px}summary{cursor:pointer;min-height:44px;color:#444}
@@ -32,6 +33,7 @@ const daRipetere=()=>Object.keys(S.c).filter(id=>S.c[id].q<=gg()).sort((a,b)=>S.
 /* quante parti nuove ha finito oggi: una al giorno basta */
 const oggiFatte=()=>S.g===gg()?S.q||0:0,imparate=()=>Object.keys(S.c).sort((a,b)=>S.c[a].s-S.c[b].s);
 let Q=[],visti={};
+const dis=id=>`<div class="di" aria-hidden="true">${card(id)[3]}</div>`;
 const giro=k=>`<ol class="giro" aria-label="Il metodo">${['Leggi','Copri e dillo','Controlla'].map((x,i)=>`<li${i===k?' class="on" aria-current="step"':''}>${i+1}. ${x}</li>`).join('')}</ol>`;
 const testa=(dove)=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${ARG.nome}<br><b>${dove}</b></span></div>`;
 const parole=id=>(S.w[id]||[]).map(k=>card(id)[2].split(' ')[k].replace(/^[(«]+|[).,:;»]+$/g,''));
@@ -52,17 +54,17 @@ function partenza(a,ripeti){visti={};Q=ripeti.map(id=>({k:'dillo',id,vecchia:1})
 function passo(){const s=Q[0];if(!s)return menu();
   if(s.k==='avvio')mostra(testa('Per iniziare')+`<h2>${ARG.avvio}</h2><p>Dille a voce.</p><button class="go" data-ok>Fatto</button>`);
   if(s.k==='leggi')leggi(s.id);if(s.k==='dillo')dillo(s);
-  if(s.k==='tutto'){const p=P[s.a];mostra(testa(p.n)+giro(1)+`<p class="fa">Adesso tutto insieme.</p><h2>Racconta a voce: ${p.n}</h2><p>Queste sono le tue parole. Usale come traccia.</p>${ids(s.a).map(id=>`<div class="pa">${parole(id).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}<button class="go" data-ok>L’ho raccontato</button>`)}
+  if(s.k==='tutto'){const p=P[s.a];mostra(testa(p.n)+giro(1)+`<p class="fa">Adesso tutto insieme.</p><h2>Racconta a voce: ${p.n}</h2><p>Segui i disegni e le tue parole.</p>${ids(s.a).map(id=>`<div class="tr">${dis(id)}<div class="pa">${parole(id).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}<button class="go" data-ok>L’ho raccontato</button>`)}
   if(s.k==='fine'){if(s.a>=0&&!s.gia){if(!S.f[s.a]){S.q=oggiFatte()+1;S.g=gg()}S.f[s.a]=1;s.gia=1;save()}
     const altra=s.a>=0&&nuova()>=0&&oggiFatte()<QUANTE;const m=Object.keys(visti).filter(id=>visti[id]);
     mostra(testa('Fatto')+`<h1>${altra?'Una parte è fatta':'Per oggi basta'}</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Domani cominciamo da qui:</p><ul>${m.map(id=>`<li>${card(id)[1]}</li>`).join('')}</ul>`:'<p>Hai ricordato tutto senza guardare.</p>'}<p>Le domande tornano <b>domani</b>, poi dopo qualche giorno. Così restano in mente.</p><p class="gi">Lo stesso giro funziona su qualsiasi libro: <b>leggi un pezzo, copri, dillo, controlla</b>.</p>${altra?`<button class="go" data-altra>Vai alla parte dopo: ${P[nuova()].n}</button>`:''}<button class="go${altra?' no':''}" data-chiudi>${TAB?'Ho finito: torna alla tabella':'Chiudi'}</button>`)}}
 function leggi(id){const c=card(id),[a,b]=id.split('.'),w=S.w[id]||[],nota=b==='0'&&P[a].d;
-  mostra(testa(`${P[a].n}, ${+b+1} di ${P[a].i.length}`)+giro(0)+`<p class="fa">Leggi. Poi tocca le parole che ti servono per ricordare: da 2 a 4.</p><div class="te"><span class="t">${c[1]}</span>${c[2].split(' ').map((x,k)=>x.replace(/[^\p{L}\d]/gu,'').length>3||/\d/.test(x)?`<button class="w" data-w="${k}" aria-pressed="${w.includes(k)}">${esc(x)}</button>`:esc(x)).join(' ')}</div>${nota?`<p class="dove">${nota}</p>`:''}<p id="pi" role="status" class="fa"></p><button class="go" data-ok></button>`);conta(id)}
+  mostra(testa(`${P[a].n}, ${+b+1} di ${P[a].i.length}`)+giro(0)+`<p class="fa">Leggi. Poi tocca le parole che ti servono per ricordare: da 2 a 4.</p><div class="te"><span class="t">${c[1]}</span>${dis(id)}${c[2].split(' ').map((x,k)=>x.replace(/[^\p{L}\d]/gu,'').length>3||/\d/.test(x)?`<button class="w" data-w="${k}" aria-pressed="${w.includes(k)}">${esc(x)}</button>`:esc(x)).join(' ')}</div>${nota?`<p class="dove">${nota}</p>`:''}<p id="pi" role="status" class="fa"></p><button class="go" data-ok></button>`);conta(id)}
 function conta(id){const n=(S.w[id]||[]).length,b=M.querySelector('.go');b.disabled=n<2;b.textContent=n<2?(n?'Tocca ancora una parola':'Tocca 2 parole'):'Avanti'}
 function dillo(s){const c=card(s.id);
-  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(1)+(s.torna?'<p class="gi">Questa ti era scappata. Riprova.</p>':'')+`<p class="fa">Rispondi a voce, senza guardare.</p><h2>${c[0]}</h2><div id="ai"></div><button class="go" data-ver>L’ho detto. Controlla</button><button class="go no" data-aiuto>Non mi viene: dammi le mie parole</button>`)}
+  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(1)+(s.torna?'<p class="gi">Questa ti era scappata. Riprova.</p>':'')+`<p class="fa">Rispondi a voce, senza guardare.</p><h2>${c[0]}</h2><div id="ai"></div><button class="go" data-ver>L’ho detto. Controlla</button><button class="go no" data-aiuto>Non mi viene: mostrami il disegno</button>`)}
 function controlla(s){const c=card(s.id),w=S.w[s.id]||[];
-  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(2)+`<p class="fa">${c[0]}</p><div class="te"><span class="t">${c[1]}</span>${c[2].split(' ').map((x,k)=>w.includes(k)?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</div><h2>L’avevi detto?</h2><button class="go" data-si>Sì, con parole mie</button><button class="go no" data-manca>Mi mancava qualcosa</button>`)}
+  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(2)+`<p class="fa">${c[0]}</p><div class="te"><span class="t">${c[1]}</span>${dis(s.id)}${c[2].split(' ').map((x,k)=>w.includes(k)?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</div><h2>L’avevi detto?</h2><button class="go" data-si>Sì, con parole mie</button><button class="go no" data-manca>Mi mancava qualcosa</button>`)}
 function esito(si){const s=Q.shift(),id=s.id,c=S.c[id]||{s:0};
   if(si){/* se era scappata in questa seduta, torna domani; altrimenti si allontana */
     c.s=visti[id]?0:c.s+(s.vecchia||!S.c[id]?1:0);c.q=gg(DOPO[Math.min(Math.max(c.s,1),4)-1])}
@@ -73,7 +75,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('chiudi'in d){if(TAB)location.href='tabella-di-lavoro.html#fatto='+TAB;else menu()}else if('parte'in d)partenza(+d.parte,[]);
   else if('w'in d){let pieno=0;const k=+d.w,w=S.w[s.id]||[],i=w.indexOf(k);if(i>=0)w.splice(i,1);else if(w.length<4)w.push(k);else pieno=1;w.sort((x,y)=>x-y);S.w[s.id]=w;save();M.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed',w.includes(+x.dataset.w)));conta(s.id);document.getElementById('pi').textContent=pieno?'Sono già 4. Per cambiarne una, prima toccala per toglierla.':''}
   else if('ok'in d){Q.shift();passo()}else if('ver'in d)controlla(s);
-  else if('aiuto'in d){b.remove();document.getElementById('ai').innerHTML=`<div class="pa">${parole(s.id).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
+  else if('aiuto'in d&&!d.aiuto){d.aiuto='1';b.textContent='Ancora niente: dammi le mie parole';document.getElementById('ai').innerHTML=dis(s.id)}
+  else if('aiuto'in d){b.remove();document.getElementById('ai').innerHTML+=`<div class="pa">${parole(s.id).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
   else if('si'in d)esito(true);else if('manca'in d)esito(false)});
 menu();
 </script></body></html>

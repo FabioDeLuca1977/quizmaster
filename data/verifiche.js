@@ -17,12 +17,12 @@ window.VERIFICHE = [
     what:    "I 12 principi della chimica verde (libro di chimica, pp. 94-95)",
     when:    "venerdì 8 gennaio",
     steps: [
-      { k: "Da lunedì 28 a giovedì 31 · Lo schema, giorni 1-4", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
-        items: ["chim-riass", "chim-green5", "chim-green5-pdf"] },
+      { k: "Da martedì 29 a martedì 5 · Studia", d: "Una parte al giorno, circa 10 minuti. Capodanno libero",
+        items: ["chim-studia", "chim-riass"] },
       { k: "Mercoledì 6 · Il tuo foglio", d: "A libro chiuso fai i tuoi appunti, poi li migliori. Circa 20 minuti",
         items: ["chim-appunti", "appunti-bene-pdf"] },
-      { k: "Giovedì 7 · Confronta e racconta", d: "Il tuo foglio, gli appunti disegnati e tre domande a voce",
-        items: ["chim-appunti", "chim-disegni-pdf"] }
+      { k: "Giovedì 7 · Confronta e racconta", d: "Prima «Ripeti tutto». Poi il tuo foglio e gli appunti disegnati",
+        items: ["chim-studia", "chim-appunti", "chim-disegni-pdf"] }
     ]
   },
   {
@@ -34,16 +34,16 @@ window.VERIFICHE = [
     what:    "La misura e l'incertezza (cap. 2 fino a p. 59)",
     when:    "giovedì 14 gennaio",
     steps: [
-      { k: "Da sabato 2 a lunedì 4 · Riassunto e schema, giorni 1-3", d: "Ogni giorno una parte del riassunto, poi un giorno dello schema. Sul telefono o sul foglio",
-        items: ["fis-riass", "fis-schema5", "fis-schema5-pdf"] },
-      { k: "Sabato 9 · Lo schema, poi esercizi", d: "Riassunto, parti 4 e 5. Il 4° giorno dello schema. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
-        items: ["fis-riass", "fis-schema5", "fis-es-p73-pdf", "fis-es-p73"] },
-      { k: "Domenica 10 · A libro chiuso, poi esercizi", d: "Il 5° giorno dello schema. Pausa. Poi p. 73 n. 19 e 20",
-        items: ["fis-schema5", "fis-es-p73"] },
-      { k: "Lunedì 11 · A memoria", d: "Di nuovo il 5° giorno dello schema, a libro chiuso",
-        items: ["fis-schema5"] },
-      { k: "Martedì 12 e mercoledì 13", d: "Gli esercizi dove ti sei fermato. Poi un ripasso breve: lo schema a voce",
-        items: ["fis-es-p73", "fis-schema5"] }
+      { k: "Da sabato 2 a lunedì 4 · Studia", d: "Una parte al giorno, circa 15 minuti",
+        items: ["fis-studia", "fis-riass"] },
+      { k: "Sabato 9 · Studia, poi esercizi", d: "Le ultime due parti. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
+        items: ["fis-studia", "fis-es-p73-pdf", "fis-es-p73"] },
+      { k: "Domenica 10 · Le domande che tornano, poi esercizi", d: "Circa 10 minuti di domande. Pausa. Poi p. 73 n. 19 e 20",
+        items: ["fis-studia", "fis-es-p73"] },
+      { k: "Lunedì 11 · Le domande che tornano", d: "Circa 10 minuti, a libro chiuso",
+        items: ["fis-studia"] },
+      { k: "Martedì 12 e mercoledì 13", d: "Gli esercizi dove ti sei fermato. Mercoledì «Ripeti tutto»",
+        items: ["fis-es-p73", "fis-studia"] }
     ]
   },
   {
