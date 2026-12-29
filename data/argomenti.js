@@ -54,6 +54,6 @@ window.ARGOMENTI = {
     { id: "binario", t: "I numeri binari", sub: "Conversioni", topics: ["Numeri binari · conversioni"] },
     { id: "computer", t: "Informatica e computer", sub: "Modulo A1", topics: ["Modulo A1 · Informatica e computer"] }
   ],
-  "arte": [ { id: "arte", t: "Cicladi, Creta, ripasso Egizi", sub: "Arte, pp. 48-54", topics: ["Arte · interrogazione venerdì 4 dicembre"] } ],
+  "arte": [ { id: "micenei", t: "I Micenei", sub: "Arte, pp. 55-60", da: "2027-01-03", fino: "2027-01-08", topics: ["Arte · i Micenei (compiti per l’8 gennaio)"] }, { id: "arte", t: "Cicladi, Creta, ripasso Egizi", sub: "Arte, pp. 48-54", topics: ["Arte · interrogazione venerdì 4 dicembre"] } ],
   "scienze motorie": [ { id: "motorie", t: "Il linguaggio delle scienze motorie", sub: "", topics: ["Verifica di giovedì 10 dicembre"] } ]
 };
