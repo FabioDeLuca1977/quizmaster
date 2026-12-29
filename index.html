@@ -24,6 +24,7 @@
 <script src="data/registry.js"></script>
 <script src="data/ripasso.js"></script>
 <script src="data/verifiche.js"></script>
+<script src="data/argomenti.js"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -529,9 +530,15 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 #rip-all[hidden] { display:none; }
 .rip-play { width:46px; height:46px; flex-shrink:0; border-radius:50%; display:grid; place-items:center; background:var(--acc); font-size:1.05rem; }
 .rip-item.seen .rip-play { background:var(--ok); color:#06281a; font-weight:900; }
+.rip-h { font-size:1.5rem; font-weight:900; margin:16px 2px 4px; } .rip-sub { color:var(--mu2); font-weight:600; margin:0 2px; }
+.rip-item.big { padding:14px; } .rip-go { margin-left:auto; font-size:1.3rem; font-weight:900; color:var(--mu2); }
+.rip-item.big .rip-play { background:color-mix(in srgb, var(--acc) 30%, var(--card)); font-size:1.35rem; }
+.rip-tutti { width:100%; margin-top:18px; } #rip-all[hidden] { display:none; }
+.rip-det { margin-top:10px; } .rip-det summary { cursor:pointer; padding:14px; min-height:48px; margin-bottom:9px; border:1px solid var(--ln2); border-radius:18px; font-weight:800; } .rip-det summary small { color:var(--mu2); }
+.ver-card.oggi { padding:22px 18px; margin:14px 0 4px; } .ver-card.oggi b { font-size:1.3rem; } .ver-card.oggi .vc-w { font-size:.92rem; }
 .rip-txt { min-width:0; display:flex; flex-direction:column; gap:2px; }
-.rip-txt b { font-weight:800; font-size:.96rem; }
-.rip-txt span { font-size:.76rem; color:var(--mu2); font-weight:600; }
+.rip-txt b { font-weight:800; font-size:1.02rem; line-height:1.25; }
+.rip-txt span { font-size:.88rem; line-height:1.35; color:var(--mu2); font-weight:600; }
 #vplayer { display:block; width:100%; max-height:68svh; margin:12px auto 10px; background:#000; border-radius:16px; }
 .vid-title { font-weight:900; font-size:1.25rem; line-height:1.15; }
 .vid-sub { color:var(--mu2); font-size:.8rem; font-weight:600; margin-top:3px; }
@@ -700,7 +707,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <header class="logo">
   <div class="brand"><span class="mark">Q</span><span class="wm">Quiz<em>Master</em></span></div>
-  <div class="chips"><span class="chip fire" id="c-streak">🔥 0</span></div>
   <span class="sub" id="today"></span>
 </header>
 
@@ -721,35 +727,41 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <!-- ══ HOME ══ -->
 <div id="s-home" class="scr">
-  <div class="sec-sw"><button class="on" aria-pressed="true">📝 Esercizi</button><button aria-pressed="false" onclick="openRipasso()">🎬 Ripasso</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
+  <div class="sec-sw"><button class="on" aria-pressed="true">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
+  <div class="hello">Ciao <span id="h-name">Studente</span></div>
   <div id="ver-home"></div>
-  <div class="subj-grid" id="subj-grid"></div>
+  <button class="resume" id="resume" hidden></button>
+  <div class="install" id="install" hidden>
+    <span style="font-size:1.4rem">📲</span>
+    <div><b>Installa l'app sul telefono.</b><br>In Safari: tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>. Così i tuoi progressi restano salvati.</div>
+    <button onclick="dismissInstall()" aria-label="Chiudi">✕</button>
+  </div>
+  <button class="who" id="who" onclick="logout()" hidden></button>
+</div>
 
-  <section class="hero">
-    <div class="hello">Ciao <span id="h-name">Studente</span> <span class="wave">👋</span></div>
-    <div class="hello-sub" id="h-sub">Cosa ripassiamo oggi?</div>
-    <div class="kpis">
-      <div class="kpi fire"><b id="k-streak">0</b><span>giorni di fila 🔥</span></div>
-      <div class="kpi"><b id="k-done">0</b><span>errori recuperati 💪</span></div>
-      <div class="kpi"><b id="k-avg">—</b><span>media ultimi 10</span></div>
-    </div>
-    <button class="resume" id="resume" hidden></button>
-    <div class="actions2">
-      <button class="act" id="act-rev" onclick="startReview()"><span class="ai">🔁</span><b>Ripassa gli errori</b><span id="rev-n"></span></button>
-      <button class="act" onclick="startLampoMix()"><span class="ai">⚡</span><b>Quiz lampo</b><span>10 domande miste</span></button>
-    </div>
-    <div class="mode-sw"></div>
-    <div class="mode-note"></div>
-    <div class="install" id="install" hidden>
-      <span style="font-size:1.4rem">📲</span>
-      <div><b>Installa l'app sul telefono.</b><br>In Safari: tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>. Così i tuoi progressi restano salvati.</div>
-      <button onclick="dismissInstall()" aria-label="Chiudi">✕</button>
-    </div>
-  </section>
+<!-- ══ MATERIE: elenco → materia → argomento ══ -->
+<div id="s-rip" class="scr">
+  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button class="on" aria-pressed="true">📚 Materie</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
+  <button class="back" id="rip-all" hidden></button>
+  <div id="rip-list"></div>
+</div>
 
-  <div class="lbl">Per te <small id="fy-sub">i quiz da fare o da migliorare</small></div>
-  <div class="feed" id="foryou"></div>
+<!-- ══ VERIFICA IN ARRIVO ══ -->
+<div id="s-ver" class="scr">
+  <button class="back" onclick="goHome()">← Oggi</button>
+  <div id="ver-body"></div>
+</div>
 
+<!-- ══ PROGRESSI ══ -->
+<div id="s-prog" class="scr">
+  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button class="on" aria-pressed="true">📊 Progressi</button></div>
+  <div class="actions2">
+    <button class="act" id="act-rev" onclick="startReview()"><span class="ai">🔁</span><b>Ripassa gli errori</b><span id="rev-n"></span></button>
+    <button class="act" onclick="startLampoMix()"><span class="ai">⚡</span><b>Quiz lampo</b><span>10 domande miste</span></button>
+  </div>
+  <div class="mode-sw"></div>
+  <div class="mode-note"></div>
+  <div id="prog-body"></div>
   <div class="hist-box">
     <div class="hist-hd">
       <h3>Attività</h3>
@@ -757,29 +769,9 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
     </div>
     <div id="hist-list"></div>
   </div>
-  <button class="who" id="who" onclick="logout()" hidden></button>
-</div>
-
-<!-- ══ RIPASSO VIDEO ══ -->
-<div id="s-rip" class="scr">
-  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📝 Esercizi</button><button class="on" aria-pressed="true">🎬 Ripasso</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
-  <button class="back" id="rip-all" onclick="openRipasso()" hidden>← Tutte le materie</button>
-  <div id="rip-list"></div>
-</div>
-
-<!-- ══ VERIFICA IN ARRIVO ══ -->
-<div id="s-ver" class="scr">
-  <button class="back" onclick="G.verId = null; goHome()">← Home</button>
-  <div id="ver-body"></div>
-</div>
-
-<!-- ══ PROGRESSI ══ -->
-<div id="s-prog" class="scr">
-  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📝 Esercizi</button><button aria-pressed="false" onclick="openRipasso()">🎬 Ripasso</button><button class="on" aria-pressed="true">📊 Progressi</button></div>
-  <div id="prog"></div>
 </div>
 <div id="s-vid" class="scr">
-  <button class="back" onclick="openRipasso(G.ripSubj)">← Ripasso</button>
+  <button class="back" onclick="ripBack()">← Indietro</button>
   <video id="vplayer" controls playsinline preload="metadata" ontimeupdate="videoTick()"></video>
   <div class="vid-title" id="vid-title"></div>
   <div class="vid-sub" id="vid-sub"></div>
@@ -816,7 +808,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <!-- ══ MATERIA = profilo ══ -->
 <div id="s-subj" class="scr">
-  <button class="back" onclick="goHome()">← Home</button>
+  <button class="back" onclick="openRipasso(G.subj.subject)">← Materia</button>
   <div class="subj-head">
     <span class="sh-ico" id="sh-ico"></span>
     <div>
@@ -837,7 +829,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
   <div class="rd-sheet" id="rd-sheet"></div>
   <div class="btn-row">
     <button class="btn btn-f" onclick="beginReadingQs()">✏️ Inizia le domande</button>
-    <button class="btn btn-o" onclick="goHome()">🏠 Home</button>
+    <button class="btn btn-o" onclick="goHome()">📅 Oggi</button>
   </div>
 </div>
 
@@ -910,11 +902,11 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
       <button class="btn btn-w" id="btn-wa" onclick="sendToDad()">📤 Manda a papà</button>
       <button class="btn btn-f" onclick="restart()">🔄 Riprova</button>
       <button class="btn btn-o" onclick="showDebrief()">📖 Rivedi tutto</button>
-      <button class="btn btn-o" onclick="openSubj()">📚 Altri quiz</button>
+      <button class="btn btn-o" onclick="openSubj()">📚 Torna a studiare</button>
     </div>
   </div>
   <div class="review" id="review"></div>
-  <div class="btn-row"><button class="btn btn-o" style="grid-column:1/-1" onclick="goHome()">🏠 Home</button></div>
+  <div class="btn-row"><button class="btn btn-o" style="grid-column:1/-1" onclick="goHome()">📅 Oggi</button></div>
 </div>
 <canvas id="confetti" hidden></canvas>
 <div class="share-ov" id="share-ov" onclick="this.classList.remove('on')">
@@ -935,7 +927,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
   <div class="db-nav">
     <button class="btn btn-f" onclick="restart()">🔄 Riprova</button>
     <button class="btn btn-o" onclick="showScr('s-res')">← Risultati</button>
-    <button class="btn btn-o" onclick="goHome()">🏠 Home</button>
+    <button class="btn btn-o" onclick="goHome()">📅 Oggi</button>
   </div>
 </div>
 
@@ -1171,20 +1163,7 @@ function renderHome() {
   document.getElementById('today').textContent =
     d.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
 
-  // Statistiche dallo storico locale
   const ss = loadSess();
-  const days = new Set(ss.map(r => new Date(r.date).toDateString()));
-  const streak = streakOf(ss);
-  document.getElementById('k-streak').textContent = streak;
-  document.getElementById('c-streak').textContent = `🔥 ${streak}`;
-  document.getElementById('k-done').textContent = recoveredCount();
-  const last = ss.filter(r => !r.kind || r.kind === 'test').slice(0, 10);   // ripassi e lampo non abbassano la media
-  document.getElementById('k-avg').textContent = last.length ? Math.round(last.reduce((n, r) => n + r.pct, 0) / last.length) + '%' : '—';
-  document.getElementById('h-sub').textContent =
-    !ss.length ? 'Pronto per il primo quiz?' :
-    days.has(new Date().toDateString()) ? 'Oggi hai già studiato: continua così!' :
-    streak ? `Serie di ${streak} ${streak === 1 ? 'giorno' : 'giorni'}: basta un quiz lampo per continuarla.` : 'Cosa ripassiamo oggi?';
-
   // «Riprendi»: l'ultimo test fatto, a un tocco
   const rs = document.getElementById('resume');
   const lt = ss.find(r => window.QUIZ_BANK?.[r.testId]);
@@ -1196,18 +1175,14 @@ function renderHome() {
     rs.hidden = false;
   } else rs.hidden = true;
 
-  // Ripasso degli errori
-  const nw = wrongList().length, ar = document.getElementById('act-rev');
-  document.getElementById('rev-n').textContent = nw ? `${nw} ${nw === 1 ? 'domanda' : 'domande'} da sistemare` : 'nessun errore da ripassare 🎉';
-  const kd = document.getElementById('k-done').parentElement; if (kd) kd.title = 'Domande sbagliate e poi indovinate in due giorni diversi';
-  ar.disabled = !nw; ar.classList.toggle('hot', nw > 0);
   // Invito a installare l'app (solo iPhone/iPad in Safari)
   let hide = false; try { hide = localStorage.getItem(LS_INST) === '1'; } catch {}
   document.getElementById('install').hidden = hide || navigator.standalone !== false;
-  renderModeSwitch();
-  buildSubjects();
-  buildForYou();
-  renderHist();
+}
+function renderErr() {
+  const nw = wrongList().length, ar = document.getElementById('act-rev'), k = recoveredCount();
+  document.getElementById('rev-n').textContent = (nw ? `${nw} ${nw === 1 ? 'domanda' : 'domande'} da sistemare` : 'nessun errore da ripassare') + (k ? ` · ${k} recuperati` : '');
+  ar.disabled = !nw; ar.classList.toggle('hot', nw > 0);
 }
 
 // Card di un test, stile post: copertina col gradiente della materia.
@@ -1240,35 +1215,6 @@ function testCard(t, subj, withSubj) {
   </div>`;
 }
 
-// «Per te»: prima i quiz mai fatti, poi quelli con il record più basso.
-function buildForYou() {
-  const all = [];
-  (window.QUIZ_REGISTRY || []).forEach(s => (s.tests || []).forEach(t => {
-    const d = window.QUIZ_BANK?.[t.id];
-    if (t.enabled && d) all.push({ t, s, best: getBest(s.subject, t.id, d.version) });
-  }));
-  all.sort((a, b) => (a.best ?? -1) - (b.best ?? -1));
-  document.getElementById('foryou').innerHTML = all.slice(0, 4).map(x => testCard(x.t, x.s, true)).join('')
-    || '<div class="empty-box">Ancora nessun quiz disponibile.</div>';
-}
-
-function buildSubjects() {
-  const reg = [...(window.QUIZ_REGISTRY || [])];
-  const info = new Map(reg.map(s => [s.subject, subjProgress(s)]));
-  reg.sort((a, b) => (info.get(b.subject).act > 0) - (info.get(a.subject).act > 0));   // prima le materie con test
-  document.getElementById('subj-grid').innerHTML = reg.map(s => {
-    const pr = info.get(s.subject);
-    const label = pr.act ? `${pr.act} test` + (pr.tried ? ` · ${pr.tried} fatti` : '') : 'in arrivo';
-    return `<button class="subj-card ${pr.act ? '' : 'empty'}" id="sc-${s.subject}" style="--acc:${s.subjectColor}"
-              onclick="selSubj('${s.subject}')">
-      <span class="sc-ring" style="--p:${pr.pct || 0}"><span class="sc-ico">${s.subjectIcon}</span></span>
-      ${pr.tried ? `<span class="sc-pct">${pr.pct}%</span>` : ''}
-      <span class="sc-name">${cap(s.subject)}</span>
-      <span class="sc-n">${label}</span>
-    </button>`;
-  }).join('');
-}
-
 // ═══════════════════════════════════════════════════════
 //  RIPASSO: video per materia (dati in data/ripasso.js)
 // ═══════════════════════════════════════════════════════
@@ -1281,23 +1227,80 @@ function reviewItem(id) {
   return null;
 }
 function fmtDur(s) { return Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'); }
-function openRipasso(subj) {
-  G.verId = null;
-  G.ripSubj = reviewOf(subj) ? subj : null;
-  const seen = loadSeen(), groups = (window.REVIEW || []).filter(g => !G.ripSubj || g.subject === G.ripSubj);
-  setColor(groups[0]?.color || DEF_ACC);
-  document.getElementById('rip-all').hidden = !G.ripSubj;
-  document.getElementById('rip-list').innerHTML = groups.map(g => {
-    const done = g.items.filter(x => seen[x.id]).length;
-    return `<div class="lbl">${g.icon} ${cap(g.subject)} <small>${done} visti su ${g.items.length}</small></div>` + g.items.map((x, i) =>
-      (x.topic && x.topic !== g.items[i - 1]?.topic ? `<div class="rip-topic" style="--acc:${g.color}">${escHtml(x.topic)}</div>` : '') +
-      `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${g.color}" onclick="openItem('${x.id}')">
-        <span class="rip-play">${seen[x.id] ? '✓' : x.anim ? '✨' : x.lesson ? '📖' : x.html ? '📱' : x.pdf ? '📄' : '▶'}</span>
-        <span class="rip-txt"><b>${escHtml(x.title)}</b><span>${escHtml(x.pages || '')} · ${x.anim ? (window.ANIMS?.[x.anim]?.items.length || 0) + ' animazioni' : x.lesson ? (window.LESSONS?.[x.lesson]?.slides.length || 0) + ' slide' : x.html ? 'pagina da telefono' : x.pdf ? x.pdfPages + ' pagine' : fmtDur(x.dur)}</span></span>
-      </button>`).join('');
-  }).join('') || '<div class="empty-box">Ancora nessun video.</div>';
+// ── Argomenti (data/argomenti.js): ogni materiale e ogni quiz sta in un solo argomento
+const SEZ = [['leggi', '📖', 'Leggi'], ['guarda', '▶️', 'Guarda'], ['schema', '🌳', 'Fai lo schema'], ['es', '✏️', 'Esercitati'], ['voce', '🎤', 'Ripeti a voce'], ['stampa', '🖨️', 'Da stampare']];
+function sezOf(x) {
+  if (x.sez) return x.sez;
+  if (x.pdf) return 'stampa';
+  if (x.file || x.anim) return 'guarda';
+  if (/^(🎤|🗣)/u.test(x.title)) return 'voce';
+  if (/^(🌳|🗺)|^✍️ I tuoi/u.test(x.title)) return 'schema';
+  if (/^(✏|📝|⚽)/u.test(x.title)) return 'es';
+  return 'leggi';
+}
+const pulito = t => t.replace(/^[^\p{L}\p{N}«]+/u, '');
+const dayOf = s => new Date(s + 'T00:00:00');
+function subjInfo(id) {
+  const s = (window.QUIZ_REGISTRY || []).find(x => x.subject === id), g = reviewOf(id);
+  return { id, reg:s, color:g?.color || s?.subjectColor || DEF_ACC, icon:g?.icon || s?.subjectIcon || '📘' };
+}
+function topicsOf(id) {
+  const items = reviewOf(id)?.items || [], tests = (subjInfo(id).reg?.tests || []).filter(t => t.enabled && window.QUIZ_BANK?.[t.id]);
+  const uI = new Set(), uT = new Set(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const out = (window.ARGOMENTI?.[id] || []).map(a => {
+    const its = items.filter(x => (a.items || []).includes(x.id) || (a.topics || []).includes(x.topic));
+    const ts = tests.filter(t => (a.tests || []).includes(t.id));
+    its.forEach(x => uI.add(x.id)); ts.forEach(t => uT.add(t.id));
+    return { ...a, its, ts, ora: !!a.fino && dayOf(a.fino) >= t0 && (!a.da || dayOf(a.da) <= t0) };
+  });
+  const its = items.filter(x => !uI.has(x.id)), ts = tests.filter(t => !uT.has(t.id));
+  if (its.length || ts.length) out.push({ id:'altro', t:'Altro', sub:'', its, ts, ora:false });
+  return out.filter(a => a.its.length || a.ts.length);
+}
+function subjList() {
+  const ids = [...new Set([...Object.keys(window.ARGOMENTI || {}), ...(window.REVIEW || []).map(g => g.subject), ...(window.QUIZ_REGISTRY || []).map(s => s.subject)])];
+  return ids.map(id => ({ ...subjInfo(id), tp:topicsOf(id) })).filter(s => s.tp.length)
+    .map(s => ({ ...s, ora:s.tp.filter(a => a.ora) }))
+    .sort((a, b) => (a.ora.length ? 0 : 1) - (b.ora.length ? 0 : 1) || (a.ora.map(x => x.fino).sort()[0] || '').localeCompare(b.ora.map(x => x.fino).sort()[0] || ''));
+}
+function openRipasso(subj, top) {
+  G.verId = null; G.quizAll = false; G.ripSubj = subj || null; G.ripTop = top || null;
+  const el = document.getElementById('rip-list'), bk = document.getElementById('rip-all'), seen = loadSeen();
+  bk.hidden = !subj;
+  const riga = (ico, col, t, sub, go, ok) => `<button class="rip-item big" style="--acc:${col}" onclick="${go}"><span class="rip-play">${ico}</span><span class="rip-txt"><b>${escHtml(t)}</b>${sub ? `<span>${escHtml(sub)}</span>` : ''}</span><span class="rip-go" aria-hidden="true">${ok ? '✓' : '›'}</span></button>`;
+  if (!subj) {
+    setColor(DEF_ACC);
+    el.innerHTML = '<h2 class="rip-h">Che cosa studi?</h2>' + subjList().map(s => riga(s.icon, s.color, cap(s.id), s.ora.length ? 'Adesso: ' + s.ora.map(a => a.t).join(', ') : '', `openRipasso('${s.id}')`)).join('');
+  } else {
+    const s = subjInfo(subj), tp = topicsOf(subj), a = top && tp.find(x => x.id === top);
+    setColor(s.color);
+    if (!a) {
+      G.ripTop = null;
+      bk.textContent = '← Materie'; bk.onclick = () => openRipasso();
+      const ora = tp.filter(x => x.ora), alt = tp.filter(x => !x.ora), f = x => riga(s.icon, s.color, x.t, x.sub, `openRipasso('${subj}','${x.id}')`);
+      el.innerHTML = `<h2 class="rip-h">${s.icon} ${cap(subj)}</h2>` + (ora.length ? '<div class="lbl">Adesso</div>' + ora.map(f).join('') + (alt.length ? '<div class="lbl">Altri argomenti</div>' : '') : '') + alt.map(f).join('') +
+        (tp.some(x => x.ts.length) ? `<button class="btn btn-o rip-tutti" onclick="selSubj('${subj}')">Tutti i quiz di ${cap(subj)}</button>` : '');
+    } else {
+      bk.textContent = '← ' + cap(subj); bk.onclick = () => openRipasso(subj);
+      const voce = x => { const k = sezOf(x); return `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${s.color}" onclick="openItem('${x.id}')">
+        <span class="rip-play">${seen[x.id] ? '✓' : SEZ.find(z => z[0] === k)[1]}</span><span class="rip-txt"><b>${escHtml(pulito(x.title))}</b>${x.pages ? `<span>${escHtml(x.pages)}</span>` : ''}</span></button>`; };
+      const quiz = t => { const b = getBest(subj, t.id, window.QUIZ_BANK[t.id].version);
+        return `<button class="rip-item ${b ? 'seen' : ''}" style="--acc:${s.color}" onclick="startQuiz('${t.id}')"><span class="rip-play">${b ? '✓' : '❓'}</span><span class="rip-txt"><b>${escHtml(shortTitle(t.title))}</b><span>Quiz · ${window.QUIZ_BANK[t.id].questions.length} domande${b ? ` · record ${b}%` : ''}</span></span></button>`; };
+      let n = 0;
+      el.innerHTML = `<h2 class="rip-h">${escHtml(a.t)}</h2>${a.sub ? `<p class="rip-sub">${escHtml(a.sub)}</p>` : ''}` + SEZ.map(([k, ico, nome]) => {
+        const L = a.its.filter(x => sezOf(x) === k).map(voce).concat(k === 'es' ? a.ts.map(quiz) : []);
+        if (!L.length) return '';
+        if (k === 'stampa') return `<details class="rip-det"><summary>${ico} ${nome} <small>${L.length}</small></summary>${L.join('')}</details>`;
+        const primi = L.length > 4 ? 3 : L.length;
+        return `<div class="lbl"><span>${++n}. ${nome}</span></div>` + L.slice(0, primi).join('') + (L.length > primi ? `<details class="rip-det"><summary>Altri ${L.length - primi}</summary>${L.slice(primi).join('')}</details>` : '');
+      }).join('');
+    }
+  }
   showScr('s-rip');
 }
+// torna da dove si era partiti: scheda della verifica, argomento o materia
+function ripBack() { const y = G.ripY || 0; G.verId ? openVer(G.verId) : openRipasso(G.ripSubj, G.ripTop); scrollTo(0, y); }
+
 // ═══════════════════════════════════════════════════════
 //  VERIFICHE IN ARRIVO (dati in data/verifiche.js)
 // ═══════════════════════════════════════════════════════
@@ -1315,17 +1318,17 @@ function verDays(v) {
 }
 function buildVerHome() {
   const el = document.getElementById('ver-home'); if (!el) return;
-  el.innerHTML = verList().map(v => { const s = verSubj(v);
-    return `<button class="ver-card" style="--acc:${s.subjectColor}" onclick="${v.page ? `location.href='${v.page}'` : `openVer('${v.id}')`}">
-      <span class="vc-ico">${v.icon || s.subjectIcon}</span>
-      <span class="vc-txt"><span class="vc-k">${v.page ? '📅 La mia tabella' : '📌 Verifica in arrivo' + verDays(v)}</span><b>${escHtml(v.title)}</b>
-        <span class="vc-w">${escHtml(v.what)}${v.when ? ' · ' + escHtml(v.when) : ''}</span></span>
-      <span class="vc-go">›</span></button>`; }).join('');
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const pag = verList().filter(v => v.page), ver = (window.VERIFICHE || []).filter(v => !v.page && v.date && dayOf(v.date) >= t0).sort((a, b) => a.date < b.date ? -1 : 1);
+  el.innerHTML = pag.map(v => `<button class="ver-card oggi" style="--acc:${DEF_ACC}" onclick="location.href='${v.page}'">
+      <span class="vc-ico">${v.icon || '📅'}</span><span class="vc-txt"><b>${escHtml(v.title)}</b><span class="vc-w">${escHtml(v.what)}</span></span><span class="vc-go">›</span></button>`).join('') +
+    (ver.length ? '<div class="lbl">Prossime verifiche</div>' + ver.map(v => { const s = verSubj(v);
+      return `<button class="rip-item big" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')"><span class="rip-play">${v.icon || s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(v.title)}</b><span>${escHtml(v.when)}${verDays(v)}</span></span><span class="rip-go" aria-hidden="true">›</span></button>`; }).join('') : '');
 }
 function openVer(id) {
   const v = (window.VERIFICHE || []).find(x => x.id === id); if (!v) return;
   const s = verSubj(v), seen = loadSeen();
-  G.verId = id; G.ripSubj = reviewOf(v.subject) ? v.subject : null;
+  G.verId = id; G.quizAll = false; G.ripSubj = v.subject; G.ripTop = null;
   stopVideo(); setColor(s.subjectColor);
   document.getElementById('ver-body').innerHTML =
     `<div class="ver-hd"><h2>${s.subjectIcon} ${escHtml(v.title)}</h2><p>${escHtml(v.what)} · ${escHtml(v.when)}${verDays(v)}</p></div>` +
@@ -1333,7 +1336,7 @@ function openVer(id) {
       (st.items || []).map(rid => { const f = reviewItem(rid); if (!f) return ''; const x = f.it;
         return `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${s.subjectColor}" onclick="openItem('${x.id}')">
           <span class="rip-play">${seen[x.id] ? '✓' : x.anim ? '✨' : x.lesson ? '📖' : x.html ? '📱' : x.pdf ? '📄' : '▶'}</span>
-          <span class="rip-txt"><b>${escHtml(x.title)}</b><span>${escHtml(x.pages || '')}</span></span></button>`; }).join('') +
+          <span class="rip-txt"><b>${escHtml(pulito(x.title))}</b><span>${escHtml(x.pages || '')}</span></span></button>`; }).join('') +
       (st.tests ? '<div class="feed">' + st.tests.map(tid => { const t = (s.tests || []).find(x => x.id === tid); return t ? testCard(t, s, false) : ''; }).join('') + '</div>' : '')
     ).join('');
   showScr('s-ver'); scrollTo(0, 0);
@@ -1362,7 +1365,8 @@ function stopVideo() { const v = document.getElementById('vplayer'); if (v && !v
 // Spiegazione a slide verticali: voce del ripasso con "lesson" al posto di "file"
 // voce "pdf": un documento da leggere o stampare, aperto nel visore del telefono; "html": una pagina di ripasso
 function openItem(id) { const f = reviewItem(id); if (!f) return;
-  if (f.it.pdf || f.it.html) { markSeen(id); window.open(f.it.pdf || f.it.html, '_blank'); G.verId ? openVer(G.verId) : openRipasso(G.ripSubj); return; }
+  if (document.querySelector('#s-rip.on, #s-ver.on')) G.ripY = scrollY;
+  if (f.it.pdf || f.it.html) { markSeen(id); window.open(f.it.pdf || f.it.html, '_blank'); ripBack(); return; }
   if (f.it.anim) { openAnim(id); return; }
   f.it.lesson ? openLesson(id) : openVideo(id); }
 function openLesson(id) {
@@ -1478,7 +1482,7 @@ function closeAnim(stay) {
   cancelAnimationFrame(A_.raf);
   document.getElementById('anm').classList.remove('on');
   document.body.style.overflow = '';
-  if (!stay) openRipasso(G.ripSubj);
+  if (!stay) ripBack();
 }
 function askAnim() {
   const it = animItem(); if (!it) return;
@@ -1488,14 +1492,15 @@ function closeLesson(stay) {
   G.lesObs?.disconnect();
   document.getElementById('les').classList.remove('on');
   document.body.style.overflow = '';
-  if (!stay) openRipasso(G.ripSubj);
+  if (!stay) ripBack();
 }
 
-function openSubj() { if (G.subj) selSubj(G.subj.subject); else goHome(); }
+function openSubj() { if (G.verId || G.ripTop) ripBack(); else if (G.quizAll && G.subj) selSubj(G.subj.subject); else goHome(); }
 
 function selSubj(subjId) {
   G.subj = (window.QUIZ_REGISTRY||[]).find(s => s.subject === subjId);
   if (!G.subj) return;
+  G.verId = G.ripTop = null; G.quizAll = true;
   setColor(G.subj.subjectColor);
 
   const tests = G.subj.tests || [];
@@ -1510,7 +1515,7 @@ function selSubj(subjId) {
   document.getElementById('subj-actions').innerHTML = !nAct ? '' :
     `<button class="act ${nws ? 'hot' : ''}" ${nws ? '' : 'disabled'} onclick="startReview('${subjId}')"><span class="ai">🔁</span><b>Errori di ${cap(subjId)}</b><span>${nws ? nws + ' da sistemare' : 'nessuno 🎉'}</span></button>` +
     `<button class="act" onclick="startLampoMix('${subjId}')"><span class="ai">⚡</span><b>Lampo misto</b><span>10 domande da tutti i quiz</span></button>` +
-    (reviewOf(subjId) ? `<button class="act" style="grid-column:1/-1" onclick="openRipasso('${subjId}')"><span class="ai">🎬</span><b>Ripasso video</b><span>${reviewOf(subjId).items.length} video di ${cap(subjId)}</span></button>` : '');
+    '';
   renderModeSwitch();
   list.innerHTML = tests.length ? tests.map(t => testCard(t, G.subj, false)).join('')
     : `<div class="empty-box">Ancora niente qui…<br>papà sta preparando i quiz! ✏️</div>`;
@@ -2669,7 +2674,7 @@ function showScr(id) {
   if (id === 's-login') setColor(DEF_ACC);
   window.scrollTo(0,0);
 }
-function goHome()  { reportAttempt(false); stopTmr(); closeText(); showScr('s-home'); renderHome(); }
+function goHome()  { G.verId = G.ripTop = null; G.quizAll = false; reportAttempt(false); stopTmr(); closeText(); showScr('s-home'); renderHome(); }
 function quitQuiz() {
   if (G.ans.length === G.qs.length) { showRes(); return; }          // ha già risposto a tutto: è finito
   if (G.ans.length && !confirm('Vuoi uscire? Il quiz resta a metà.')) return;
@@ -2795,15 +2800,15 @@ function progData() {
       return { id:t.id, title:shortTitle(d.title), best:getBest(s.subject, t.id, d.version), tries:tries.length,
                last:tries[0] ? new Date(tries[0].date) : null, errs:wrong.filter(e => e.tid === t.id).length };
     });
-    const rv = reviewOf(s.subject), topics = [];
-    (rv?.items || []).forEach(x => { const k = x.topic || 'Altro'; let tp = topics.find(y => y.k === k); if (!tp) topics.push(tp = { k, n:0, seen:0 }); tp.n++; if (seen[x.id]) tp.seen++; });
+    const topics = topicsOf(s.subject).filter(a => a.its.length).map(a => ({ k:a.t, n:a.its.length, seen:a.its.filter(x => seen[x.id]).length }));
     return { s, pr:subjProgress(s), tests, topics, errs:wrong.filter(e => e.subj === s.subject).length };
   }).filter(x => x.tests.length || x.topics.length)
     .sort((a, b) => b.tests.filter(t => t.tries).length - a.tests.filter(t => t.tries).length);   // prima le materie già iniziate
   return { ss, wk, subjects, streak:streakOf(ss) };
 }
 function openProg() {
-  const P = progData(), el = document.getElementById('prog');
+  G.verId = G.ripTop = null; G.quizAll = false;
+  const P = progData(), el = document.getElementById('prog-body');
   setColor(DEF_ACC);
   const wOk = P.wk.reduce((n, r) => n + (r.ok || 0), 0), wTot = P.wk.reduce((n, r) => n + (r.tot || 0), 0);
   // calendario: le ultime 4 settimane, da lunedì a domenica
@@ -2848,6 +2853,7 @@ function openProg() {
         </div></details>`; }).join('') || '<div class="empty-box">Ancora nessun quiz disponibile.</div>'}
     <div class="actions2"><button class="act" style="grid-column:1/-1" onclick="sendProg()"><span class="ai">📤</span><b>Manda i progressi a papà</b><span>riepilogo su WhatsApp</span></button></div>
     <div class="pg-note">Il record è il risultato migliore di ogni quiz; la percentuale della materia è la media dei record (i quiz non fatti contano 0). Lo storico tiene gli ultimi 80 quiz ed è salvato su questo telefono.</div>`;
+  renderErr(); renderModeSwitch(); renderHist();
   showScr('s-prog');
 }
 function sendProg() {
@@ -2866,7 +2872,7 @@ function clearHist() {
   Object.keys(localStorage)
     .filter(k => k.startsWith('quizmaster:') && ![LS_OUTBOX, LS_USER, LS_CUR, LS_MODE, LS_INST, LS_WRONG, LS_RECOV, LS_SEEN].includes(k))
     .forEach(k => localStorage.removeItem(k));
-  renderHome();
+  openProg();
 }
 
 // ═══════════════════════════════════════════════════════

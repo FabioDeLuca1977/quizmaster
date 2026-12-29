@@ -9,7 +9,7 @@ window.REVIEW = [
     "icon": "🧪",
     "color": "#0891b2",
     "items": [
-      { "id": "chim-riass", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "📖 Il riassunto e lo schema, con l’Agenda 2030 (2 fogli)", "pdf": "stampa/green-riassunto-schema.pdf", "pdfPages": 4, "pages": "Leggi una parte alla volta, nel giorno scritto accanto. Stampa fronte-retro" },
+      { "id": "chim-riass", "sez": "leggi", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "📖 Il riassunto e lo schema, con l’Agenda 2030 (2 fogli)", "pdf": "stampa/green-riassunto-schema.pdf", "pdfPages": 4, "pages": "Leggi una parte alla volta, nel giorno scritto accanto. Stampa fronte-retro" },
       { "id": "chim-green5", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🌳 La Green Chemistry in 5 passi: lo schema che cresce", "html": "ripasso/chimica-green-5-passi.html", "pages": "5 giorni da circa 15 minuti, pp. 94-95: i 12 principi li dividi tu in gruppi" },
       { "id": "chim-green5-pdf", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🖨️ La Green Chemistry in 5 passi, da stampare (5 pagine)", "pdf": "stampa/chimica-green-5-passi.pdf", "pdfPages": 5, "pages": "Lo stesso percorso sul foglio" },
       { "id": "chim-appunti", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-green.html", "pages": "Dopo i primi 4 giorni dello schema: prima il tuo foglio, poi gli appunti disegnati" },
@@ -149,7 +149,7 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#dc2626",
     "items": [
-      { "id": "sto-pers-riass", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/persiane-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema. Stampa fronte-retro" },
+      { "id": "sto-pers-riass", "sez": "leggi", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/persiane-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema. Stampa fronte-retro" },
       { "id": "sto-pers5", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🌳 Le guerre persiane in 5 passi: lo schema che cresce", "html": "ripasso/storia-guerre-persiane-5-passi.html", "pages": "5 giorni da circa 15 minuti, slide del prof e pp. 214-220: i nomi delle parti li pensi tu" },
       { "id": "sto-pers5-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Le guerre persiane in 5 passi, da stampare (6 pagine)", "pdf": "stampa/storia-guerre-persiane-5-passi.pdf", "pdfPages": 6, "pages": "Lo stesso percorso sul foglio, con la linea del tempo e i nomi in più del libro" },
       { "id": "sto-pers-app", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-guerre-persiane.html", "pages": "Dopo i primi 4 giorni dello schema: prima il tuo foglio, poi gli appunti disegnati" },
@@ -203,7 +203,7 @@ window.REVIEW = [
     "icon": "🧲",
     "color": "#ea580c",
     "items": [
-      { "id": "fis-riass", "topic": "Cap. 2 · La misura di una grandezza", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/fisica-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema, pp. 51-59. Lo schema a pagina 4 si guarda dopo aver fatto il tuo. Stampa fronte-retro" },
+      { "id": "fis-riass", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/fisica-riassunto-schema.pdf", "pdfPages": 4, "pages": "Una parte prima di ogni giorno dello schema, pp. 51-59. Lo schema a pagina 4 si guarda dopo aver fatto il tuo. Stampa fronte-retro" },
       { "id": "fis-schema5", "topic": "Cap. 2 · La misura di una grandezza", "title": "🌳 Lo schema in 5 passi: un po' ogni giorno", "html": "ripasso/fisica-schema-5-passi.html", "pages": "5 giorni da circa 15 minuti, pp. 51-59: lo schema cresce e alla fine lo rifai a memoria" },
       { "id": "fis-schema5-pdf", "topic": "Cap. 2 · La misura di una grandezza", "title": "🖨️ Lo schema in 5 passi, da stampare (5 pagine)", "pdf": "stampa/fisica-schema-5-passi.pdf", "pdfPages": 5, "pages": "Lo stesso percorso sul foglio, pp. 51-59" },
       { "id": "fis-interr-m1", "topic": "Cap. 2 · La misura di una grandezza", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/fisica-interrogazione.html", "pages": "Solo il tuo libro: un pezzo alla volta, oppure domande come all'orale" },
@@ -308,7 +308,7 @@ window.REVIEW = [
       { "id": "geo-angoli-tri", "topic": "Geometria · compito di mercoledì 16 dicembre", "title": "📐 Angoli e triangoli da riconoscere", "html": "ripasso/geometria-angoli-triangoli.html", "pages": "Libro pp. G8-G9, G17-G20, G52-G56: tipi di angolo, coppie di angoli, triangoli rispetto agli angoli e ai lati" },
       { "id": "geo-tutto-pdf", "topic": "Geometria · compito di mercoledì 16 dicembre", "title": "🖨️ Compito di geometria: tutto in un fascicolo (8 pagine)", "pdf": "stampa/geometria-compito-tutto.pdf", "pdfPages": 8, "pages": "Angoli, triangoli, gradi, assiomi e criteri, con gli esercizi: diviso in 7 parti, lunedì e martedì" },
       { "id": "geo-simulazione-pdf", "topic": "Geometria · compito di mercoledì 16 dicembre", "title": "🖨️ Simulazione della verifica (2 pagine)", "pdf": "stampa/geometria-simulazione.pdf", "pdfPages": 2, "pages": "Nove esercizi preparati da noi, come prova: angoli, gradi, assiomi e triangoli" },
-      { "id": "geo-dimostrazione", "topic": "Geometria · le dimostrazioni", "title": "✍️ Come si fa una dimostrazione", "html": "ripasso/geometria-come-si-dimostra.html", "pages": "Libro pp. G19-G20 e G33: i quattro passi, ipotesi e tesi, i «perché»; con i triangoli: il problema 6 del quaderno passo per passo" },
+      { "id": "geo-dimostrazione", "sez": "leggi", "topic": "Geometria · le dimostrazioni", "title": "✍️ Come si fa una dimostrazione", "html": "ripasso/geometria-come-si-dimostra.html", "pages": "Libro pp. G19-G20 e G33: i quattro passi, ipotesi e tesi, i «perché»; con i triangoli: il problema 6 del quaderno passo per passo" },
       { "id": "geo-gradi-es-pdf", "topic": "Geometria · gradi, primi e secondi", "title": "🖨️ Esercizi sui gradi da stampare (2 pagine)", "pdf": "stampa/geometria-gradi-esercizi.pdf", "pdfPages": 2, "pages": "Esercizi della prof di ripetizioni: passaggi tra gradi decimali e sessagesimali, operazioni con gradi, primi e secondi" },
       {
         "id": "vid-p01",
@@ -533,7 +533,7 @@ window.REVIEW = [
         "pages": "Riassunto con i disegni"
       },
       {
-        "id": "html-1",
+        "id": "html-1", "sez": "leggi",
         "topic": "Geometria e gradi · da stampare",
         "title": "Assiomi e criteri: studia, ripeti, ChatGPT",
         "html": "ripasso/assiomi-criteri.html",
@@ -762,7 +762,7 @@ window.REVIEW = [
       { "id": "en-myday", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🌳 My day: esercizi, e lo schema lo crei tu", "html": "ripasso/inglese-my-day.html", "pages": "4 giorni da circa 15 minuti: le azioni, le ore, he/she/it, il racconto" },
       { "id": "en-myday-pdf", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🖨️ My day, da stampare (5 pagine)", "pdf": "stampa/inglese-my-day.pdf", "pdfPages": 5, "pages": "Gli stessi esercizi sul foglio, con lo schema da riempire" },
       { "id": "en-wordlist-146", "topic": "Word list p. 146 (per il 4 dicembre)", "title": "📝 Word list di p. 146 ed esercizio 1: la scheda", "html": "ripasso/inglese-word-list-p146.html", "pages": "New Identity A2-B1, p. 146: daily routines, smartphones, le ore, keep it real; un aiuto per le parole difficili" },
-      { "id": "en-daily", "topic": "Daily routine · scheda del prof (1 dicembre)", "title": "🎧 Daily routine: ascolta, ripeti, racconta la tua giornata", "html": "ripasso/inglese-daily-routine.html", "pages": "Pearson pp. 39-42: dialogo, 12 azioni, usually, la giornata di Albert. Con gli audio" },
+      { "id": "en-daily", "sez": "voce", "topic": "Daily routine · scheda del prof (1 dicembre)", "title": "🎧 Daily routine: ascolta, ripeti, racconta la tua giornata", "html": "ripasso/inglese-daily-routine.html", "pages": "Pearson pp. 39-42: dialogo, 12 azioni, usually, la giornata di Albert. Con gli audio" },
       { "id": "en-gt-1", "topic": "Grammar test · venerdì 27 novembre", "title": "Le regole, una scheda per argomento", "html": "ripasso/inglese-regole-schede.html", "pages": "To be, have got, 's, there is/are, articoli, possessivi, can, this/that, question words, adverbs of manner" },
       { "id": "en-gt-2", "topic": "Grammar test · venerdì 27 novembre", "title": "Le regole da ritagliare (4 fogli A4)", "pdf": "stampa/inglese-regole-da-ritagliare.pdf", "pdfPages": 4, "pages": "16 schede grandi, 4 per foglio" },
       { "id": "en-gt-3", "topic": "Grammar test · venerdì 27 novembre", "title": "⚽ Quiz rossonero (pagina da telefono)", "html": "ripasso/inglese-quiz-milan.html", "pages": "Scelta multipla, completa, riordina: con le notizie del Milan" },

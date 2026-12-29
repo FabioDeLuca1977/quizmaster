@@ -28,7 +28,7 @@ window.VERIFICHE = [
     when:    "venerdì 8 gennaio",
     steps: [
       { k: "Da lunedì 28 a giovedì 31 · Lo schema, giorni 1-4", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
-        items: ["chim-green5", "chim-green5-pdf"] },
+        items: ["chim-riass", "chim-green5", "chim-green5-pdf"] },
       { k: "Mercoledì 6 · Il tuo foglio", d: "A libro chiuso fai i tuoi appunti, poi li migliori. Circa 20 minuti",
         items: ["chim-appunti", "appunti-bene-pdf"] },
       { k: "Giovedì 7 · Confronta e racconta", d: "Il tuo foglio, gli appunti disegnati e tre domande a voce",
@@ -44,16 +44,49 @@ window.VERIFICHE = [
     what:    "La misura e l'incertezza (cap. 2 fino a p. 59)",
     when:    "giovedì 14 gennaio",
     steps: [
-      { k: "Da sabato 2 a lunedì 4 · Lo schema, giorni 1-3", d: "Un giorno alla volta, circa 15 minuti. Sul telefono o sul foglio",
-        items: ["fis-schema5", "fis-schema5-pdf"] },
-      { k: "Sabato 9 · Lo schema, poi esercizi", d: "Il 4° giorno dello schema. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
-        items: ["fis-schema5", "fis-es-p73-pdf", "fis-es-p73"] },
+      { k: "Da sabato 2 a lunedì 4 · Riassunto e schema, giorni 1-3", d: "Ogni giorno una parte del riassunto, poi un giorno dello schema. Sul telefono o sul foglio",
+        items: ["fis-riass", "fis-schema5", "fis-schema5-pdf"] },
+      { k: "Sabato 9 · Lo schema, poi esercizi", d: "Riassunto, parti 4 e 5. Il 4° giorno dello schema. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
+        items: ["fis-riass", "fis-schema5", "fis-es-p73-pdf", "fis-es-p73"] },
       { k: "Domenica 10 · A libro chiuso, poi esercizi", d: "Il 5° giorno dello schema. Pausa. Poi p. 73 n. 19 e 20",
         items: ["fis-schema5", "fis-es-p73"] },
       { k: "Lunedì 11 · A memoria", d: "Di nuovo il 5° giorno dello schema, a libro chiuso",
         items: ["fis-schema5"] },
       { k: "Martedì 12 e mercoledì 13", d: "Gli esercizi dove ti sei fermato. Poi un ripasso breve: lo schema a voce",
         items: ["fis-es-p73", "fis-schema5"] }
+    ]
+  },
+  {
+    id:      "epica-19gen",
+    from:    "2027-01-15",
+    subject: "italiano",
+    date:    "2027-01-19",
+    title:   "Epica: interrogazione",
+    what:    "Omero, la guerra di Troia, l'Iliade",
+    when:    "martedì 19 gennaio",
+    steps: [
+      { k: "Venerdì 15 · Omero e la guerra di Troia", d: "Dal libro. Leggi un pezzo, chiudi, dillo a voce" },
+      { k: "Sabato 16 · La contesa", d: "Che cosa succede e chi è chi. Poi chiudi e racconta",
+        items: ["epica-contesa", "epica-contesa-pdf"] },
+      { k: "Domenica 17 · Gli altri brani", d: "Dal libro, quelli letti in classe: chi c'è, che cosa succede, come finisce" },
+      { k: "Lunedì 18 · Racconta tutto a voce", d: "A libro chiuso" }
+    ]
+  },
+  {
+    id:      "sto-21gen",
+    from:    "2027-01-15",
+    subject: "storia",
+    date:    "2027-01-21",
+    title:   "Storia: interrogazione",
+    what:    "Dai Minoici ad Atene",
+    when:    "giovedì 21 gennaio",
+    steps: [
+      { k: "Da venerdì 15 a domenica 17 · Minoici, Micenei e poleis", d: "Due parti della sintesi al giorno. Leggi un pezzo, chiudi, dillo a voce",
+        items: ["sto-sintesi-html"] },
+      { k: "Lunedì 18 e martedì 19 · Sparta, poi Atene", d: "Una parte al giorno",
+        items: ["sto7-sintesi-html"] },
+      { k: "Mercoledì 20 · Prova con il tutor", d: "Una domanda alla volta, a voce",
+        items: ["sto-interr-5", "sto7-tutor"] }
     ]
   },
   {
