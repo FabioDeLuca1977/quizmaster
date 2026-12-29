@@ -17,7 +17,7 @@ window.ARGOMENTI = {
   ],
   "storia": [
     { id: "persiane", t: "Le guerre persiane", sub: "Slide e libro, pp. 214-220", fino: "2027-01-21", topics: ["Le guerre persiane (per giovedì 7 gennaio)"] },
-    { id: "poleis", t: "Minoici, Micenei e le poleis", sub: "Cap. 5 e 6", da: "2027-01-15", fino: "2027-01-21", topics: ["Cap. 5-6 · Minoici, Micenei e Grecia delle poleis"] },
+    { id: "poleis", t: "Minoici, Micenei e le poleis", sub: "Cap. 5 e 6", da: "2027-01-11", fino: "2027-01-21", topics: ["Cap. 5-6 · Minoici, Micenei e Grecia delle poleis"] },
     { id: "sparta", t: "Sparta e Atene", sub: "Cap. 7", da: "2027-01-15", fino: "2027-01-21", topics: ["Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)"] },
     { id: "geostoria", t: "Egizi, Ebrei, Fenici, popolazione", sub: "Geostoria", topics: ["Verifica di geostoria · Egizi, Ebrei, Fenici, demografia"], tests: ["geostoria-unico"] },
     { id: "mesopotamia", t: "Le civiltà mesopotamiche", sub: "Cap. 2", tests: ["civilta-mesopotamiche", "civilta-mesopotamiche-giochi"] }

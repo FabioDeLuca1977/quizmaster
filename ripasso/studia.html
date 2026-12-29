@@ -31,8 +31,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},esc=s=>
 const gg=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DOPO=[1,3,7,14],P=ARG.parti,card=id=>{const[a,b]=id.split('.');return P[a].i[b]},ids=a=>P[a].i.map((_,b)=>a+'.'+b);
 const daRipetere=()=>Object.keys(S.c).filter(id=>S.c[id].q<=gg()).sort((a,b)=>S.c[a].q<S.c[b].q?-1:1).slice(0,6),nuova=()=>P.findIndex((_,a)=>!S.f[a]);
-/* quante parti nuove ha finito oggi: una al giorno basta */
-const oggiFatte=()=>S.g===gg()?S.q||0:0,imparate=()=>Object.keys(S.c).sort((a,b)=>S.c[a].s-S.c[b].s);
+/* parti nuove finite oggi, contate per attività: così può recuperare o andare avanti. Quelle fatte senza tabella valgono per la prima attività che apre */
+if(S.g!==gg()||typeof S.q!='object')S.q=S.g===gg()&&S.q?{'':S.q}:{};S.g=gg();
+if(TAB&&S.q['']){const k=Math.min(S.q[''],Math.max(0,QUANTE-(S.q[TAB]||0)));S.q['']-=k;S.q[TAB]=(S.q[TAB]||0)+k;save()}
+const cambiaGiorno=()=>{if(S.g!==gg()){S.g=gg();S.q={}}},oggiFatte=()=>{cambiaGiorno();return TAB?S.q[TAB]||0:Object.values(S.q).reduce((x,y)=>x+y,0)},imparate=()=>Object.keys(S.c).sort((a,b)=>S.c[a].s-S.c[b].s);
 let Q=[],visti={},intro='',proposta=0;
 /* seduta lasciata a metà oggi: si riprende da lì */
 const mezza=()=>{const r=S.r;return r&&r.g===gg()&&r.t===TAB&&r.q?.length&&r.q.every(x=>!x.id||P[x.id.split('.')[0]]?.i[x.id.split('.')[1]])?r:null};
@@ -63,7 +65,7 @@ function passo(){const s=Q[0];if(!s)return menu();
   if(s.k==='avvio')mostra(testa('Per iniziare')+`<h2>${ARG.avvio}</h2><p>Dille a voce.</p><button class="go" data-ok>Fatto</button>`);
   if(s.k==='leggi')leggi(s.id);if(s.k==='dillo')dillo(s);
   if(s.k==='tutto'){const p=P[s.a];mostra(testa(p.n)+giro(1)+`<p class="fa">Adesso tutto insieme.</p><h2>Racconta a voce: ${p.n}</h2><p>Segui i disegni e le tue parole.</p>${ids(s.a).map(id=>`<div class="tr">${dis(id)}<div class="pa">${parole(id).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}<button class="go" data-ok>L’ho raccontato</button>`)}
-  if(s.k==='fine'){if(s.a>=0&&!s.gia){if(!S.f[s.a]){S.q=oggiFatte()+1;S.g=gg()}S.f[s.a]=1;s.gia=1;save()}
+  if(s.k==='fine'){if(s.a>=0&&!s.gia){if(!S.f[s.a]){cambiaGiorno();S.q[TAB]=(S.q[TAB]||0)+1}S.f[s.a]=1;s.gia=1;save()}
     const altra=s.a>=0&&nuova()>=0&&oggiFatte()<QUANTE;const m=Object.keys(visti).filter(id=>visti[id]);
     mostra(testa('Fatto')+`<h1>${altra?'Una parte è fatta':'Per oggi basta'}</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Domani cominciamo da qui:</p><ul>${m.map(id=>`<li>${card(id)[1]}</li>`).join('')}</ul>`:'<p>Hai ricordato tutto senza guardare.</p>'}<p>Le domande tornano <b>domani</b>, poi dopo qualche giorno. Così restano in mente.</p><p class="gi">Lo stesso giro funziona su qualsiasi libro: <b>leggi un pezzo, copri, dillo, controlla</b>.</p>${altra?`<button class="go" data-altra>Vai alla parte dopo: ${P[nuova()].n}</button>`:''}<button class="go${altra?' no':''}" data-chiudi>${TAB?'Ho finito: torna alla tabella':'Chiudi'}</button>`)}}
 function leggi(id){const c=card(id),[a,b]=id.split('.'),w=S.w[id]||[],nota=b==='0'&&P[a].d;

@@ -523,7 +523,7 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .og-sc { background:#fff6cc; color:#3b2f00; border-radius:14px; padding:10px 14px; margin-top:12px; font-weight:600; }
 .og-l { display:flex; width:100%; gap:12px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--ln2); color:#fff; font:inherit; font-size:1rem; line-height:1.35; padding:11px 4px; min-height:52px; cursor:pointer; } .og-l > span:first-child { flex:0 0 30px; height:30px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--ln2); font-weight:800; font-size:.9rem; }
 .og-l.ok { color:var(--mu2); } .og-l.ok > span:first-child { background:var(--ok); border-color:var(--ok); color:#06281a; } .og-v { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.og-t { display:block; text-align:center; color:var(--mu2); font-weight:700; padding:16px 4px; margin-top:8px; min-height:48px; }
+.og-d { display:block; color:var(--mu2); font-size:.92rem; } .og-t { display:block; text-align:center; color:var(--mu2); font-weight:700; padding:16px 4px; margin-top:8px; min-height:48px; } .og-t.og-p { padding:12px 4px; margin-top:0; min-height:44px; }
 .rip-txt { min-width:0; display:flex; flex-direction:column; gap:2px; }
 .rip-txt b { font-weight:800; font-size:1.02rem; line-height:1.25; }
 .rip-txt span { font-size:.88rem; line-height:1.35; color:var(--mu2); font-weight:600; }
@@ -1280,12 +1280,14 @@ function verDays(v) {
   return n <= 0 ? ' · OGGI' : n === 1 ? ' · domani' : ' · tra ' + n + ' giorni';
 }
 // La home guida: in grande la prossima cosa da fare, sotto il resto del giorno, poi una sola verifica
-const tabId = a => a[0] + '|' + a[1].replace(/^Riassunto.*?Poi /, '');
+const tabId = a => TABELLA.id(a);
 const RIASS = { 'Storia':'sto-pers-riass', 'Fisica':'fis-riass' };
 function inizia(i, n) {
   const a = TABELLA.giorni[i].a[n];
+  try { sessionStorage.setItem('quizmaster:da', 'casa'); } catch {}
   location.href = 'ripasso/' + (a[3] ? `${a[3]}#t=${i}.${n}&${a[4]}&m=${a[2]}&via=1` : `tabella-di-lavoro.html#inizia=${i}.${n}`);
 }
+const GIORNI_IT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 function buildVerHome() {
   const el = document.getElementById('ver-home'); if (!el) return;
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
@@ -1301,10 +1303,15 @@ function buildVerHome() {
       <button class="og-go" onclick="inizia(${i},${n})">Comincia</button>
       ${f ? `<a class="og-r" href="${f.it.pdf}" target="_blank" rel="noopener">Non hai il foglio? Apri il riassunto</a>` : ''}</div>` +
       (!n && x.a.length > 1 ? '<p class="og-n">Giornata difficile? Basta questa.</p>' : '');
-  } else o += `<div class="og fine" ${G.fatto ? 'role="status"' : ''}><h2>${finito ? 'Per oggi hai finito' : x ? escHtml(x.l || 'Oggi niente da fare') : 'Oggi niente in tabella'}</h2>${finito ? '<p>Hai fatto tutte le cose di oggi.</p>' : ''}</div>`;
+  } else o += `<div class="og fine" ${G.fatto ? 'role="status"' : ''}><h2>${finito ? 'Per oggi hai finito' : x ? escHtml(x.l || 'Oggi niente da fare') : 'Oggi niente in tabella'}</h2>${finito ? '<p>Hai fatto tutte le cose di oggi. Puoi fermarti qui.</p>' : ''}</div>`;
   const altre = x ? x.a.map((a, m) => ({ a, m })).filter(z => z.m !== n) : [];
   if (altre.length) o += `<div class="lbl">${finito ? 'Fatte oggi' : 'Le altre di oggi'}</div>` + altre.map(({ a, m }) => { const ok = S[tabId(a)];
     return `<button class="og-l ${ok ? 'ok' : ''}" style="--acc:${col(a)}" onclick="inizia(${i},${m})"><span aria-hidden="true">${ok ? '✓' : m + 1}</span><span><b>${escHtml(a[0])}</b> ${escHtml(a[1])}${ok ? '<i class="og-v"> (fatto)</i>' : ''}</span></button>`; }).join('');
+  // quello che è rimasto indietro (una cosa, la più urgente) e, a giornata finita, quello che si può anticipare
+  const dopo = (v, dove, segno) => `<button class="og-l" style="--acc:${col(v.a)}" onclick="inizia(${v.k},${v.n})"><span aria-hidden="true">${segno}</span><span><b>${escHtml(v.a[0])}</b> ${escHtml(v.a[1])} <span class="og-d">${v.a[2]} minuti, ${dove} ${GIORNI_IT[dayOf(v.d).getDay()]} ${dayOf(v.d).getDate()}</span></span></button>`;
+  const ind = G_.length ? TABELLA.indietro(S, k) : [], av = G_.length && n < 0 ? TABELLA.avanti(S, k) : [];
+  if (ind.length) o += '<div class="lbl">Da recuperare, una alla volta</div>' + dopo(ind[0], 'era di', '↺') + (ind.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#indietro">Vedi le altre da recuperare</a>' : '');
+  if (av.length) o += '<div class="lbl">Se vuoi andare avanti</div>' + dopo(av[0], 'è di', '›') + (av.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#avanti">Scegli un’altra cosa</a>' : '');
   const ver = finito ? [] : (window.VERIFICHE || []).filter(v => !v.page && v.date && dayOf(v.date) >= t0).sort((a, b) => a.date < b.date ? -1 : 1);
   const riga = v => { const s = verSubj(v);
     return `<button class="rip-item big" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')"><span class="rip-play">${v.icon || s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(v.title)}</b><span>${escHtml(v.when)}${verDays(v)}</span></span><span class="rip-go" aria-hidden="true">›</span></button>`; };

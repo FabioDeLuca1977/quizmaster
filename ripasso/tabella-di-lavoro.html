@@ -39,15 +39,27 @@ const oggi=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2
 const nome=s=>{const d=new Date(s+'T12:00:00');return GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]};
 /* il giorno da mostrare: oggi, oppure il primo o l'ultimo della tabella */
 const indice=o=>o<T[0].d?0:Math.max(0,T.findLastIndex?T.findLastIndex(x=>x.d<=o):T.filter(x=>x.d<=o).length-1);
-const id=a=>a[0]+'|'+a[1].replace(/^Riassunto.*?Poi /,''), M=document.getElementById('m');
+const id=TABELLA.id, M=document.getElementById('m');
 let i=0,visto='',msg='';
-function giorno(k,su=1){Tempo.spegni();i=k;const x=T[k],o=oggi();visto=o;
+/* da dove si è partiti: '' = il giorno, casa = la home, indietro / avanti = i due elenchi */
+let V='';try{V=sessionStorage.getItem('quizmaster:da')||''}catch{}
+const vista=v=>{V=v;try{sessionStorage.setItem('quizmaster:da',v)}catch{}};
+const scheda=(k,n,pr,sotto)=>{const a=T[k].a[n],ok=S[id(a)];return`<div class="at${ok?' ok':''}" style="--c:${C[a[0]]}"><label><input type="checkbox" data-n="${k}.${n}"${ok?' checked':''}><span><b>${sotto?'':n+1+'. '}${a[0]}</b> <small>${a[2]} min</small><br>${a[1]}${sotto?`<br><small>${sotto}</small>`:''}</span></label><button class="ap${pr?' pr':''}" data-inizia="${k}.${n}">${ok?'Riapri':'Comincia'}</button></div>`};
+/* v = indietro (saltate e ancora utili) oppure avanti (dei prossimi giorni) */
+function elenco(v,su=1){Tempo.spegni();vista(v);const o=oggi(),ind=v=='indietro',E0=TABELLA[v](S,o),E=E0.slice(0,4);visto=o;
+  M.innerHTML='<div class="top"><a class="b" href="../index.html">‹ App</a><button class="b" data-oggi>Vai a oggi</button></div>'+
+  `<h1>${ind?'Da recuperare':'Andare avanti'}</h1>`+(msg?`<div class="fi" role="status">${msg}</div>`:'')+
+  (E.length?`<p>${ind?'Fanne <b>una alla volta</b>, dopo le cose di oggi. La prima è la più urgente. Se una l’hai già fatta, metti la spunta.':'Se oggi hai finito, puoi fare una di queste. Quando arriva il suo giorno, la trovi già fatta.'}</p>`:`<p><b>${ind?'Non c’è niente da recuperare.':'Per ora non c’è altro da anticipare.'}</b></p>`)+
+  E.map((x,j)=>scheda(x.k,x.n,!j,(ind?'Era di ':'È di ')+nome(x.d))).join('')+(ind&&E0.length>4?'<p>Quando ne finisci una, compare la successiva.</p>':'');
+  msg='';if(su)scrollTo(0,0)}
+const torna=su=>V=='indietro'||V=='avanti'?elenco(V,su):giorno(i,su);
+function giorno(k,su=1){Tempo.spegni();vista('');i=k;const x=T[k],o=oggi();visto=o;
   M.innerHTML='<div class="top"><a class="b" href="../index.html">‹ App</a><button class="b" data-tutti>Tutti i giorni</button></div>'+
   `<h1>${x.d==o?'Oggi, ':''}${nome(x.d)}</h1>`+
   (o<T[0].d&&!k?`<p>Si comincia ${nome(T[0].d)}. Ecco che cosa farai.</p>`:'')+
   (x.s?`<div class="sc"><b>A scuola:</b> ${x.s}</div>`:'')+
   (msg?`<div class="fi" role="status">${msg}</div>`:x.l?`<p><b>${x.l}.</b></p>`:'<p>Una cosa alla volta, con una pausa in mezzo.</p>')+
-  x.a.map((a,n)=>{const ok=S[id(a)],pr=n==x.a.findIndex(z=>!S[id(z)]);return`<div class="at${ok?' ok':''}" style="--c:${C[a[0]]}"><label><input type="checkbox" data-n="${n}"${ok?' checked':''}><span><b>${n+1}. ${a[0]}</b> <small>${a[2]} min</small><br>${a[1]}</span></label><button class="ap${pr?' pr':''}" data-inizia="${n}">${ok?'Riapri':'Comincia'}</button></div>`}).join('')+
+  x.a.map((a,n)=>scheda(k,n,n==x.a.findIndex(z=>!S[id(z)]))).join('')+
   `<div class="nav"><button class="b" data-v="-1"${k?'':' disabled'}>‹ Giorno prima</button><button class="b" data-v="1"${k<T.length-1?'':' disabled'}>Giorno dopo ›</button></div>`+
   (x.d!=o&&T.some(y=>y.d==o)?'<p><button class="b" data-oggi>Torna a oggi</button></p>':'')+
   (x.a.length>1?'<p>Giornata difficile? Fai <b>solo la cosa numero 1</b>.</p>':'');
@@ -59,32 +71,34 @@ function guida(n,p){const a=T[i].a[n];
 function domanda(n){Tempo.spegni();const a=T[i].a[n];
   M.innerHTML=testa+`<div style="--c:${C[a[0]]}"><p class="k">${a[0]} · ${a[3]?'prima di segnare fatto':'passo 3 di 3'}</p><h1>Di’ a voce</h1><div class="gr">${a[7]}</div><p>Senza guardare. Se c’è qualcuno con te, dillo a chi è lì.</p><button class="go" data-fatto="${n}">L’ho detto: segna fatto</button><button class="go no" data-boh="${n}">Non mi viene</button><div id="f" aria-live="polite"></div></div>`;scrollTo(0,0)}
 function fatto(n){const x=T[i];S[id(x.a[n])]=oggi();save();
-  if(x.d==oggi()){location.href='../index.html#fatto';return}
+  if(x.d==oggi()||V=='casa'){location.href='../index.html#fatto';return}
+  if(V){msg='Fatto. Adesso una pausa.';return elenco(V)}
   const p=x.a.findIndex(z=>!S[id(z)]);
   msg=p<0?'Per questo giorno hai finito.':`Fatto. Adesso una pausa, poi la numero ${p+1}.`;giorno(i)}
 /* il tasto «indietro» del telefono riporta al giorno */
 const entra=()=>history.pushState({p:1},'');
-addEventListener('popstate',()=>giorno(i));
-function tutti(){Tempo.spegni();const o=oggi();visto=o;
-  M.innerHTML='<div class="top"><a class="b" href="../index.html">‹ App</a><button class="b" data-oggi>Vai a oggi</button></div><h1>Tutti i giorni</h1><p>Tocca un giorno per aprirlo.</p>'+
+addEventListener('popstate',()=>torna());
+function tutti(){Tempo.spegni();vista('');const o=oggi();visto=o;const nI=TABELLA.indietro(S,o).length,nA=TABELLA.avanti(S,o).length;
+  M.innerHTML='<div class="top"><a class="b" href="../index.html">‹ App</a><button class="b" data-oggi>Vai a oggi</button></div><h1>Tutti i giorni</h1>'+(nI?'<button class="go no" data-elenco="indietro">Da recuperare</button>':'')+(nA?'<button class="go no" data-elenco="avanti">Andare avanti</button>':'')+'<p>Oppure tocca un giorno per aprirlo.</p>'+
   T.map((x,k)=>`<button class="li${x.d==o?' og':''}" data-k="${k}"><b>${nome(x.d)}</b>${x.s?`<span>A scuola: ${x.s}</span>`:''}${x.l?`<span>${x.l}</span>`:x.a.map(a=>`<span${S[id(a)]?' class="si"':''}>${S[id(a)]?'✓':'☐'} ${a[0]}: ${a[1]}</span>`).join('')}</button>`).join('');scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('tutti'in d)tutti();else if('giorno'in d)giorno(i);else if('fatto'in d)fatto(+d.fatto);
-  else if('inizia'in d){const n=+d.inizia,a=T[i].a[n];if(a[3])location.href=`${a[3]}#t=${i}.${n}&${a[4]}&m=${a[2]}&via=1`;else{entra();Tempo.avvia(a[2],1);guida(n,0)}}
+  if('tutti'in d)tutti();else if('elenco'in d)elenco(d.elenco);else if('giorno'in d)torna();else if('fatto'in d)fatto(+d.fatto);
+  else if('inizia'in d){const[k,n]=d.inizia.split('.').map(Number);i=k;const a=T[i].a[n];if(a[3])location.href=`${a[3]}#t=${i}.${n}&${a[4]}&m=${a[2]}&via=1`;else{entra();Tempo.avvia(a[2],1);guida(n,0)}}
   else if('passo'in d){const[n,p]=d.passo.split('.').map(Number);p<2?guida(n,p):domanda(n)}
   else if('boh'in d){b.hidden=true;document.getElementById('f').innerHTML=`<div class="sc">Succede. Riguarda per <b>un minuto</b>, poi prova a dirlo.</div><button class="go no" data-fatto="${d.boh}">Segna fatto lo stesso</button>`}
   else if('oggi'in d)giorno(indice(oggi()));else if('v'in d)giorno(i+ +d.v);else if('k'in d)giorno(+d.k)});
-document.addEventListener('change',e=>{const n=e.target.dataset.n;if(n==null)return;const k=id(T[i].a[n]);
-  if(e.target.checked){e.target.checked=false;entra();domanda(+n)}else{delete S[k];save();giorno(i,0)}});
+document.addEventListener('change',e=>{const dn=e.target.dataset.n;if(dn==null)return;const[g,n]=dn.split('.').map(Number);i=g;const k=id(T[i].a[n]);
+  if(e.target.checked){e.target.checked=false;entra();domanda(+n)}else{delete S[k];save();torna(0)}});
 /* pagina rimasta aperta: il giorno dopo si aggiorna da sola */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visto!=oggi())giorno(indice(oggi()))});
 /* ritorno da un percorso: #fatto=giorno.attività apre la domanda, #giorno=n apre quel giorno */
 function arrivo(){const h=location.hash,m=h.match(/^#(fatto|giorno|inizia)=(\d+)(?:\.(\d+))?$/),x=m&&T[+m[2]];
   if(location.hash)history.replaceState(null,'',location.pathname);
   if(h=='#tutti'){i=indice(oggi());return tutti()}
+  if(h=='#indietro'||h=='#avanti')return elenco(h.slice(1));
   if(!x)return giorno(indice(oggi()));
-  giorno(+m[2]);if(m[1]=='inizia'){if(x.a[+m[3]]){entra();Tempo.avvia(x.a[+m[3]][2],1);guida(+m[3],0)}return}
+  const da=V;giorno(+m[2]);if(m[1]!='giorno')vista(da);if(m[1]=='inizia'){if(x.a[+m[3]]){entra();Tempo.avvia(x.a[+m[3]][2],1);guida(+m[3],0)}return}
   if(m[1]=='fatto'&&x.a[+m[3]]&&!S[id(x.a[+m[3]])]){entra();domanda(+m[3])}}
-addEventListener('pageshow',e=>{if(e.persisted){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}giorno(i)}});
+addEventListener('pageshow',e=>{if(e.persisted){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}torna()}});
 arrivo();
 </script></body></html>
