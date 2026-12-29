@@ -78,10 +78,12 @@ window.VERIFICHE = [
         items: ["poleis-studia"] },
       { k: "Domenica 17 · Studia, l’ultima parte", d: "20 minuti con le domande che tornano. Se vuoi rileggere tutto, c’è la sintesi",
         items: ["poleis-studia", "sto-sintesi-html"] },
-      { k: "Lunedì 18 e martedì 19 · Sparta, poi Atene", d: "Una parte al giorno",
-        items: ["sto7-sintesi-html"] },
-      { k: "Mercoledì 20 · Prova con il tutor", d: "Una domanda alla volta, a voce",
-        items: ["sto-interr-5", "sto7-tutor"] }
+      { k: "Lunedì 18 · Studia Sparta e Atene, due parti", d: "20 minuti: leggi, copri e dillo, controlla",
+        items: ["sparta-studia"] },
+      { k: "Martedì 19 · Studia, tre parti", d: "30 minuti. Prima tornano le domande del giorno prima. Se vuoi rileggere tutto, c’è la sintesi",
+        items: ["sparta-studia", "sto7-sintesi-html"] },
+      { k: "Mercoledì 20 · Il confronto, poi il tutor", d: "10 minuti per l’ultima parte. Poi una domanda alla volta, a voce",
+        items: ["sparta-studia", "sto-interr-5", "sto7-tutor"] }
     ]
   },
   {
