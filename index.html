@@ -26,6 +26,7 @@
 <script src="data/verifiche.js"></script>
 <script src="data/argomenti.js"></script>
 <script src="data/tabella.js"></script>
+<script src="data/studia.js"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -258,7 +259,6 @@ body.story .logo { display:none; }
 .hr-date { font-family:var(--f-m); font-size:.66rem; color:var(--mu); min-width:62px; }
 .hr-pill { font-size:.66rem; font-weight:800; padding:3px 8px; border-radius:20px; flex-shrink:0; }
 .hr-topic { flex:1; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--mu2); }
-.hr-stars { display:none; }
 .hr-pct { font-weight:900; min-width:40px; text-align:right; }
 .phi { color:var(--ok); } .pmi { color:var(--gold); } .plo { color:var(--ko); }
 .hist-empty { text-align:center; color:var(--mu); padding:14px; font-weight:600; }
@@ -279,9 +279,6 @@ body.story .logo { display:none; }
 .q-who { flex:1; min-width:0; line-height:1.15; }
 .q-who b { display:block; font-size:.92rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .q-num { font-size:.75rem; font-weight:600; opacity:.85; }
-.slive { font-weight:900; font-size:.85rem; background:rgba(0,0,0,.22); padding:6px 10px; border-radius:20px; white-space:nowrap; }
-.slive.bump { animation:bump .4s ease; }
-@keyframes bump { 40%{transform:scale(1.25)} }
 .q-x { width:36px; height:36px; flex-shrink:0; border-radius:50%; display:grid; place-items:center; background:rgba(0,0,0,.22); border:none; cursor:pointer; font-size:1rem; }
 .prog { display:none; }
 .btn-txt { display:none; font-size:.76rem; font-weight:800; background:rgba(0,0,0,.22); border:none; border-radius:20px; padding:6px 11px; cursor:pointer; }
@@ -295,11 +292,6 @@ body.story .logo { display:none; }
 .tmr { font-family:var(--f-m); }
 .tmr-c.red { background:var(--ko); animation:throb .5s infinite alternate; }
 @keyframes throb { to { transform:scale(1.08); } }
-.combo {
-  font-weight:900; font-size:.85rem; color:#111; background:#fff; padding:6px 12px; border-radius:20px;
-  opacity:0; transform:scale(.6); transition:transform .3s cubic-bezier(.3,1.6,.5,1), opacity .2s;
-}
-.combo.on { opacity:1; transform:scale(1); }
 
 .q-card { padding:7svh 2px 22px; }
 @media (max-height:700px){ .q-card { padding-top:3svh; } }
@@ -340,6 +332,7 @@ body.story .logo { display:none; }
 
 .num-box { display:flex; flex-direction:column; gap:10px; }
 .num-row { display:flex; align-items:center; gap:8px; }
+.num-row .num-in { min-width:0; } .num-row button { flex:none; } .opts > .num-box, .opts > .game { min-width:0; }
 .num-in {
   flex:1; min-width:0; padding:16px; border-radius:20px; outline:none;
   background:rgba(255,255,255,.95); color:#111; border:3px solid transparent;
@@ -386,12 +379,6 @@ body.story .logo { display:none; }
 .swipe-hint { text-align:center; font-size:.72rem; color:#8a8aa3; margin-top:8px; font-weight:600; }
 body.sheet-open #s-quiz .opts { padding-bottom:64svh; }
 
-.float-pts {
-  position:fixed; left:50%; top:40%; transform:translate(-50%,0); pointer-events:none; z-index:80;
-  font-weight:900; font-size:2.6rem; color:#fff; opacity:0; text-shadow:0 6px 24px rgba(0,0,0,.3);
-}
-.float-pts.go { animation:floatup .9s ease-out; }
-@keyframes floatup { 0%{opacity:0; transform:translate(-50%,10px) scale(.7)} 20%{opacity:1; transform:translate(-50%,0) scale(1.15)} 100%{opacity:0; transform:translate(-50%,-80px) scale(1)} }
 
 /* ════════ READING ════════ */
 .rd-sheet { background:#fff; color:#15151d; border-radius:var(--r); padding:22px 20px; margin-bottom:16px; }
@@ -408,13 +395,11 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .r-kick { font-weight:800; font-size:.9rem; letter-spacing:.5px; text-transform:uppercase; opacity:.9; }
 .r-ring { --p:0; width:200px; height:200px; margin:14px auto 8px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(#fff calc(var(--p) * 1%), rgba(255,255,255,.25) 0); }
 .r-ring-in { width:168px; height:168px; border-radius:50%; display:grid; place-items:center; align-content:center; background:rgba(0,0,0,.18); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-.r-pct { font-weight:900; font-size:3.6rem; letter-spacing:-2px; line-height:1; }
+.r-pct { font-weight:900; font-size:2rem; letter-spacing:-.5px; line-height:1; }
 .r-ringl { font-size:.78rem; font-weight:700; opacity:.9; margin-top:2px; }
 .r-head { font-weight:900; font-size:1.9rem; letter-spacing:-.8px; line-height:1.1; margin-top:6px; }
 .r-title { font-weight:600; font-size:.92rem; opacity:.9; margin-top:6px; }
-.r-stars { font-size:1.6rem; margin-top:8px; letter-spacing:4px; }
-.r-stars:empty { display:none; }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:20px 0 4px; }
+.stats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:20px 0 4px; }
 .stat { background:rgba(0,0,0,.2); border-radius:18px; padding:12px 6px; }
 .sv { font-weight:900; font-size:1.6rem; }
 .sl { font-size:.7rem; font-weight:700; opacity:.85; text-transform:uppercase; letter-spacing:.5px; }
@@ -433,7 +418,6 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .rv-a, .rv-exp { opacity:.9; }
 .rv-ok { font-weight:800; } .rv-ko { text-decoration:line-through; opacity:.8; }
 .rv-exp { font-size:.8rem; margin-top:5px; }
-#confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:90; }
 
 /* ════════ DÉBRIEFING ════════ */
 .db-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; gap:12px; flex-wrap:wrap; }
@@ -473,10 +457,6 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .lg-note { margin-top:16px; font-size:.84rem; opacity:.85; text-align:center; line-height:1.5; }
 
 /* ════════ MODALITÀ, AZIONI, INSTALLAZIONE ════════ */
-.mode-sw { display:flex; background:var(--card); border:1px solid var(--ln); border-radius:30px; padding:4px; margin-top:14px; }
-.mode-sw button { flex:1; border:none; background:none; border-radius:24px; padding:9px 8px; font-weight:800; font-size:.86rem; color:var(--mu2); cursor:pointer; }
-.mode-sw button.on { background:#fff; color:#111; }
-.mode-note { font-size:.76rem; color:var(--mu); margin:7px 4px 0; line-height:1.4; }
 .sec-sw { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; background:var(--card); border:1px solid var(--ln2); border-radius:18px; padding:5px; margin-bottom:14px; }
 .sec-sw button { border:none; background:none; color:var(--mu2); border-radius:14px; padding:12px 4px; min-height:46px; font:inherit; font-weight:800; font-size:.88rem; cursor:pointer; white-space:nowrap; }
 .sec-sw button.on { background:#fff; color:#111; }
@@ -628,10 +608,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 .st-note { font-size:.8rem; font-weight:600; opacity:.9; margin-top:4px; }
 
 /* Immagine da salvare (quando la condivisione non è disponibile) */
-.share-ov { position:fixed; inset:0; z-index:95; background:rgba(0,0,0,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px; }
-.share-ov.on { display:flex; }
-.share-ov img { max-width:min(80vw, 380px); max-height:70svh; border-radius:18px; }
-.share-ov p { font-weight:700; text-align:center; }
 
 /* Mappa del test diagnostico (risultati) */
 .dg { background:rgba(10,10,15,.55); border:1px solid var(--ln2); border-radius:var(--r); padding:14px; margin:14px 0; text-align:left; }
@@ -708,6 +684,16 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none!important; transition:none!important; }
 }
+.so { background:var(--card); border-radius:18px; border-left:6px solid var(--acc); padding:14px 16px; margin:12px 0; }
+.so h3 { margin:0 0 6px; font-size:1.15rem; }
+.so ul { list-style:none; margin:0; padding:0; }
+.so li { display:flex; gap:10px; align-items:baseline; padding:7px 0; }
+.so li span:first-child { min-width:26px; font-weight:900; color:var(--ok); }
+.so li span:nth-child(2) { flex:1; }
+.so li small { white-space:nowrap; opacity:.85; }
+.so li.s0 { opacity:.7; }
+.so p { margin:8px 0; }
+.so a { color:inherit; display:inline-flex; align-items:center; min-height:44px; font-weight:800; }
 </style>
 </head>
 <body>
@@ -735,7 +721,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <!-- ══ HOME ══ -->
 <div id="s-home" class="scr">
-  <div class="sec-sw"><button class="on" aria-pressed="true">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
+  <div class="sec-sw"><button class="on" aria-pressed="true">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button aria-pressed="false" onclick="openProg()">🧠 Cosa so</button></div>
   <div class="hello">Ciao <span id="h-name">Studente</span></div>
   <div id="ver-home"></div>
   <div class="install" id="install" hidden>
@@ -748,7 +734,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <!-- ══ MATERIE: elenco → materia → argomento ══ -->
 <div id="s-rip" class="scr">
-  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button class="on" aria-pressed="true">📚 Materie</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
+  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button class="on" aria-pressed="true">📚 Materie</button><button aria-pressed="false" onclick="openProg()">🧠 Cosa so</button></div>
   <button class="back" id="rip-all" hidden></button>
   <div id="rip-list"></div>
 </div>
@@ -761,22 +747,20 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 
 <!-- ══ PROGRESSI ══ -->
 <div id="s-prog" class="scr">
-  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button class="on" aria-pressed="true">📊 Progressi</button></div>
-  <div class="actions2">
-    <button class="act" id="act-rev" onclick="startReview()"><span class="ai">🔁</span><b>Ripassa gli errori</b><span id="rev-n"></span></button>
-    <button class="act" onclick="startLampoMix()"><span class="ai">⚡</span><b>Quiz lampo</b><span>10 domande miste</span></button>
-  </div>
-  <div class="mode-sw"></div>
-  <div class="mode-note"></div>
-  <button class="resume" id="resume" hidden></button>
+  <div class="sec-sw"><button aria-pressed="false" onclick="goHome()">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button class="on" aria-pressed="true">🧠 Cosa so</button></div>
   <div id="prog-body"></div>
-  <div class="hist-box">
-    <div class="hist-hd">
-      <h3>Attività</h3>
-      <button class="btn-del" onclick="clearHist()">Cancella</button>
+  <details class="rip-det"><summary>I quiz</summary>
+    <div class="actions2">
+      <button class="act" id="act-rev" onclick="startReview()"><span class="ai">🔁</span><b>Ripassa gli errori</b><span id="rev-n"></span></button>
+      <button class="act" onclick="startLampoMix()"><span class="ai">❓</span><b>Quiz misto</b><span>10 domande, senza tempo</span></button>
     </div>
-    <div id="hist-list"></div>
-  </div>
+    <button class="resume" id="resume" hidden></button>
+    <div id="prog-quiz"></div>
+    <div class="hist-box">
+      <div class="hist-hd"><h3>Quiz fatti</h3><button class="btn-del" onclick="clearHist()">Cancella</button></div>
+      <div id="hist-list"></div>
+    </div>
+  </details>
 </div>
 <div id="s-vid" class="scr">
   <button class="back" onclick="ripBack()">← Indietro</button>
@@ -825,8 +809,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
     </div>
   </div>
   <div class="actions2" id="subj-actions"></div>
-  <div class="mode-sw"></div>
-  <div class="mode-note"></div>
   <div class="lbl">Quiz</div>
   <div id="test-list"></div>
 </div>
@@ -848,7 +830,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
     <span class="q-av" id="q-av"></span>
     <div class="q-who"><b id="q-title"></b><span class="q-num" id="q-num">1 / —</span></div>
     <button class="btn-txt" id="btn-txt" onclick="openText(false)">📄 Testo</button>
-    <span class="slive" id="slive">⭐ 0</span>
     <button class="q-x" onclick="quitQuiz()" aria-label="Esci dal quiz">✕</button>
   </div>
   <div class="prog"><div class="prog-fill" id="prog"></div></div>
@@ -857,7 +838,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
       <svg viewBox="0 0 60 60" aria-hidden="true"><circle id="tmr-ring" cx="30" cy="30" r="26"/></svg>
       <span class="tmr" id="tmr">20</span>
     </div>
-    <div class="combo" id="combo"></div>
   </div>
   <div class="q-card" id="q-card">
     <div class="q-tag" id="q-tag">Domanda</div>
@@ -879,7 +859,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
     <div class="swipe-hint">oppure scorri a sinistra ←</div>
   </div>
 </div>
-<div class="float-pts" id="float-pts"></div>
 
 <!-- ══ OVERLAY TESTO (reading) ══ -->
 <div class="txt-ov" id="txt-ov">
@@ -898,15 +877,12 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
     <div class="r-ring" id="r-ring"><div class="r-ring-in"><div class="r-pct" id="r-pct">0%</div><div class="r-ringl">risposte giuste</div></div></div>
     <div class="r-head" id="r-head"></div>
     <div class="r-title" id="r-title"></div>
-    <div class="r-stars" id="r-stars"></div>
     <div class="stats">
       <div class="stat"><div class="sv" id="r-ok"></div><div class="sl">giuste</div></div>
       <div class="stat"><div class="sv" id="r-ko"></div><div class="sl">sbagliate</div></div>
-      <div class="stat"><div class="sv" id="r-pts"></div><div class="sl">punti</div></div>
     </div>
     <div id="r-diag"></div>
     <div class="btn-row">
-      <button class="btn btn-s" onclick="shareCard()">📸 <span>Condividi la storia</span></button>
       <button class="btn btn-w" id="btn-wa" onclick="sendToDad()">📤 Manda a papà</button>
       <button class="btn btn-f" onclick="restart()">🔄 Riprova</button>
       <button class="btn btn-o" onclick="showDebrief()">📖 Rivedi tutto</button>
@@ -916,12 +892,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
   <div class="review" id="review"></div>
   <div class="btn-row"><button class="btn btn-o" style="grid-column:1/-1" onclick="goHome()">📅 Oggi</button></div>
 </div>
-<canvas id="confetti" hidden></canvas>
-<div class="share-ov" id="share-ov" onclick="this.classList.remove('on')">
-  <img id="share-img" alt="Il tuo risultato">
-  <p>Tieni premuto sull'immagine per salvarla o condividerla.<br><small>Tocca fuori per chiudere</small></p>
-</div>
-
 <!-- ══ DÉBRIEFING ══ -->
 <div id="s-debrief" class="scr">
   <div class="db-header">
@@ -1047,25 +1017,9 @@ function subjProgress(s) {
 }
 
 // ═══════════════════════════════════════════════════════
-//  MODALITÀ: «allenamento» (predefinita: niente timer, 100 punti a risposta)
-//  oppure «sfida» (timer del test e bonus velocità).
+//  MODALITÀ: una sola, senza tempo
 // ═══════════════════════════════════════════════════════
-const LS_MODE = 'quizmaster:mode';
-function getMode() { try { return localStorage.getItem(LS_MODE) === 'sfida' ? 'sfida' : 'allenamento'; } catch { return 'allenamento'; } }
-function setMode(m) {
-  try { localStorage.setItem(LS_MODE, m); } catch {}
-  renderModeSwitch();
-  if (document.getElementById('s-subj').classList.contains('on') && G.subj) selSubj(G.subj.subject);
-}
-function renderModeSwitch() {
-  const m = getMode();
-  document.querySelectorAll('.mode-sw').forEach(el => el.innerHTML =
-    `<button class="${m === 'allenamento' ? 'on' : ''}" onclick="setMode('allenamento')">🧘 Allenamento</button>` +
-    `<button class="${m === 'sfida' ? 'on' : ''}" onclick="setMode('sfida')">⏱ Sfida</button>`);
-  document.querySelectorAll('.mode-note').forEach(el => el.textContent = m === 'sfida'
-    ? 'Sfida: c’è il tempo e chi risponde in fretta prende più punti.'
-    : 'Allenamento: niente tempo, ragiona con calma. Ogni risposta giusta vale 100 punti.');
-}
+const getMode = () => 'allenamento';   // la «sfida» a tempo non c'è più
 
 // ═══════════════════════════════════════════════════════
 //  DOMANDE SBAGLIATE: ogni errore torna nel ripasso finché non
@@ -1127,7 +1081,7 @@ function shortTitle(t) { return t.replace(/^Cap\. \d+ — /, ''); }
 function startLampo(testId) {
   const d = window.QUIZ_BANK[testId];
   const qs = shuffle(d.questions.filter(q => q.type !== 'open').map(q => tag(q, d))).slice(0, 10);
-  startCustom({ id:testId + '-lampo', subject:d.subject, title:'⚡ ' + shortTitle(d.title), tpq:d.timePerQuestion ?? 25 }, qs, () => startLampo(testId));
+  startCustom({ id:testId + '-lampo', subject:d.subject, title:shortTitle(d.title), tpq:d.timePerQuestion ?? 25 }, qs, () => startLampo(testId));
 }
 function startLampoMix(subj) {
   const tests = activeTests(subj);
@@ -1142,7 +1096,7 @@ function startLampoMix(subj) {
     qs.push(q);
   }
   startCustom({ id:'lampo-' + (subj || 'misto'), subject:subj || 'misto',
-                title:'⚡ Lampo misto' + (subj ? ' · ' + cap(subj) : ''), tpq:25 }, qs, () => startLampoMix(subj));
+                title:'Quiz misto' + (subj ? ' · ' + cap(subj) : ''), tpq:25 }, qs, () => startLampoMix(subj));
 }
 function startReview(subj) {
   // Ruota: prima le domande mai riproposte o riproposte da più tempo; salta quelle già giuste oggi.
@@ -1209,15 +1163,15 @@ function testCard(t, subj, withSubj) {
       </div>
       <div class="ti-name">${t.title}</div>
     </div>
-    ${active ? `<div class="ti-bar"><i style="width:${best || 0}%"></i></div>` : ''}
+    
     <div class="ti-body">
       <div class="ti-desc">${t.description || ''}</div>
       <div class="ti-meta">
         <span class="ti-badge">${qCount ? qCount + ' domande' : '—'}</span>
-        ${data ? `<span class="ti-badge">${getMode() === 'sfida' && tpqv ? '⏱ ' + tpqv + ' s' : 'senza timer'}</span>` : ''}
+        
         ${nWrite ? `<span class="ti-badge">✍️ ${nWrite}</span>` : ''}
         ${active && qCount > 10 ? `<button class="ti-lampo" onclick="event.stopPropagation();startLampo('${t.id}')">⚡ 10</button>` : ''}
-        ${!active ? '<span class="ti-soon">presto</span>' : best ? `<span class="ti-best">${best}% <small>record</small></span>` : '<span class="ti-new">NUOVO</span>'}
+        ${!active ? '<span class="ti-soon">presto</span>' : best ? '<span class="ti-best">✓ fatto</span>' : ''}
       </div>
     </div>
   </div>`;
@@ -1294,7 +1248,7 @@ function openRipasso(subj, top) {
       const voce = x => { const k = sezOf(x); return `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${s.color}" onclick="openItem('${x.id}')">
         <span class="rip-play">${seen[x.id] ? '✓' : SEZ.find(z => z[0] === k)[1]}</span><span class="rip-txt"><b>${escHtml(pulito(x.title))}</b>${x.pages ? `<span>${escHtml(x.pages)}</span>` : ''}</span></button>`; };
       const quiz = t => { const b = getBest(subj, t.id, window.QUIZ_BANK[t.id].version);
-        return `<button class="rip-item ${b ? 'seen' : ''}" style="--acc:${s.color}" onclick="startQuiz('${t.id}')"><span class="rip-play">${b ? '✓' : '❓'}</span><span class="rip-txt"><b>${escHtml(shortTitle(t.title))}</b><span>Quiz · ${window.QUIZ_BANK[t.id].questions.length} domande${b ? ` · record ${b}%` : ''}</span></span></button>`; };
+        return `<button class="rip-item ${b ? 'seen' : ''}" style="--acc:${s.color}" onclick="startQuiz('${t.id}')"><span class="rip-play">${b ? '✓' : '❓'}</span><span class="rip-txt"><b>${escHtml(shortTitle(t.title))}</b><span>Quiz · ${window.QUIZ_BANK[t.id].questions.length} domande${b ? ' · fatto' : ''}</span></span></button>`; };
       let n = 0;
       el.innerHTML = `<h2 class="rip-h">${escHtml(a.t)}</h2>${a.sub ? `<p class="rip-sub">${escHtml(a.sub)}</p>` : ''}` + SEZ.map(([k, ico, nome]) => {
         const L = a.its.filter(x => sezOf(x) === k).map(voce).concat(k === 'es' ? a.ts.map(quiz) : []);
@@ -1330,7 +1284,7 @@ const tabId = a => a[0] + '|' + a[1].replace(/^Riassunto.*?Poi /, '');
 const RIASS = { 'Storia':'sto-pers-riass', 'Fisica':'fis-riass' };
 function inizia(i, n) {
   const a = TABELLA.giorni[i].a[n];
-  location.href = 'ripasso/' + (a[3] ? `${a[3]}#t=${i}.${n}&${a[4]}` : `tabella-di-lavoro.html#inizia=${i}.${n}`);
+  location.href = 'ripasso/' + (a[3] ? `${a[3]}#t=${i}.${n}&${a[4]}&m=${a[2]}&via=1` : `tabella-di-lavoro.html#inizia=${i}.${n}`);
 }
 function buildVerHome() {
   const el = document.getElementById('ver-home'); if (!el) return;
@@ -1547,14 +1501,13 @@ function selSubj(subjId) {
   document.getElementById('sh-ico').textContent  = G.subj.subjectIcon;
   document.getElementById('test-lbl').textContent = cap(subjId);
   document.getElementById('sh-sub').textContent  =
-    !pr.act ? 'presto qui i nuovi quiz' : `${pr.act} quiz · ${pr.tried ? 'media record ' + pr.pct + '%' : 'tutti da scoprire'}`;
+    !pr.act ? 'presto qui i nuovi quiz' : `${pr.act} quiz · ${pr.tried ? pr.tried + ' già fatti' : 'ancora da fare'}`;
 
   const nws = wrongList(subjId).length, nAct = activeTests(subjId).length;
   document.getElementById('subj-actions').innerHTML = !nAct ? '' :
-    `<button class="act ${nws ? 'hot' : ''}" ${nws ? '' : 'disabled'} onclick="startReview('${subjId}')"><span class="ai">🔁</span><b>Errori di ${cap(subjId)}</b><span>${nws ? nws + ' da sistemare' : 'nessuno 🎉'}</span></button>` +
-    `<button class="act" onclick="startLampoMix('${subjId}')"><span class="ai">⚡</span><b>Lampo misto</b><span>10 domande da tutti i quiz</span></button>` +
+    `<button class="act ${nws ? 'hot' : ''}" ${nws ? '' : 'disabled'} onclick="startReview('${subjId}')"><span class="ai">🔁</span><b>Errori di ${cap(subjId)}</b><span>${nws ? nws + ' da sistemare' : 'nessuno'}</span></button>` +
+    `<button class="act" onclick="startLampoMix('${subjId}')"><span class="ai">⚡</span><b>Quiz misto</b><span>10 domande da tutti i quiz</span></button>` +
     '';
-  renderModeSwitch();
   list.innerHTML = tests.length ? tests.map(t => testCard(t, G.subj, false)).join('')
     : `<div class="empty-box">Ancora niente qui…<br>papà sta preparando i quiz! ✏️</div>`;
   showScr('s-subj');
@@ -1583,9 +1536,8 @@ function startQuiz(testId) {
 // ordered: true = domande nell'ordine del file (dalle facili alle difficili)
 function runQuiz(list, ordered) {
   G.qs    = ordered ? [...list] : shuffle([...list]);
-  G.idx   = 0; G.score = 0; G.ans = []; G.combo = 0;
-  document.getElementById('combo').classList.remove('on');
-  G.t0    = Date.now(); G.sent = false; G.shareFile = null;
+  G.idx   = 0; G.score = 0; G.ans = [];
+  G.t0    = Date.now(); G.sent = false;
   G.attemptId = (window.crypto?.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2));
 
   if (isReading()) {
@@ -1619,7 +1571,6 @@ function renderQ() {
   const q = G.qs[G.idx], tot = G.qs.length;
   document.getElementById('q-num').textContent  = `${G.idx+1} / ${tot}`;
   document.getElementById('prog').style.width   = `${(G.idx/tot)*100}%`;
-  document.getElementById('slive').textContent  = `⭐ ${G.score}`;
   document.getElementById('q-text').innerHTML   = mathify(q.q) + (q.img && !isPlaceQ(q) ? '<img class="q-img" src="' + escHtml(q.img) + '" alt="' + escHtml(q.imgAlt || 'cartina') + '">' : '');   // img: cartina o figura sotto la domanda
   document.getElementById('q-tag').textContent  = `Domanda ${G.idx+1}`;
   document.getElementById('q-av').textContent   = G.subj?.subjectIcon || '❓';
@@ -1717,7 +1668,6 @@ function pick(di) {
     else if (i===di && !ok) b.classList.add('wrong');
   });
   showFB(ok, pts, q.explanation);
-  document.getElementById('slive').textContent = `⭐ ${G.score}`;
   document.getElementById('btn-next').classList.add('on');
 }
 
@@ -1952,8 +1902,7 @@ function confirmGame(timeout) {
   const nOk = Math.round(part * tot);
   showFB(ok, pts, (ok ? '' : 'Soluzione: ' + correct + '. ') + (q.explanation || ''), !!timeout);
   if (!ok && !timeout && nOk > 0)
-    document.getElementById('fb-main').textContent = `Quasi! ${nOk} su ${tot} al posto giusto · +${pts} punti`;
-  document.getElementById('slive').textContent = `⭐ ${G.score}`;
+    document.getElementById('fb-main').textContent = `Quasi! ${nOk} su ${tot} al posto giusto`;
   document.getElementById('btn-next').classList.add('on');
 }
 
@@ -2015,8 +1964,7 @@ function finishSteps(timeout) {
   drawSteps(true);
   showFB(ok, pts, (ok ? '' : 'Passi corretti: ' + correct + '. ') + (q.explanation || ''), !!timeout);
   if (!ok && !timeout && nOk > 0)
-    document.getElementById('fb-main').textContent = `${nOk} passi su ${q.steps.length} giusti · +${pts} punti`;
-  document.getElementById('slive').textContent = `⭐ ${G.score}`;
+    document.getElementById('fb-main').textContent = `${nOk} passi su ${q.steps.length} giusti`;
   document.getElementById('btn-next').classList.add('on');
 }
 
@@ -2068,7 +2016,6 @@ function checkDefine() {
     G.score += pts;
     G.ans.push({ q:q.q, ok, chosen:raw, correct:q.answerText, exp:q.explanation || '' });
     showFB(ok, pts, body);
-    document.getElementById('slive').textContent = `⭐ ${G.score}`;
   } else {
     const last = G.ans[G.ans.length - 1];
     if (ok) last.chosen += ' | riscritta completa al tentativo ' + G.defTry;
@@ -2270,7 +2217,6 @@ function checkNum() {
   el.disabled = true; el.classList.add(ok ? 'correct' : 'wrong');
   document.getElementById('num-go').disabled = true;
   showFB(ok, pts, note + (ok ? '' : 'Risultato: ' + numText(q) + '. ') + (q.explanation||''));
-  document.getElementById('slive').textContent = `⭐ ${G.score}`;
   document.getElementById('btn-next').classList.add('on');
 }
 
@@ -2406,7 +2352,7 @@ function showFB(ok,pts,exp,timeout=false) {
   const el=document.getElementById('fb');
   el.className='fb on '+(ok?'ok':'ko');
   document.getElementById('fb-ico').textContent  = ok?'✅':timeout?'⏱️':'❌';
-  document.getElementById('fb-main').textContent = ok?`Esatto! +${pts} punti`:timeout?'Tempo scaduto!':'Risposta errata';
+  document.getElementById('fb-main').textContent = ok?'Esatto!':timeout?'Tempo scaduto!':'Risposta errata';
   document.getElementById('fb-exp').innerHTML    = mathify(exp||'');
   document.getElementById('fb-go').classList.toggle('on', isReading() && !!G._curEv);
   document.getElementById('opts').classList.add('done');
@@ -2422,22 +2368,11 @@ function showFB(ok,pts,exp,timeout=false) {
   answerFx(ok, pts, timeout);
 }
 
-const PRAISE = ['Esatto!','Perfetto!','Grande!','Ottimo!','Così si fa!','Bravissimo!'];
+const PRAISE = ['Esatto!','Giusto!','Sì, è così!'];
 function answerFx(ok, pts, timeout) {
   trackAnswer(G.qs[G.idx], ok, timeout);
   saveCurrent();
-  G.combo = ok ? (G.combo||0) + 1 : 0;
-  const cb = document.getElementById('combo');
-  cb.textContent = `🔥 ${G.combo} di fila`;
-  cb.classList.toggle('on', G.combo >= 3);
-  if (ok) {
-    document.getElementById('fb-main').textContent =
-      `${G.combo >= 3 ? '🔥 ' : ''}${PRAISE[Math.floor(Math.random()*PRAISE.length)]} +${pts} punti`;
-    const fp = document.getElementById('float-pts');
-    fp.textContent = `+${pts}`; fp.classList.remove('go'); void fp.offsetWidth; fp.classList.add('go');
-    const sl = document.getElementById('slive');
-    sl.classList.remove('bump'); void sl.offsetWidth; sl.classList.add('bump');
-  }
+  if (ok) document.getElementById('fb-main').textContent = PRAISE[Math.floor(Math.random()*PRAISE.length)];
   try { navigator.vibrate?.(ok ? 18 : [40, 50, 40]); } catch {}
 }
 function hideFB() {
@@ -2449,78 +2384,6 @@ function hideFB() {
 // ═══════════════════════════════════════════════════════
 //  RISULTATI
 // ═══════════════════════════════════════════════════════
-function animateRing(pct) {
-  const ring = document.getElementById('r-ring'), lab = document.getElementById('r-pct');
-  const t0 = performance.now(), dur = 1100;
-  const step = now => {
-    const k = Math.min(1, (now - t0) / dur), v = Math.round(pct * (1 - Math.pow(1 - k, 3)));
-    ring.style.setProperty('--p', v); lab.textContent = v + '%';
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-function confetti() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
-  cv.hidden = false; cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#ffffff', '#ffd23f', '#22e39a', '#5ab0ff', '#ff4d6d'];
-  const P = Array.from({ length: 160 }, () => ({
-    x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35,
-    vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 4, s: 5 + Math.random() * 6,
-    r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
-  const t0 = performance.now();
-  (function frame(now) {
-    cx.clearRect(0, 0, cv.width, cv.height);
-    P.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); cx.restore(); });
-    if (now - t0 < 2600) requestAnimationFrame(frame); else { cx.clearRect(0, 0, cv.width, cv.height); cv.hidden = true; }
-  })(t0);
-}
-
-async function makeShareFile() {
-  const r = G.lastReport; if (!r) return null;
-  try { await document.fonts.ready; } catch {}
-  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), cs = getComputedStyle(document.documentElement);
-  const acc = (G.subj?.subjectColor || DEF_ACC);
-  const g = c.createLinearGradient(0, 0, W * .6, H);
-  g.addColorStop(0, acc); g.addColorStop(.55, '#1a1a26'); g.addColorStop(1, '#0c0c12');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.fillStyle = 'rgba(255,255,255,.07)'; c.beginPath(); c.arc(W * .85, H * .12, 360, 0, 7); c.fill();
-  c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.arc(W * .1, H * .92, 420, 0, 7); c.fill();
-  const F = w => `${w} ${'Outfit'}, system-ui, sans-serif`;
-  c.fillStyle = '#fff'; c.textAlign = 'center';
-  c.font = F('800 54px'); c.fillText('QuizMaster', W / 2, 190);
-  c.font = F('600 46px'); c.fillText(`${G.subj?.subjectIcon || ''} ${cap(G.subj?.subject)}`, W / 2, 330);
-  // titolo su più righe
-  c.font = F('800 64px'); const words = r.testTitle.replace(/^Cap\. \d+ — /, '').split(' '); let line = '', y = 430;
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > W - 160) { c.fillText(line, W / 2, y); line = w; y += 78; } else line = t; }
-  c.fillText(line, W / 2, y);
-  // anello
-  const cx = W / 2, cy = 1000, R = 270;
-  c.lineWidth = 46; c.strokeStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
-  c.strokeStyle = '#fff'; c.lineCap = 'round'; c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * r.pct / 100); c.stroke();
-  c.font = F('900 200px'); c.fillText(r.pct + '%', cx, cy + 70);
-  c.font = F('900 84px'); c.fillText(document.getElementById('r-head').textContent, W / 2, 1420);
-  c.font = F('700 52px'); c.fillText(`✅ ${r.ok}/${r.total}   ⭐ ${r.score} punti`, W / 2, 1530);
-  c.font = F('600 44px'); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText(`${r.student} · ${new Date().toLocaleDateString('it-IT')}`, W / 2, 1760);
-  const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
-  return new File([blob], 'quizmaster.png', { type:'image/png' });
-}
-// L'immagine si prepara appena compaiono i risultati: al tocco la condivisione
-// parte subito (iOS la rifiuta se passa troppo tempo dal tocco).
-async function shareCard() {
-  const file = G.shareFile || (G.shareFile = await makeShareFile());
-  if (!file) return;
-  try {
-    if (navigator.canShare?.({ files:[file] })) { await navigator.share({ files:[file], title:'QuizMaster' }); return; }
-  } catch (e) { if (e?.name === 'AbortError') return; }
-  const img = document.getElementById('share-img');
-  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
-  img.src = img.dataset.url = URL.createObjectURL(file);
-  document.getElementById('share-ov').classList.add('on');
-}
-
 // Test diagnostico (testData.diag): per ogni anello quante giuste, da dove ripartire e cosa rifare.
 // Le domande restano in ordine (ordered), quindi G.ans[i] è la risposta a G.qs[i].
 function diagMap() {
@@ -2545,18 +2408,13 @@ function diagMap() {
 function showRes() {
   stopTmr(); closeText();
   const tot=G.qs.filter(q=>!isOpenQ(q)).length || 1, ok=G.ans.filter(a=>a.ok).length, pct=Math.round(ok/tot*100);
-  const [head,stars] = pct===100?['Perfetto, tutte giuste! 🏆','⭐⭐⭐']:pct>=90?['Fantastico! 🏆','⭐⭐⭐']:pct>=70?['Molto bene! 🎉','⭐⭐']:pct>=50?['Ci sei quasi 💪','⭐']:['Ripassa e riprova 📚',''];
+  const head = ok===tot ? 'Tutte giuste' : ok ? 'Guarda qui sotto quelle da rifare' : 'Riguarda l’argomento, poi riprova';
 
   document.getElementById('r-head').textContent  = head;
-  document.getElementById('r-pts').textContent   = G.score;
   document.getElementById('r-title').textContent = `${cap(G.subj?.subject)} · ${G.testData.title}`;
-  document.getElementById('r-stars').textContent = stars;
   document.getElementById('r-ok').textContent    = ok;
   document.getElementById('r-ko').textContent    = tot-ok;
-  document.getElementById('float-pts').classList.remove('go');
-  document.getElementById('combo').classList.remove('on');
-  animateRing(pct);
-  if (pct >= 80) setTimeout(confetti, 350);
+  document.getElementById('r-ring').style.setProperty('--p', pct); document.getElementById('r-pct').textContent = `${ok} su ${tot}`;
 
   document.getElementById('r-diag').innerHTML = diagMap();
   document.getElementById('review').innerHTML = G.ans.map((a,i) => isOpenAns(a) ? `
@@ -2578,12 +2436,11 @@ function showRes() {
   // salva sessione + aggiorna best (chiave versionata)
   const subj=G.testData.subject, id=G.testData.id, ver=G.testData.version||1;
   const kind = !G.testData.virtual ? 'test' : /^ripasso/.test(id) ? 'ripasso' : 'lampo';
-  saveSess({ subj, subjColor:G.subj?.subjectColor, testId:id, testTitle:G.testData.title, score:G.score, pct, ok, tot, stars, version:ver, kind });
+  saveSess({ subj, subjColor:G.subj?.subjectColor, testId:id, testTitle:G.testData.title, score:G.score, pct, ok, tot, version:ver, kind });
   const prev=getBest(subj,id,ver);
   if (!prev || pct>prev) localStorage.setItem(lsKeyBest(subj,id,ver), pct);
 
   reportAttempt(true);
-  G.shareFile = null; setTimeout(async () => { G.shareFile = await makeShareFile(); }, 1300);
   document.getElementById('btn-wa').textContent = canReport() ? '📤 Manda a papà' : '📤 Manda su WhatsApp';
   showScr('s-res');
 }
@@ -2800,29 +2657,19 @@ function saveSess(d) {
 }
 function renderHist() {
   const s=loadSess(), el=document.getElementById('hist-list');
-  if(!s.length){el.innerHTML='<div class="hist-empty">Ancora nessun quiz: scegli una materia! 🚀</div>';return;}
+  if(!s.length){el.innerHTML='<div class="hist-empty">Ancora nessun quiz.</div>';return;}
   el.innerHTML=s.slice(0,15).map(r=>{
     const d=new Date(r.date);
     const ds=`${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
-    const cls=r.pct>=80?'phi':r.pct>=60?'pmi':'plo';
     const capS=cap(r.subj);
     return `<div class="hist-row">
       <span class="hr-date">${ds}</span>
       <span class="hr-pill" style="background:${r.subjColor}22;color:${r.subjColor}">${capS}</span>
       <span class="hr-topic">${escHtml(r.testTitle)}</span>
-      <span class="hr-stars">${r.stars||''}</span>
-      <span class="hr-pct ${cls}">${r.pct}%</span>
+      <span class="hr-pct">${r.tot ? `${r.ok} su ${r.tot}` : 'fatto'}</span>
     </div>`;
   }).join('');
 }
-function streakOf(ss) {
-  const days = new Set(ss.map(r => new Date(r.date).toDateString()));
-  let streak = 0; const c = new Date();
-  if (!days.has(c.toDateString())) c.setDate(c.getDate() - 1);   // la serie resta viva fino a stasera
-  while (days.has(c.toDateString())) { streak++; c.setDate(c.getDate() - 1); }
-  return streak;
-}
-
 // ═══════════════════════════════════════════════════════
 //  PROGRESSI: tutto calcolato dai dati salvati su questo telefono
 //  (storico dei quiz, record, errori da sistemare, ripasso visto)
@@ -2842,62 +2689,41 @@ function progData() {
     return { s, pr:subjProgress(s), tests, topics, errs:wrong.filter(e => e.subj === s.subject).length };
   }).filter(x => x.tests.length || x.topics.length)
     .sort((a, b) => b.tests.filter(t => t.tries).length - a.tests.filter(t => t.tries).length);   // prima le materie già iniziate
-  return { ss, wk, subjects, streak:streakOf(ss) };
+  return { ss, wk, subjects };
+}
+// Quello che ha studiato in «Studia»: 0 da studiare, 1 studiata, 2 la ricorda anche in un altro giorno
+function sapute() {
+  return Object.entries(window.STUDIA || {}).map(([k, A]) => {
+    let S = {}; try { S = JSON.parse(localStorage.getItem('quizmaster:studia:' + k)) || {}; } catch {}
+    const c = S.c || {}, f = S.f || {};
+    const parti = A.parti.map((p, a) => ({ n:p.n, st: p.i.every((_, b) => c[a + '.' + b]?.s >= 2) ? 2 : f[a] ? 1 : 0 }));
+    const scappa = Object.keys(c).filter(id => c[id].s === 0).map(id => { const [a, b] = id.split('.'); return A.parti[a]?.i[b]?.[1]; }).filter(Boolean);
+    return { k, A, parti, scappa, via:parti.some(p => p.st) || Object.keys(c).length > 0 };
+  });
 }
 function openProg() {
   G.verId = G.ripTop = null; G.quizAll = false;
-  const P = progData(), el = document.getElementById('prog-body');
+  const P = progData(), T = sapute(), si = T.filter(t => t.via), no = T.filter(t => !t.via), el = document.getElementById('prog-body');
   setColor(DEF_ACC);
-  const wOk = P.wk.reduce((n, r) => n + (r.ok || 0), 0), wTot = P.wk.reduce((n, r) => n + (r.tot || 0), 0);
-  // calendario: le ultime 4 settimane, da lunedì a domenica
-  const perDay = {}; P.ss.forEach(r => { const k = new Date(r.date).toDateString(); perDay[k] = (perDay[k] || 0) + 1; });
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const start = new Date(today); start.setDate(start.getDate() - ((today.getDay() + 6) % 7) - 21);
-  let cal = ['L','M','M','G','V','S','D'].map(x => `<span>${x}</span>`).join('');
-  for (let i = 0; i < 28; i++) {
-    const d = new Date(start); d.setDate(start.getDate() + i);
-    const n = perDay[d.toDateString()] || 0, fut = d > today;
-    cal += `<i class="${fut ? 'fut' : n >= 3 ? 'l3' : n === 2 ? 'l2' : n ? 'l1' : ''} ${+d === +today ? 'today' : ''}" title="${fmtDay(d)}: ${n} quiz"></i>`;
-  }
-  // da rinforzare: i quiz già provati con più errori aperti o il record più basso
-  const weak = P.subjects.flatMap(x => x.tests.map(t => ({ ...t, s:x.s }))).filter(t => t.tries && (t.errs || (t.best ?? 0) < 80))
-    .sort((a, b) => (b.errs - a.errs) || ((a.best ?? 0) - (b.best ?? 0))).slice(0, 3);
-  el.innerHTML = `
-    <div class="lbl">Questa settimana <small>ultimi 7 giorni</small></div>
-    <div class="kpis">
-      <div class="kpi fire"><b>${P.streak}</b><span>giorni di fila 🔥</span></div>
-      <div class="kpi"><b>${P.wk.length}</b><span>quiz fatti</span></div>
-      <div class="kpi"><b>${wTot ? Math.round(wOk / wTot * 100) + '%' : '—'}</b><span>${wTot ? `giuste: ${wOk} su ${wTot}` : 'risposte giuste'}</span></div>
-    </div>
-    <div class="lbl">Quando hai studiato <small>4 settimane</small></div>
-    <div class="pg-cal"><div class="pg-cal-g">${cal}</div>
-      <div class="pg-leg">meno <i style="background:var(--card2)"></i><i class="l1" style="background:color-mix(in srgb, var(--ok) 35%, var(--card2))"></i><i style="background:color-mix(in srgb, var(--ok) 65%, var(--card2))"></i><i style="background:var(--ok)"></i> 3+ quiz</div></div>
-    ${weak.length ? `<div class="lbl">Da rinforzare</div><div class="actions2">${weak.map((t, i) =>
-      `<button class="act ${t.errs ? 'hot' : ''}" ${i === 2 && weak.length === 3 ? 'style="grid-column:1/-1"' : ''} onclick="startQuiz('${t.id}')"><span class="ai">${t.s.subjectIcon}</span><b>${escHtml(t.title)}</b><span>record ${t.best ?? 0}%${t.errs ? ` · ${t.errs} errori da sistemare` : ''}</span></button>`).join('')}</div>` : ''}
-    <div class="lbl">Materie e argomenti <small>tocca per aprire</small></div>
-    ${P.subjects.map(x => {
-      const done = x.tests.filter(t => t.tries).length;
-      return `<details class="pg-subj" style="--acc:${x.s.subjectColor}" ${done ? 'open' : ''}>
-        <summary><span class="pg-ring" style="--p:${x.pr.pct || 0}"><span>${x.s.subjectIcon}</span></span>
-          <span class="pg-sn"><b>${cap(x.s.subject)}</b><span>${x.tests.length ? `${done} quiz fatti su ${x.tests.length}` : 'solo ripasso'}${x.errs ? ` · ${x.errs} errori aperti` : ''}</span></span>
-          <span class="pg-pct ${x.pr.tried ? '' : 'none'}">${x.pr.tried ? x.pr.pct + '%' : 'da iniziare'}</span></summary>
-        <div class="pg-body">
-          ${x.tests.map(t => `<button class="pg-t" onclick="startQuiz('${t.id}')">
-            <span class="pg-tt"><span>${escHtml(t.title)}</span><b>${t.best != null ? t.best + '%' : '—'}</b></span>
-            <span class="pg-bar"><i class="${pctCls(t.best || 0)}" style="width:${t.best || 0}%"></i></span>
-            <span class="pg-tm" style="display:block">${t.tries ? `${t.tries} ${t.tries === 1 ? 'volta' : 'volte'} · ultima il ${fmtDay(t.last)}` : 'mai fatto'}${t.errs ? ` · ${t.errs} da sistemare` : ''}</span>
-          </button>`).join('')}
-          ${x.topics.length ? `<div class="pg-sub">Ripasso visto</div>` + x.topics.map(tp => `<div class="pg-rip"><span>${escHtml(tp.k)}</span><b>${tp.seen === tp.n ? '✅' : ''} ${tp.seen}/${tp.n}</b></div>`).join('') : ''}
-        </div></details>`; }).join('') || '<div class="empty-box">Ancora nessun quiz disponibile.</div>'}
-    <div class="actions2"><button class="act" style="grid-column:1/-1" onclick="sendProg()"><span class="ai">📤</span><b>Manda i progressi a papà</b><span>riepilogo su WhatsApp</span></button></div>
-    <div class="pg-note">Il record è il risultato migliore di ogni quiz; la percentuale della materia è la media dei record (i quiz non fatti contano 0). Lo storico tiene gli ultimi 80 quiz ed è salvato su questo telefono.</div>`;
-  renderErr(); renderModeSwitch(); renderHist();
+  const SEGNO = ['○', '✓', '✓✓'], DICE = ['da studiare', 'studiata', 'la ricordi'];
+  el.innerHTML = '<h2 class="rip-h">Che cosa so già</h2>' + (si.length ? '<p class="rip-sub"><b>Studiata</b>: le domande tornano nei prossimi giorni.<br><b>La ricordi</b>: l’hai detta anche in un altro giorno.</p>' + si.map(t =>
+      `<section class="so" style="--acc:${t.A.c}"><h3>${escHtml(t.A.nome)}</h3><ul>${t.parti.map(p => `<li class="s${p.st}"><span aria-hidden="true">${SEGNO[p.st]}</span><span>${escHtml(p.n)}</span><small>${DICE[p.st]}</small></li>`).join('')}</ul>
+      ${t.scappa.length ? `<p>Da riguardare: <b>${t.scappa.slice(0, 3).map(escHtml).join(', ')}</b></p>` : ''}<a href="ripasso/studia.html#a=${t.k}">Apri ›</a></section>`).join('')
+    : '<p class="rip-sub">Qui trovi le parti che hai studiato. Comincia dalla prima cosa di oggi.</p><button class="btn btn-f" onclick="goHome()">Vai a Oggi</button>') +
+    (no.length ? `<div class="lbl">${si.length ? 'Ancora da cominciare' : 'Che cosa puoi studiare'}</div><p class="rip-sub">${no.map(t => escHtml(t.A.nome)).join(' · ')}</p>` : '');
+  const weak = P.subjects.flatMap(x => x.tests.map(t => ({ ...t, s:x.s }))).filter(t => t.errs).sort((a, b) => b.errs - a.errs).slice(0, 3);
+  document.getElementById('prog-quiz').innerHTML =
+    (weak.length ? `<div class="lbl">Da riguardare</div>` + weak.map(t => `<button class="rip-item" style="--acc:${t.s.subjectColor}" onclick="startQuiz('${t.id}')"><span class="rip-play">${t.s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(t.title)}</b><span>${t.errs === 1 ? 'una domanda' : t.errs + ' domande'} da rifare</span></span></button>`).join('') : '') +
+    `<div class="actions2"><button class="act" style="grid-column:1/-1" onclick="sendProg()"><span class="ai">📤</span><b>Manda a papà</b><span>riepilogo su WhatsApp</span></button></div>`;
+  renderErr(); renderHist();
   showScr('s-prog');
 }
 function sendProg() {
   const P = progData();
   const wOk = P.wk.reduce((n, r) => n + (r.ok || 0), 0), wTot = P.wk.reduce((n, r) => n + (r.tot || 0), 0);
-  let t = `📊 Progressi di ${studentName()} — ${fmtDay(new Date())}\n🔥 ${P.streak} ${P.streak === 1 ? 'giorno' : 'giorni'} di fila · ultimi 7 giorni: ${P.wk.length} quiz` + (wTot ? `, ${wOk}/${wTot} giuste (${Math.round(wOk / wTot * 100)}%)` : '') + '\n';
+  let t = `🧠 Che cosa so già — ${fmtDay(new Date())}\n`;
+  sapute().filter(x => x.via).forEach(x => { t += `\n${x.A.nome}: ${x.parti.filter(p => p.st).length} parti studiate su ${x.parti.length}, ${x.parti.filter(p => p.st === 2).length} ricordate un altro giorno` + (x.scappa.length ? `. Da riguardare: ${x.scappa.slice(0, 3).join(', ')}` : '') + '\n'; });
+  t += `\nQuiz negli ultimi 7 giorni: ${P.wk.length}` + (wTot ? `, ${wOk}/${wTot} giuste` : '') + '\n';
   P.subjects.filter(x => x.tests.length).forEach(x => {
     const done = x.tests.filter(t => t.tries);
     t += `\n${x.s.subjectIcon} ${cap(x.s.subject)}: ${done.length}/${x.tests.length} quiz fatti` + (x.pr.tried ? `, media record ${x.pr.pct}%` : '') + (x.errs ? `, ${x.errs} errori aperti` : '') + '\n';
@@ -2906,10 +2732,8 @@ function sendProg() {
   window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
 }
 function clearHist() {
-  if(!confirm('Cancellare lo storico e i record? Gli errori da ripassare restano.')) return;
-  Object.keys(localStorage)
-    .filter(k => k.startsWith('quizmaster:') && ![LS_OUTBOX, LS_USER, LS_CUR, LS_MODE, LS_INST, LS_WRONG, LS_RECOV, LS_SEEN, 'quizmaster:tabella'].includes(k))
-    .forEach(k => localStorage.removeItem(k));
+  if(!confirm('Cancellare l’elenco dei quiz fatti? Quello che hai studiato resta.')) return;
+  Object.keys(localStorage).filter(k => k === lsKeyHist() || /^quizmaster:.*:best$/.test(k)).forEach(k => localStorage.removeItem(k));
   openProg();
 }
 

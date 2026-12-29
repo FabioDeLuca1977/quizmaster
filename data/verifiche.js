@@ -329,7 +329,7 @@ window.VERIFICHE = [
       { k: "3 · Esercitati", d: "Un test per argomento, poi la verifica mista con domande sempre nuove",
         tests: ["en-be-have", "en-plurali", "en-possessivi", "en-present-simple", "en-avverbi", "en-continuous", "en-verifica"] },
       { k: "4 · Sul foglio", d: "Le schede da stampare e le soluzioni per correggerle",
-        items: ["en-pdf-1", "en-pdf-2"] },
+        items: ["en-pdf-1"] },
       { k: "Se servono: gli argomenti delle mappe", d: "Quantità, passato, futuro, comparativi, modali, present perfect, passivo",
         items: ["en-l5", "en-l6", "en-l7", "en-l8", "en-l9", "en-l10", "en-l11"] }
     ]
