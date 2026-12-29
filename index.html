@@ -25,6 +25,7 @@
 <script src="data/ripasso.js"></script>
 <script src="data/verifiche.js"></script>
 <script src="data/argomenti.js"></script>
+<script src="data/tabella.js"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -535,7 +536,14 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .rip-item.big .rip-play { background:color-mix(in srgb, var(--acc) 30%, var(--card)); font-size:1.35rem; }
 .rip-tutti { width:100%; margin-top:18px; } #rip-all[hidden] { display:none; }
 .rip-det { margin-top:10px; } .rip-det summary { cursor:pointer; padding:14px; min-height:48px; margin-bottom:9px; border:1px solid var(--ln2); border-radius:18px; font-weight:800; } .rip-det summary small { color:var(--mu2); }
-.ver-card.oggi { padding:22px 18px; margin:14px 0 4px; } .ver-card.oggi b { font-size:1.3rem; } .ver-card.oggi .vc-w { font-size:.92rem; }
+.og { background:var(--acc); border-radius:24px; padding:20px; margin:14px 0 8px; color:#fff; } .og h2 { font-size:1.7rem; font-weight:900; line-height:1.15; margin:4px 0 6px; } .og p { font-size:1.12rem; font-weight:600; line-height:1.35; margin:0; }
+.og .og-k { font-size:.95rem; } .og .og-ok { background:#fff; color:#14532d; border-radius:12px; padding:9px 12px; font-size:1rem; margin-bottom:12px; } .og .og-m { font-size:1rem; margin-top:4px; } .og.fine { background:#166534; }
+.og-go { display:block; width:100%; min-height:60px; margin-top:16px; border:0; border-radius:16px; background:#fff; color:#111; font:inherit; font-size:1.25rem; font-weight:900; cursor:pointer; } .og-go:active { transform:scale(.98); }
+.og-r { display:block; text-align:center; color:#fff; font-weight:700; font-size:.95rem; padding:13px 4px 2px; min-height:44px; text-decoration:underline; } .og-n { color:var(--mu2); font-weight:600; margin:0 4px; }
+.og-sc { background:#fff6cc; color:#3b2f00; border-radius:14px; padding:10px 14px; margin-top:12px; font-weight:600; }
+.og-l { display:flex; width:100%; gap:12px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--ln2); color:#fff; font:inherit; font-size:1rem; line-height:1.35; padding:11px 4px; min-height:52px; cursor:pointer; } .og-l > span:first-child { flex:0 0 30px; height:30px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--ln2); font-weight:800; font-size:.9rem; }
+.og-l.ok { color:var(--mu2); } .og-l.ok > span:first-child { background:var(--ok); border-color:var(--ok); color:#06281a; } .og-v { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.og-t { display:block; text-align:center; color:var(--mu2); font-weight:700; padding:16px 4px; margin-top:8px; min-height:48px; }
 .rip-txt { min-width:0; display:flex; flex-direction:column; gap:2px; }
 .rip-txt b { font-weight:800; font-size:1.02rem; line-height:1.25; }
 .rip-txt span { font-size:.88rem; line-height:1.35; color:var(--mu2); font-weight:600; }
@@ -730,7 +738,6 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
   <div class="sec-sw"><button class="on" aria-pressed="true">📅 Oggi</button><button aria-pressed="false" onclick="openRipasso()">📚 Materie</button><button aria-pressed="false" onclick="openProg()">📊 Progressi</button></div>
   <div class="hello">Ciao <span id="h-name">Studente</span></div>
   <div id="ver-home"></div>
-  <button class="resume" id="resume" hidden></button>
   <div class="install" id="install" hidden>
     <span style="font-size:1.4rem">📲</span>
     <div><b>Installa l'app sul telefono.</b><br>In Safari: tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>. Così i tuoi progressi restano salvati.</div>
@@ -761,6 +768,7 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
   </div>
   <div class="mode-sw"></div>
   <div class="mode-note"></div>
+  <button class="resume" id="resume" hidden></button>
   <div id="prog-body"></div>
   <div class="hist-box">
     <div class="hist-hd">
@@ -1163,6 +1171,11 @@ function renderHome() {
   document.getElementById('today').textContent =
     d.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
 
+  // Invito a installare l'app (solo iPhone/iPad in Safari)
+  let hide = false; try { hide = localStorage.getItem(LS_INST) === '1'; } catch {}
+  document.getElementById('install').hidden = hide || navigator.standalone !== false;
+}
+function renderErr() {
   const ss = loadSess();
   // «Riprendi»: l'ultimo test fatto, a un tocco
   const rs = document.getElementById('resume');
@@ -1175,11 +1188,6 @@ function renderHome() {
     rs.hidden = false;
   } else rs.hidden = true;
 
-  // Invito a installare l'app (solo iPhone/iPad in Safari)
-  let hide = false; try { hide = localStorage.getItem(LS_INST) === '1'; } catch {}
-  document.getElementById('install').hidden = hide || navigator.standalone !== false;
-}
-function renderErr() {
   const nw = wrongList().length, ar = document.getElementById('act-rev'), k = recoveredCount();
   document.getElementById('rev-n').textContent = (nw ? `${nw} ${nw === 1 ? 'domanda' : 'domande'} da sistemare` : 'nessun errore da ripassare') + (k ? ` · ${k} recuperati` : '');
   ar.disabled = !nw; ar.classList.toggle('hot', nw > 0);
@@ -1264,6 +1272,7 @@ function subjList() {
     .sort((a, b) => (a.ora.length ? 0 : 1) - (b.ora.length ? 0 : 1) || (a.ora.map(x => x.fino).sort()[0] || '').localeCompare(b.ora.map(x => x.fino).sort()[0] || ''));
 }
 function openRipasso(subj, top) {
+  G.fatto = false;
   G.verId = null; G.quizAll = false; G.ripSubj = subj || null; G.ripTop = top || null;
   const el = document.getElementById('rip-list'), bk = document.getElementById('rip-all'), seen = loadSeen();
   bk.hidden = !subj;
@@ -1316,15 +1325,44 @@ function verDays(v) {
   const n = Math.round((new Date(v.date + 'T00:00:00') - t) / 864e5);
   return n <= 0 ? ' · OGGI' : n === 1 ? ' · domani' : ' · tra ' + n + ' giorni';
 }
+// La home guida: in grande la prossima cosa da fare, sotto il resto del giorno, poi una sola verifica
+const tabId = a => a[0] + '|' + a[1].replace(/^Riassunto.*?Poi /, '');
+const RIASS = { 'Storia':'sto-pers-riass', 'Fisica':'fis-riass' };
+function inizia(i, n) {
+  const a = TABELLA.giorni[i].a[n];
+  location.href = 'ripasso/' + (a[3] ? `${a[3]}#t=${i}.${n}&${a[4]}` : `tabella-di-lavoro.html#inizia=${i}.${n}`);
+}
 function buildVerHome() {
   const el = document.getElementById('ver-home'); if (!el) return;
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  const pag = verList().filter(v => v.page), ver = (window.VERIFICHE || []).filter(v => !v.page && v.date && dayOf(v.date) >= t0).sort((a, b) => a.date < b.date ? -1 : 1);
-  el.innerHTML = pag.map(v => `<button class="ver-card oggi" style="--acc:${DEF_ACC}" onclick="location.href='${v.page}'">
-      <span class="vc-ico">${v.icon || '📅'}</span><span class="vc-txt"><b>${escHtml(v.title)}</b><span class="vc-w">${escHtml(v.what)}</span></span><span class="vc-go">›</span></button>`).join('') +
-    (ver.length ? '<div class="lbl">Prossime verifiche</div>' + ver.map(v => { const s = verSubj(v);
-      return `<button class="rip-item big" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')"><span class="rip-play">${v.icon || s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(v.title)}</b><span>${escHtml(v.when)}${verDays(v)}</span></span><span class="rip-go" aria-hidden="true">›</span></button>`; }).join('') : '');
+  const k = t0.getFullYear() + '-' + String(t0.getMonth() + 1).padStart(2, '0') + '-' + String(t0.getDate()).padStart(2, '0');
+  let S = {}; try { S = JSON.parse(localStorage.getItem('quizmaster:tabella')) || {}; } catch {}
+  const G_ = window.TABELLA?.giorni || [], i = G_.findIndex(x => x.d === k), x = G_[i], col = a => TABELLA.colori[a[0]] || DEF_ACC;
+  const n = x ? x.a.findIndex(a => !S[tabId(a)]) : -1, finito = !!x?.a.length && n < 0;
+  let o = x?.s ? `<div class="og-sc"><b>A scuola:</b> ${escHtml(x.s)}</div>` : '';
+  if (n >= 0) {
+    const a = x.a[n], rs = /^(Riassunto.*?)\. Poi (.*)$/.exec(a[1]), f = rs && reviewItem(RIASS[a[0]]);
+    o += `<div class="og" style="--acc:${col(a)}">${G.fatto ? '<p class="og-ok" role="status">✓ Fatto. Prima una pausa, poi questa.</p>' : `<p class="og-k">${n ? 'Adesso' : 'Comincia da qui'}</p>`}
+      <h2>${escHtml(a[0])}</h2><p>${escHtml(a[1])}</p><p class="og-m">${a[2]} minuti</p>
+      <button class="og-go" onclick="inizia(${i},${n})">Comincia</button>
+      ${f ? `<a class="og-r" href="${f.it.pdf}" target="_blank" rel="noopener">Non hai il foglio? Apri il riassunto</a>` : ''}</div>` +
+      (!n && x.a.length > 1 ? '<p class="og-n">Giornata difficile? Basta questa.</p>' : '');
+  } else o += `<div class="og fine" ${G.fatto ? 'role="status"' : ''}><h2>${finito ? 'Per oggi hai finito' : x ? escHtml(x.l || 'Oggi niente da fare') : 'Oggi niente in tabella'}</h2>${finito ? '<p>Hai fatto tutte le cose di oggi.</p>' : ''}</div>`;
+  const altre = x ? x.a.map((a, m) => ({ a, m })).filter(z => z.m !== n) : [];
+  if (altre.length) o += `<div class="lbl">${finito ? 'Fatte oggi' : 'Le altre di oggi'}</div>` + altre.map(({ a, m }) => { const ok = S[tabId(a)];
+    return `<button class="og-l ${ok ? 'ok' : ''}" style="--acc:${col(a)}" onclick="inizia(${i},${m})"><span aria-hidden="true">${ok ? '✓' : m + 1}</span><span><b>${escHtml(a[0])}</b> ${escHtml(a[1])}${ok ? '<i class="og-v"> (fatto)</i>' : ''}</span></button>`; }).join('');
+  const ver = finito ? [] : (window.VERIFICHE || []).filter(v => !v.page && v.date && dayOf(v.date) >= t0).sort((a, b) => a.date < b.date ? -1 : 1);
+  const riga = v => { const s = verSubj(v);
+    return `<button class="rip-item big" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')"><span class="rip-play">${v.icon || s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(v.title)}</b><span>${escHtml(v.when)}${verDays(v)}</span></span><span class="rip-go" aria-hidden="true">›</span></button>`; };
+  if (ver.length) o += '<div class="lbl">La prossima verifica</div>' + riga(ver[0]) + (ver.length > 1 ? `<details class="rip-det"><summary>Vedi tutte</summary>${ver.slice(1).map(riga).join('')}</details>` : '');
+  if (G_.length) o += '<a class="og-t" href="ripasso/tabella-di-lavoro.html#tutti">Tutti i giorni della tabella</a>';
+  el.innerHTML = o;
 }
+if (location.hash === '#fatto') { G.fatto = true; history.replaceState(null, '', location.pathname + location.search); }
+// tornando sulla home (o il giorno dopo) le attività si aggiornano
+const rifaiHome = () => { if (document.querySelector('#s-home.on')) buildVerHome(); };
+addEventListener('pageshow', e => { if (e.persisted) { G.fatto = false; rifaiHome(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) rifaiHome(); });
 function openVer(id) {
   const v = (window.VERIFICHE || []).find(x => x.id === id); if (!v) return;
   const s = verSubj(v), seen = loadSeen();
@@ -2870,7 +2908,7 @@ function sendProg() {
 function clearHist() {
   if(!confirm('Cancellare lo storico e i record? Gli errori da ripassare restano.')) return;
   Object.keys(localStorage)
-    .filter(k => k.startsWith('quizmaster:') && ![LS_OUTBOX, LS_USER, LS_CUR, LS_MODE, LS_INST, LS_WRONG, LS_RECOV, LS_SEEN].includes(k))
+    .filter(k => k.startsWith('quizmaster:') && ![LS_OUTBOX, LS_USER, LS_CUR, LS_MODE, LS_INST, LS_WRONG, LS_RECOV, LS_SEEN, 'quizmaster:tabella'].includes(k))
     .forEach(k => localStorage.removeItem(k));
   openProg();
 }
