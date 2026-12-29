@@ -48,18 +48,19 @@ window.VERIFICHE = [
   },
   {
     id:      "epica-19gen",
-    from:    "2027-01-15",
+    from:    "2027-01-11",
     subject: "italiano",
     date:    "2027-01-19",
     title:   "Epica: interrogazione",
     what:    "Omero, la guerra di Troia, l'Iliade",
     when:    "martedì 19 gennaio",
     steps: [
-      { k: "Venerdì 15 · Omero e la guerra di Troia", d: "Dal libro. Leggi un pezzo, chiudi, dillo a voce" },
-      { k: "Sabato 16 · La contesa", d: "Che cosa succede e chi è chi. Poi chiudi e racconta",
-        items: ["epica-contesa", "epica-contesa-pdf"] },
-      { k: "Domenica 17 · Gli altri brani", d: "Dal libro, quelli letti in classe: chi c'è, che cosa succede, come finisce" },
-      { k: "Lunedì 18 · Racconta tutto a voce", d: "A libro chiuso" }
+      { k: "Lunedì 11 e martedì 12 · Studia, una parte al giorno", d: "10 minuti: leggi, copri e dillo, controlla",
+        items: ["epica-studia"] },
+      { k: "Da venerdì 15 a domenica 17 · Studia, due parti al giorno", d: "20 minuti. Prima tornano le domande dei giorni scorsi",
+        items: ["epica-studia", "epica-contesa", "epica-contesa-pdf"] },
+      { k: "Lunedì 18 · Studia: ripeti tutto", d: "A libro chiuso, a voce",
+        items: ["epica-studia"] }
     ]
   },
   {

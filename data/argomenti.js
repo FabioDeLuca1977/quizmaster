@@ -37,7 +37,7 @@ window.ARGOMENTI = {
     { id: "basi", t: "Le basi: segni, MCD e mcm", sub: "Dalle medie", topics: ["Inizia da qui", "Basi delle medie"], tests: ["diagnosi-basi", "segni-1", "segni-2", "segni-3", "mcm-1", "mcm-2", "mcm-3"] }
   ],
   "italiano": [
-    { id: "epica", t: "Epica: Achille e Agamennone", sub: "L’Iliade", da: "2027-01-15", fino: "2027-01-19", topics: ["Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)"] },
+    { id: "epica", t: "Epica: Omero e l’Iliade", sub: "Libro, pp. 83-123", da: "2027-01-11", fino: "2027-01-19", topics: ["Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)"] },
     { id: "verbi", t: "Verbi e complementi", sub: "Grammatica", topics: ["Grammatica · verbi e analisi logica", "Grammatica · analisi del verbo (per giovedì 10 dicembre)"] },
     { id: "nomi", t: "Nomi concreti e astratti", sub: "Grammatica, pp. 241-243", topics: ["Grammatica · nomi concreti e astratti (per giovedì 3 dicembre)"] },
     { id: "favola", t: "La favola", sub: "Antologia", topics: ["Antologia · la favola (per mercoledì 9 dicembre)"] },
