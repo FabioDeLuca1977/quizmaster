@@ -9,6 +9,7 @@ window.REVIEW = [
     "icon": "🧪",
     "color": "#0891b2",
     "items": [
+      { "id": "chim-spiega", "sez": "leggi", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=green&sp=1", "pages": "Comincia da qui: 7 video brevi con i disegni, e lo stesso testo da leggere" },
       { "id": "chim-studia", "sez": "leggi", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=green", "pages": "Una parte al giorno, circa 10 minuti. Le domande tornano nei giorni dopo" },
       { "id": "chim-riass", "sez": "leggi", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "📖 Il riassunto e lo schema, con l’Agenda 2030 (2 fogli)", "pdf": "stampa/green-riassunto-schema.pdf", "pdfPages": 4, "pages": "Leggi una parte alla volta, nel giorno scritto accanto. Stampa fronte-retro" },
       { "id": "chim-appunti", "topic": "Educazione civica · Green Chemistry (test di venerdì 8 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-green.html", "pages": "Dopo aver studiato le parti: prima il tuo foglio, poi gli appunti disegnati" },
@@ -205,6 +206,7 @@ window.REVIEW = [
     "icon": "🧲",
     "color": "#ea580c",
     "items": [
+      { "id": "fis-spiega", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=fisica&sp=1", "pages": "Comincia da qui: 5 video brevi con i disegni, e lo stesso testo da leggere" },
       { "id": "fis-studia", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=fisica", "pages": "5 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "fis-riass", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/fisica-riassunto-schema.pdf", "pdfPages": 4, "pages": "Per rileggere tutto sul foglio, pp. 51-59. Lo schema a pagina 4 si guarda dopo aver fatto il tuo. Stampa fronte-retro" },
       { "id": "fis-interr-m1", "topic": "Cap. 2 · La misura di una grandezza", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/fisica-interrogazione.html", "pages": "Solo il tuo libro: un pezzo alla volta, oppure domande come all'orale" },
