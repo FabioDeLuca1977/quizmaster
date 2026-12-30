@@ -36,6 +36,7 @@ window.REVIEW = [
     "color": "#d97706",
     "items": [
       { "id": "gram-meteci", "topic": "Grammatica · analisi del verbo (per giovedì 10 dicembre)", "title": "✏️ I verbi dei «Meteci» (geostoria p. 192): la scheda", "html": "ripasso/grammatica-verbi-meteci.html", "pages": "I cinque passi dell'analisi, il paragrafo in 4 pezzi, un suggerimento per i verbi difficili" },
+      { "id": "epica-spiega", "sez": "leggi", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=epica&sp=1", "pages": "Comincia da qui: 8 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "epica-studia", "sez": "leggi", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=epica", "pages": "Omero, la guerra di Troia, l’Iliade: 8 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "epica-contesa", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "⚔️ Achille contro Agamennone: la scheda per gli esercizi 10-14", "html": "ripasso/epica-contesa-achille.html", "pages": "Tutti i sogni del mondo – Epica, pp. 108-115: che cosa succede, chi è chi, potere e valore, un suggerimento per ogni esercizio" },
       { "id": "epica-contesa-pdf", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "🖨️ Il ripasso da stampare (2 pagine)", "pdf": "stampa/epica-contesa-ripasso.pdf", "pdfPages": 2, "pages": "La storia, i personaggi, le chiavi di lettura, epiteti e patronimici. Gli esercizi si fanno sul libro" },
@@ -750,6 +751,7 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#b45309",
     "items": [
+      { "id": "arte-spiega", "sez": "leggi", "topic": "Arte · i Micenei (compiti per l’8 gennaio)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=arte&sp=1", "pages": "Comincia da qui: 4 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "arte-studia", "sez": "leggi", "topic": "Arte · i Micenei (compiti per l’8 gennaio)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=arte", "pages": "I Micenei, libro pp. 55-60: 4 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "arte-tutor", "topic": "Arte · interrogazione venerdì 4 dicembre", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/arte-tutor.html", "pages": "Arte cicladica e cretese pp. 48-54 (senza Micene) e ripasso dell'arte egizia" },
       { "id": "arte-mappa-html", "topic": "Arte · interrogazione venerdì 4 dicembre", "title": "🗺️ La mappa (telefono e PC)", "html": "ripasso/arte-mappa.html", "pages": "Cicladi e Creta su una pagina, Egizi sull'altra" },
