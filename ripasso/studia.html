@@ -8,6 +8,11 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .top{display:flex;gap:10px;align-items:center}.b{border:0;background:#eef2f6;border-radius:10px;padding:8px 13px;min-height:46px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center}
 .dove{font-size:17px;color:#555}
 .giro{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px;padding:0;list-style:none}.giro li{text-align:center;border-radius:10px;background:#f1f3f5;color:#555;padding:7px 2px;font-size:17px}.giro li.on{background:var(--c);color:#fff;font-weight:700}
+.giro.q{grid-template-columns:repeat(4,1fr)}.giro.q li{font-size:15px}
+.vi{display:block;width:100%;max-width:430px;aspect-ratio:4/5;margin:6px auto 0;border:2px solid var(--c);border-radius:14px;background:#fff}
+.mo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.mo button{border:2px solid #cbd5e1;background:#fff;border-radius:12px;min-height:50px;font-weight:700}.mo [aria-pressed=true]{border-color:var(--c);background:#f3eeff}.mv .tt,.ml video{display:none}
+.le{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;border-top:1px solid #dbe2ea;padding:12px 0}.le img{width:112px;height:auto;border-radius:10px;display:block}.le p{margin:0}
+.br{border:2px solid var(--c);border-radius:14px;padding:10px 16px;margin:8px 0}
 .fa{font-weight:700;margin:0 0 8px}
 .te{border:2px solid var(--c);border-radius:14px;padding:14px 16px;font-size:23px;line-height:1.6}.te .t{display:block;font-weight:700;color:var(--c);line-height:1.35;margin-bottom:6px}
 .w{border:0;background:none;padding:1px 2px;margin:0;border-radius:6px;font:inherit;line-height:inherit;border-bottom:2px dotted #b8c2cc}.w[aria-pressed=true]{background:#ffe680;font-weight:700;border-bottom-color:#a16207}
@@ -21,7 +26,7 @@ details{margin-top:26px}summary{cursor:pointer;min-height:44px;color:#444}
 <script src="../data/studia.js"></script>
 <script src="tempo.js"></script>
 <script>
-/* i testi sono in ../data/studia.js. Indirizzo: #a=argomento  &t=giorno.attività (dalla tabella)  &n=parti di oggi  &r=1 ripeti tutto  &m=minuti  &via=1 parte subito */
+/* i testi sono in ../data/studia.js. Indirizzo: #a=argomento  &t=giorno.attività (dalla tabella)  &n=parti di oggi  &r=1 ripeti tutto  &m=minuti  &via=1 parte subito  &sp=1 solo la spiegazione */
 const H=new URLSearchParams(location.hash.slice(1)),QUALE=STUDIA[H.get('a')]?H.get('a'):Object.keys(STUDIA)[0],ARG=STUDIA[QUALE],TAB=/^\d+\.\d+$/.test(H.get('t')||'')?H.get('t'):'',QUANTE=+H.get('n')||1;
 document.title='Studia · '+ARG.nome;document.documentElement.style.setProperty('--c',ARG.c);
 const KEY='quizmaster:studia:'+QUALE,M=document.getElementById('m');
@@ -39,7 +44,9 @@ let Q=[],visti={},intro='',proposta=0;
 /* seduta lasciata a metà oggi: si riprende da lì */
 const mezza=()=>{const r=S.r;return r&&r.g===gg()&&r.t===TAB&&r.q?.length&&r.q.every(x=>!x.id||P[x.id.split('.')[0]]?.i[x.id.split('.')[1]])?r:null};
 const dis=id=>`<div class="di" aria-hidden="true">${card(id)[3]}</div>`;
-const giro=k=>`<ol class="giro" aria-label="Il metodo">${['Leggi','Copri e dillo','Controlla'].map((x,i)=>`<li${i===k?' class="on" aria-current="step"':''}>${i+1}. ${x}</li>`).join('')}</ol>`;
+/* gli argomenti con la spiegazione hanno un passo in più, il primo: Capisci */
+const SPIEGA=P.some(p=>p.l);
+const giro=k=>`<ol class="giro${SPIEGA?' q':''}" aria-label="Il metodo">${(SPIEGA?['Capisci','Leggi','Dillo','Controlla']:['Leggi','Copri e dillo','Controlla']).map((x,i)=>`<li${i===k+(SPIEGA?1:0)?' class="on" aria-current="step"':''}>${i+1}. ${x}</li>`).join('')}</ol>`;
 const testa=(dove)=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${ARG.nome}<br><b>${dove}</b></span></div>`;
 const parole=id=>(S.w[id]||[]).map(k=>card(id)[2].split(' ')[k].replace(/^[(«]+|[).,:;»]+$/g,''));
 const mostra=h=>{M.innerHTML=intro?h.replace('</span></div>',`</span></div><p class="gi">${intro}</p>`):h;intro='';scrollTo(0,0)};
@@ -53,26 +60,32 @@ function menu(){Q=[];Tempo.ferma();const mz=mezza(),r=daRipetere(),n=nuova(),pri
    :righe?`<h2>Oggi</h2><ol>${righe}</ol><button class="go" data-via>${primo?'Comincia':'Vai'}</button>`
    :`<h2>Per oggi hai finito</h2><p>${n>=0?'La prossima parte la fai un altro giorno. Così ti resta in mente.':'Hai studiato tutte le parti. Le domande tornano nei prossimi giorni.'}</p>`)+
   (TAB&&!righe&&!tutto&&!mz?`<a class="go" style="text-align:center;text-decoration:none" href="tabella-di-lavoro.html#fatto=${TAB}">Torna alla tabella</a>`:'')+
+  (SPIEGA?'<button class="go no" data-indice>Guarda o leggi la spiegazione</button>':'')+
   `<details><summary>Scegli tu</summary>${primo||tutto?'':'<button class="r" data-tutto><span>Ripeti tutto quello che hai studiato</span></button>'}${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${p.n}</span><span>${S.f[a]?'fatta':''}</span></button>`).join('')}</details>`)}
 function riprendi(r){Q=r.q;visti=r.v||{};proposta=r.p||0;if(!proposta)Tempo.avvia(+H.get('m'),0,r.ms);passo()}
 function partenza(a,ripeti){visti={};proposta=0;Tempo.avvia(+H.get('m'),0,0);Q=ripeti.map(id=>({k:'dillo',id,vecchia:1}));
-  if(a>=0){if(!Object.keys(S.c).length)Q.push({k:'avvio'});Q.push(...ids(a).map(id=>({k:'leggi',id})),...ids(a).map(id=>({k:'dillo',id})),{k:'tutto',a})}
+  if(a>=0){if(P[a].l)Q.push({k:'capisci',a});else if(!Object.keys(S.c).length)Q.push({k:'avvio'});Q.push(...ids(a).map(id=>({k:'leggi',id})),...ids(a).map(id=>({k:'dillo',id})),{k:'tutto',a})}
   Q.push({k:'fine',a});passo()}
 function passo(){const s=Q[0];if(!s)return menu();
   if(s.k==='fine'){delete S.r;Tempo.spegni()}else S.r={g:gg(),t:TAB,q:Q,v:visti,ms:Tempo.passati(),p:proposta};save();
   if(!proposta&&s.k!=='fine'&&Tempo.finito()){const n=Q.length-1;proposta=1;S.r.p=1;save();const min=Tempo.minuti();Tempo.spegni();
     return mostra(testa('Pausa')+`<h1>${min===1?'È passato 1 minuto':`Sono passati ${min} minuti`}</h1><p>${n===1?'Ti manca <b>un passaggio</b>.':`Ti mancano <b>${n} passaggi</b>.`} Puoi fare una pausa adesso, oppure finire.</p><button class="go" data-pausa>Faccio una pausa</button><button class="go no" data-avanti>Vado avanti</button>`)}
   if(s.k==='avvio')mostra(testa('Per iniziare')+`<h2>${ARG.avvio}</h2><p>Dille a voce.</p><button class="go" data-ok>Fatto</button>`);
+  if(s.k==='capisci')mostra(spiegazione(s.a)+'<button class="go" data-ok>Ho capito. Avanti</button>');
   if(s.k==='leggi')leggi(s.id);if(s.k==='dillo')dillo(s);
   if(s.k==='tutto'){const p=P[s.a];mostra(testa(p.n)+giro(1)+`<p class="fa">Adesso tutto insieme.</p><h2>Racconta a voce: ${p.n}</h2><p>Segui i disegni e le tue parole.</p>${ids(s.a).map(id=>`<div class="tr">${dis(id)}<div class="pa">${parole(id).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}<button class="go" data-ok>L’ho raccontato</button>`)}
   if(s.k==='fine'){if(s.a>=0&&!s.gia){if(!S.f[s.a]){cambiaGiorno();S.q[TAB]=(S.q[TAB]||0)+1}S.f[s.a]=1;s.gia=1;save()}
     const altra=s.a>=0&&nuova()>=0&&oggiFatte()<QUANTE;const m=Object.keys(visti).filter(id=>visti[id]);
     mostra(testa('Fatto')+`<h1>${altra?'Una parte è fatta':'Per oggi basta'}</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Domani cominciamo da qui:</p><ul>${m.map(id=>`<li>${card(id)[1]}</li>`).join('')}</ul>`:'<p>Hai ricordato tutto senza guardare.</p>'}<p>Le domande tornano <b>domani</b>, poi dopo qualche giorno. Così restano in mente.</p><p class="gi">Lo stesso giro funziona su qualsiasi libro: <b>leggi un pezzo, copri, dillo, controlla</b>.</p>${altra?`<button class="go" data-altra>Vai alla parte dopo: ${P[nuova()].n}</button>`:''}<button class="go${altra?' no':''}" data-chiudi>${TAB?'Ho finito: torna alla tabella':'Chiudi'}</button>`)}}
+/* la spiegazione di una parte: video e, sotto, lo stesso testo con i disegni */
+function spiegazione(a){const p=P[a],primo=!Object.keys(S.c).length&&ARG.avvio0;
+  return testa(`Parte ${a+1} di ${P.length}`)+giro(-1)+`<h2>${p.n}</h2>${primo?`<p>${ARG.avvio0}</p>`:''}<p class="fa">Guarda il video oppure leggi. È la stessa cosa.</p><div class="mo"><button data-modo="v" aria-pressed="${!S.m}">▶ Guarda</button><button data-modo="l" aria-pressed="${!!S.m}">📖 Leggi</button></div><div class="${S.m?'ml':'mv'}"><video class="vi" controls playsinline preload="metadata" src="${p.v}" poster="${p.v.replace('.mp4','.jpg')}"></video><div class="tt">${p.l.map(([k,x])=>`<div class="le">${P[a].i[k][3]}<p>${x}</p></div>`).join('')}</div></div><div class="br"><b>In breve</b><br>${p.z}</div><p class="dove">Fonti: ${p.fo}</p>`}
+function indice(){Q=[];Tempo.ferma();mostra(testa('La spiegazione')+`<h1>Guarda o leggi</h1><p>${ARG.avvio0}</p><p class="fa">Scegli una parte:</p>${P.map((p,a)=>`<button class="r" data-spiega="${a}"><span>${a+1}. ${p.n}</span><span aria-hidden="true">›</span></button>`).join('')}`)}
 function leggi(id){const c=card(id),[a,b]=id.split('.'),w=S.w[id]||[],nota=b==='0'&&P[a].d;
   mostra(testa(`${P[a].n}, ${+b+1} di ${P[a].i.length}`)+giro(0)+`<p class="fa">Leggi. Poi tocca le parole che ti servono per ricordare: da 2 a 4.</p><div class="te"><span class="t">${c[1]}</span>${dis(id)}${c[2].split(' ').map((x,k)=>x.replace(/[^\p{L}\d]/gu,'').length>3||/\d/.test(x)?`<button class="w" data-w="${k}" aria-pressed="${w.includes(k)}">${esc(x)}</button>`:esc(x)).join(' ')}</div>${nota?`<p class="dove">${nota}</p>`:''}<p id="pi" role="status" class="fa"></p><button class="go" data-ok></button>`);conta(id)}
 function conta(id){const n=(S.w[id]||[]).length,b=M.querySelector('.go');b.disabled=n<2;b.textContent=n<2?(n?'Tocca ancora una parola':'Tocca 2 parole'):'Avanti'}
 function dillo(s){const c=card(s.id);
-  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(1)+(s.torna?'<p class="gi">Questa ti era scappata. Riprova.</p>':'')+`<p class="fa">Rispondi a voce, senza guardare.</p><h2>${c[0]}</h2><div id="ai"></div><button class="go" data-ver>L’ho detto. Controlla</button><button class="go no" data-aiuto>Non mi viene: mostrami il disegno</button>`)}
+  mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(1)+(s.torna?'<p class="gi">Questa ti era scappata. Riprova.</p>':'')+`<p class="fa">Rispondi a voce, senza guardare.</p><h2>${c[0]}</h2><div id="ai"></div><button class="go" data-ver>L’ho detto. Controlla</button><button class="go no" data-aiuto>Non mi viene: mostrami il disegno</button>${P[s.id.split('.')[0]].l?'<button class="go no" data-riguarda>Riguarda la spiegazione</button>':''}`)}
 function controlla(s){const c=card(s.id),w=S.w[s.id]||[];
   mostra(testa(s.vecchia?'Dalle altre volte':P[s.id.split('.')[0]].n)+giro(2)+`<p class="fa">${c[0]}</p><div class="te"><span class="t">${c[1]}</span>${dis(s.id)}${c[2].split(' ').map((x,k)=>w.includes(k)?`<b>${esc(x)}</b>`:esc(x)).join(' ')}</div><h2>L’avevi detto?</h2><button class="go" data-si>Sì, con parole mie</button><button class="go no" data-manca>Mi mancava qualcosa</button>`)}
 function esito(si){const s=Q.shift(),id=s.id,c=S.c[id]||{s:0};
@@ -83,6 +96,9 @@ function esito(si){const s=Q.shift(),id=s.id,c=S.c[id]||{s:0};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=Q[0];
   if('menu'in d)menu();else if('riprendi'in d)riprendi(mezza());else if('avanti'in d)passo();
   else if('pausa'in d)mostra(testa('Pausa')+'<h1>Pausa</h1><p>Alzati, bevi qualcosa, muoviti. Bastano <b>5 minuti</b>.</p><p>Quando torni, riparti da qui.</p><button class="go" data-avanti>Sono tornato</button>');
+  else if('riguarda'in d)mostra(spiegazione(+s.id.split('.')[0])+'<button class="go" data-avanti>Torna alla domanda</button>');
+  else if('modo'in d){S.m=d.modo==='l'?1:0;save();const z=b.parentNode.nextElementSibling;z.className=S.m?'ml':'mv';if(S.m)z.firstChild.pause();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if('indice'in d)indice();else if('spiega'in d){const a=+d.spiega;mostra(spiegazione(a)+(P[a+1]?`<button class="go" data-spiega="${a+1}">Parte dopo: ${P[a+1].n}</button>`:'')+'<button class="go no" data-indice>Tutte le parti</button>')}
   else if('via'in d)partenza(oggiFatte()<QUANTE?nuova():-1,daRipetere());else if('altra'in d)partenza(nuova(),[]);else if('tutto'in d)partenza(-1,imparate());
   else if('chiudi'in d){if(TAB)location.href='tabella-di-lavoro.html#fatto='+TAB;else menu()}else if('parte'in d)partenza(+d.parte,[]);
   else if('w'in d){let pieno=0;const k=+d.w,w=S.w[s.id]||[],i=w.indexOf(k);if(i>=0)w.splice(i,1);else if(w.length<4)w.push(k);else pieno=1;w.sort((x,y)=>x-y);S.w[s.id]=w;save();M.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed',w.includes(+x.dataset.w)));conta(s.id);document.getElementById('pi').textContent=pieno?'Sono già 4. Per cambiarne una, prima toccala per toglierla.':''}
@@ -95,6 +111,6 @@ function subito(){const mz=mezza();if(mz)return riprendi(mz);
   const r=daRipetere(),n=oggiFatte()<QUANTE?nuova():-1,k=x=>x===1?'una cosa':x+' cose';
   if(H.get('r')&&Object.keys(S.c).length){intro='Oggi ripeti tutto. Prima le cose che ricordi meno.';return partenza(-1,imparate())}
   if(!r.length&&n<0)return menu();
-  intro='Oggi: '+(r.length?`ripeti ${k(r.length)} delle altre volte`:'')+(r.length&&n>=0?', poi ':'')+(n>=0?`impara <b>${P[n].n}</b>, ${k(P[n].i.length)}`:'')+'.';partenza(n,r)}
-if(TAB&&H.get('via'))subito();else menu();
+  intro='Oggi: '+(r.length?`ripeti ${k(r.length)} delle altre volte`:'')+(r.length&&n>=0?', poi ':'')+(n>=0?`impara <b>${P[n].n}</b>, ${k(P[n].i.length)}`:'')+'.';if(!r.length&&n>=0&&P[n].l)intro='';partenza(n,r)}
+if(SPIEGA&&H.get('sp'))indice();else if(TAB&&H.get('via'))subito();else menu();
 </script></body></html>

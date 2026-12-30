@@ -149,6 +149,7 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#dc2626",
     "items": [
+      { "id": "sto-spiega", "sez": "leggi", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=storia&sp=1", "pages": "Comincia da qui: 6 video brevi con i disegni, e lo stesso testo da leggere" },
       { "id": "sto-studia", "sez": "leggi", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=storia", "pages": "6 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "sto-pers-riass", "sez": "leggi", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/persiane-riassunto-schema.pdf", "pdfPages": 4, "pages": "Per rileggere tutto sul foglio. Stampa fronte-retro" },
       { "id": "sto-pers-app", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-guerre-persiane.html", "pages": "Dopo aver studiato le parti: prima il tuo foglio, poi gli appunti disegnati" },
