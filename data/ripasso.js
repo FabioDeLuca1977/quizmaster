@@ -36,6 +36,9 @@ window.REVIEW = [
     "icon": "✍️",
     "color": "#d97706",
     "items": [
+      { "id": "verbi-test", "sez": "es", "topic": "Grammatica · verbi e analisi logica", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=grammatica", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "nomi-test", "sez": "es", "topic": "Grammatica · nomi concreti e astratti (per giovedì 3 dicembre)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=grammatica&p=5", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "favola-test", "sez": "es", "topic": "Antologia · la favola (per mercoledì 9 dicembre)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=favola", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "gram-meteci", "topic": "Grammatica · analisi del verbo (per giovedì 10 dicembre)", "title": "✏️ I verbi dei «Meteci» (geostoria p. 192): la scheda", "html": "ripasso/grammatica-verbi-meteci.html", "pages": "I cinque passi dell'analisi, il paragrafo in 4 pezzi, un suggerimento per i verbi difficili" },
       { "id": "epica-spiega", "sez": "leggi", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=epica&sp=1", "pages": "Comincia da qui: 8 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "epica-studia", "sez": "leggi", "topic": "Epica · la contesa tra Achille e Agamennone (per mercoledì 9 dicembre)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=epica", "pages": "Omero, la guerra di Troia, l’Iliade: 8 parti con i disegni. Le domande tornano nei giorni dopo" },
@@ -159,11 +162,13 @@ window.REVIEW = [
       { "id": "sto-pers-riass", "sez": "leggi", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "📖 Il riassunto e lo schema (2 fogli)", "pdf": "stampa/persiane-riassunto-schema.pdf", "pdfPages": 4, "pages": "Per rileggere tutto sul foglio. Stampa fronte-retro" },
       { "id": "sto-pers-app", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "✍️ I tuoi appunti: il foglio, le domande, il confronto", "html": "ripasso/appunti-guerre-persiane.html", "pages": "Dopo aver studiato le parti: prima il tuo foglio, poi gli appunti disegnati" },
       { "id": "sto-pers-dis-pdf", "topic": "Le guerre persiane (per giovedì 7 gennaio)", "title": "🖨️ Appunti disegnati, da stampare (2 pagine)", "pdf": "stampa/persiane-appunti-disegnati.pdf", "pdfPages": 2, "pages": "Da guardare dopo aver fatto il tuo foglio" },
+      { "id": "sparta-spiega", "sez": "leggi", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=sparta&sp=1", "pages": "Comincia da qui: 6 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "sparta-studia", "sez": "leggi", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=sparta", "pages": "Sparta, Atene fino a Solone e il confronto, slide e libro pp. 184-195: 6 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "sparta-test", "sez": "es", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=sparta", "pages": "Disegni e parole, frasi da completare, frasi da unire, risposte da scegliere. Dopo aver studiato" },
       { "id": "sto7-sintesi-html", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 Sparta e Atene fino a Solone: la sintesi (telefono e PC)", "html": "ripasso/storia-cap7-sintesi.html", "pages": "pp. 184-195 e le slide del prof: tre gruppi sociali, rhétra di Licurgo, arconti, Dracone, Solone, confronto" },
       { "id": "sto7-sintesi-pdf", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "📄 La sintesi da stampare (5 pagine)", "pdf": "stampa/storia-cap7-sintesi.pdf", "pdfPages": 5, "pages": "Con 3 domande a voce per ogni parte" },
       { "id": "sto7-tutor", "topic": "Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)", "title": "🎤 Il tutor (ChatGPT con la voce): pezzi 11 e 12", "html": "ripasso/storia-interrogazione.html", "pages": "Stesso tutor di storia: scegli Sparta o Atene" },
+      { "id": "poleis-spiega", "sez": "leggi", "topic": "Cap. 5-6 · Minoici, Micenei e Grecia delle poleis", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=poleis&sp=1", "pages": "Comincia da qui: 8 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "poleis-studia", "sez": "leggi", "topic": "Cap. 5-6 · Minoici, Micenei e Grecia delle poleis", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=poleis", "pages": "Da Creta alle colonie, slide e libro pp. 132-177: 8 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "poleis-test", "sez": "es", "topic": "Cap. 5-6 · Minoici, Micenei e Grecia delle poleis", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=poleis", "pages": "Disegni e parole, frasi da completare, frasi da unire, risposte da scegliere. Dopo aver studiato" },
       { "id": "sto-interr-5", "topic": "Cap. 5-6 · Minoici, Micenei e Grecia delle poleis", "title": "🎤 Il tutor: studiamo insieme o interrogazione (ChatGPT con la voce)", "html": "ripasso/storia-interrogazione.html", "pages": "Solo il libro e le slide del prof: un pezzo alla volta, oppure domande come all'orale" },
@@ -212,6 +217,7 @@ window.REVIEW = [
     "icon": "🧲",
     "color": "#ea580c",
     "items": [
+      { "id": "fis-scrivi", "sez": "es", "topic": "Cap. 2 · La misura di una grandezza", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=fisica", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
       { "id": "fis-spiega", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=fisica&sp=1", "pages": "Comincia da qui: 5 video brevi con i disegni, e lo stesso testo da leggere" },
       { "id": "fis-studia", "sez": "leggi", "topic": "Cap. 2 · La misura di una grandezza", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=fisica", "pages": "5 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "fis-test", "sez": "es", "topic": "Cap. 2 · La misura di una grandezza", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=fisica", "pages": "Disegni e parole, frasi da completare, frasi da unire, risposte da scegliere. Dopo aver studiato" },
@@ -311,6 +317,12 @@ window.REVIEW = [
     "icon": "📐",
     "color": "#7c3aed",
     "items": [
+      { "id": "geo-scrivi", "sez": "es", "topic": "Geometria · cap. G2 Triangoli", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=geometria", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
+      { "id": "geo-test", "sez": "es", "topic": "Geometria · cap. G2 Triangoli", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "crit-scrivi", "sez": "es", "topic": "Geometria euclidea · criteri di congruenza", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=geometria&p=3", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
+      { "id": "crit-test", "sez": "es", "topic": "Geometria euclidea · criteri di congruenza", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria&p=3", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "ass-test", "sez": "es", "topic": "Geometria euclidea · cap. G1", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria&p=4", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "espr-scrivi", "sez": "es", "topic": "Espressioni · da scrivere", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=espressioni", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
       { "id": "geo-schema5", "topic": "Geometria · cap. G2 Triangoli", "title": "🌳 I triangoli in 5 passi: lo schema che cresce", "html": "ripasso/geometria-schema-5-passi.html", "pages": "4 giorni da circa 15 minuti, pp. G52-G59: impari il metodo con un argomento che sai già" },
       { "id": "geo-schema5-pdf", "topic": "Geometria · cap. G2 Triangoli", "title": "🖨️ I triangoli in 5 passi, da stampare (6 pagine)", "pdf": "stampa/geometria-schema-5-passi.pdf", "pdfPages": 6, "pages": "Il metodo in una pagina, i triangoli passo per passo, uno schema vuoto da fotocopiare" },
       { "id": "geo-isoscele", "topic": "Geometria · cap. G2 Triangoli", "title": "📐 Il triangolo isoscele: teoremi e dimostrazioni", "html": "ripasso/geometria-triangolo-isoscele.html", "pages": "Matematica multimediale.blu, §4 pp. G57-G59: le parole, il teorema e l'inverso passo per passo, bisettrice = mediana = altezza" },
@@ -702,6 +714,7 @@ window.REVIEW = [
     "icon": "💻",
     "color": "#0ea5e9",
     "items": [
+      { "id": "inf-test", "sez": "es", "topic": "Numeri binari · conversioni", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=informatica", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       {
         "id": "inf-binario",
         "topic": "Numeri binari · conversioni",
@@ -748,6 +761,7 @@ window.REVIEW = [
     "icon": "🏃",
     "color": "#c2410c",
     "items": [
+      { "id": "sm-test", "sez": "es", "topic": "Verifica di giovedì 10 dicembre", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=motorie", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "sm-scheda", "topic": "Verifica di giovedì 10 dicembre", "title": "🏃 Il linguaggio delle scienze motorie: la scheda", "html": "ripasso/scienze-motorie-linguaggio.html", "pages": "Assi, piani, atteggiamenti, posizioni, movimenti, ossa e muscoli (dalle slide del prof)" },
       { "id": "sm-scheda-pdf", "topic": "Verifica di giovedì 10 dicembre", "title": "🖨️ La scheda da stampare (3 pagine)", "pdf": "stampa/scienze-motorie-linguaggio.pdf", "pdfPages": 3, "pages": "Tutte le schermate su carta, con i nomi di ossa e muscoli" }
     ]
@@ -757,6 +771,7 @@ window.REVIEW = [
     "icon": "🏛️",
     "color": "#b45309",
     "items": [
+      { "id": "arte-ant-test", "sez": "es", "topic": "Arte · interrogazione venerdì 4 dicembre", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=arteantica", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "arte-spiega", "sez": "leggi", "topic": "Arte · i Micenei (compiti per l’8 gennaio)", "title": "▶️ Guarda o leggi la spiegazione", "html": "ripasso/studia.html#a=arte&sp=1", "pages": "Comincia da qui: 4 video brevi con i disegni e le foto, e lo stesso testo da leggere" },
       { "id": "arte-studia", "sez": "leggi", "topic": "Arte · i Micenei (compiti per l’8 gennaio)", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=arte", "pages": "I Micenei, libro pp. 55-60: 4 parti con i disegni. Le domande tornano nei giorni dopo" },
       { "id": "arte-test", "sez": "es", "topic": "Arte · i Micenei (compiti per l’8 gennaio)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=arte", "pages": "Disegni e parole, frasi da completare, frasi da unire, risposte da scegliere. Dopo aver studiato" },
@@ -772,6 +787,8 @@ window.REVIEW = [
     "icon": "🇬🇧",
     "color": "#7c3aed",
     "items": [
+      { "id": "en-schede-test", "sez": "es", "topic": "Esercizi sulle schede dell’insegnante", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=inglese", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "myday-test", "sez": "es", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=inglese", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "en-myday", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🌳 My day: esercizi, e lo schema lo crei tu", "html": "ripasso/inglese-my-day.html", "pages": "4 giorni da circa 15 minuti: le azioni, le ore, he/she/it, il racconto" },
       { "id": "en-myday-pdf", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🖨️ My day, da stampare (5 pagine)", "pdf": "stampa/inglese-my-day.pdf", "pdfPages": 5, "pages": "Gli stessi esercizi sul foglio, con lo schema da riempire" },
       { "id": "en-wordlist-146", "topic": "Word list p. 146 (per il 4 dicembre)", "title": "📝 Word list di p. 146 ed esercizio 1: la scheda", "html": "ripasso/inglese-word-list-p146.html", "pages": "New Identity A2-B1, p. 146: daily routines, smartphones, le ore, keep it real; un aiuto per le parole difficili" },

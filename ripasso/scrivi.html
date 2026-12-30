@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esercizi da scrivere</title>
+<style>
+:root{--c:#1d4ed8}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fff;color:#1b1b1b;font:20px/1.5 "Segoe UI",Verdana,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}h1{font-size:27px;line-height:1.2;margin:14px 0 8px}h2{font-size:24px;line-height:1.3;margin:12px 0 6px}p{margin:8px 0}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{display:flex;gap:10px;align-items:center}.b{border:0;background:#eef2f6;border-radius:10px;padding:8px 13px;min-height:46px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.dove{font-size:17px;color:#555}.fa{font-weight:700;margin:14px 0 8px}
+.go{display:block;width:100%;border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:14px;padding:12px;margin-top:14px;min-height:58px;text-align:center;text-decoration:none}.go.no{background:#fff;color:#1b1b1b;border-color:#cbd5e1}
+.r{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:11px 14px;margin:8px 0;min-height:52px}
+.es{font-size:23px;background:#f8fafc;border-radius:12px;padding:10px 14px}.fig{text-align:center;margin:10px 0}.fig svg{height:auto;max-width:100%;width:230px}
+.li{border:2px solid #cbd5e1;border-radius:14px;padding:10px 14px;margin:10px 0}.li.on{border:3px solid var(--c)}.li.ok{border-color:#15803d;background:#f0fdf4}.li .ri{font-size:24px;line-height:2.1}
+.li small{display:block;color:#444;font-size:18px}
+input.k{height:54px;width:3.4em;text-align:center;border:2px solid #64748b;border-radius:10px;background:#fff;padding:0 6px;margin:3px 2px;font-size:24px;vertical-align:middle}input.k.w{width:8em}input.k.x{width:5.4em}.z input.k{height:48px;margin:2px}sup input.k{height:44px;width:2.6em;font-size:20px}
+input.k:focus{border-color:var(--c);outline:3px solid #bfdbfe}input.k.no{border-color:#c2410c;background:#fff7ed}input.k.si{border-color:#15803d;background:#dcfce7;font-weight:700;opacity:1;-webkit-text-fill-color:#14532d;color:#14532d}
+.z{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px}.z>span+span{border-top:2.5px solid #1b1b1b}.z>span{padding:1px 5px}
+.ms{font-weight:700;margin:8px 0;min-height:30px}.ai{border-left:5px solid var(--c);padding:4px 12px;margin:8px 0;font-weight:400}
+.fo{margin-top:20px}.st{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.st button[aria-pressed=true]{background:var(--c);color:#fff}
+canvas{display:block;width:100%;height:430px;border:2px solid #94a3b8;border-radius:12px;background-color:#fff;background-image:linear-gradient(#dbe4ee 1px,transparent 1px),linear-gradient(90deg,#dbe4ee 1px,transparent 1px);background-size:26px 26px;touch-action:none;cursor:crosshair}
+@media(min-width:900px){main.due{max-width:1180px}.due .co{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.due .fo{position:sticky;top:10px;margin-top:8px}.due canvas{height:min(66vh,640px)}}
+</style></head><body><main id="m"></main>
+<script src="../data/scrivi.js"></script>
+<script>
+/* gli esercizi sono in ../data/scrivi.js. Indirizzo: #a=argomento &p=parte */
+const H=new URLSearchParams(location.hash.slice(1)),Q=SCRIVI[H.get('a')]?H.get('a'):Object.keys(SCRIVI)[0],A=SCRIVI[Q],P=A.parti,M=document.getElementById('m'),KEY='quizmaster:scrivi:'+Q;
+document.title=A.nome;document.documentElement.style.setProperty('--c',A.c);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}for(const k of['f','d'])if(!S[k]||typeof S[k]!='object')S[k]={};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const mostra=(h,due)=>{M.className=due?'due':'';M.innerHTML=h;scrollTo(0,0)};
+let pa=0,es=0,ri=0,er=0,salt=[],coda=[],sl=[];
+/* ---- le caselle ---- */
+const nor=s=>String(s).trim().toLowerCase().replace(/º/g,'°').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s+/g,' ').replace(/^\( ?([-+]? ?[\d.]+) ?\)$/,'$1').replace(/^([-+]) /,'$1').replace(/(\d) (?=\d)/g,'$1').replace(/^(la|il|lo|gli|le|i) (?=.)|^l['’]/,'').replace(/ ?(°|%|cm|mm|kg|g|m|s)$/,(x)=>/\d/.test(s)?'':x).trim();
+const num=s=>/^[-+]?\d+(\.\d+)?$/.test(s)?Number(s):null;
+/* 1 giusta, 2 il numero va bene ma le cifre no, 0 sbagliata */
+function giusta(v,ris){const t=nor(v);if(!t)return 0;let r=0;for(const a of ris.split('|')){const st=a[0]==='=',[b,tol]=a.replace(/^=/,'').split('~'),n=nor(b),x=num(t),y=num(n);if(t===n)return 1;if(x!==null&&y!==null&&Math.abs(x-y)<=(tol?Number(tol.replace(',','.')):1e-9)){if(st)r=2;else return 1}}return r}
+const bello=s=>s.replace(/\[\[(.*?)\|\|(.*?)\]\]/g,'<span class="z"><span>$1</span><span>$2</span></span>').replace(/\^\[(.*?)\]/g,'<sup>$1</sup>');
+const riga=(s,stato)=>{let n=0;return bello(s.replace(/\{([^}]*)\}/g,(_,a)=>{const p=a.split('|')[0].replace(/^=/,'').split('~')[0],j=n++;if(stato==='ok')return '\u0001'+j+'\u0002';sl[j]=a;return '\u0003'+j+'\u0004'})).replace(/\u0001(\d+)\u0002/g,(_,j)=>`<b>${(S.t||{})[j]||''}</b>`).replace(/\u0003(\d+)\u0004/g,(_,j)=>{const p=sl[j].split('|')[0].replace(/^=/,'').split('~')[0],w=/[a-z]{4}/i.test(p),nu=/^[\d,]+$/.test(p)&&Q!=='espressioni';return `<input class="k${w?' w':p.length>4?' x':''}" data-k="${j}" type="text" inputmode="${nu?'decimal':'text'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Casella ${+j+1}">`})};
+/* ---- schermate ---- */
+const testa=d=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${A.nome}<br><b>${d}</b></span></div>`;
+function menu(){mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>${A.nome}</h1><p>Scrivi le risposte nelle caselle, un passaggio alla volta. Per i calcoli c’è un foglio a quadretti: ci scrivi con il dito o con la penna.</p><p class="fa">Scegli una parte. Puoi fermarti quando vuoi.</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]?'fatta':p.e.length+(p.e.length>1?' esercizi':' esercizio')}</span></button>`).join('')}${A.studia.startsWith('..')?'':`<a class="go no" href="${A.studia}">Prima voglio rivedere le regole</a>`}<p class="dove">Da: ${A.dove}</p>`)}
+let fatte=[];
+function parti(a,solo){pa=a;coda=solo||P[a].e.map((_,j)=>j);salt=[];es=0;apri()}
+function apri(){ri=0;er=0;fatte=[];const e=P[pa].e[coda[es]];tr=S.d[pa+'.'+coda[es]]||[];
+  mostra(testa(`Esercizio ${es+1} di ${coda.length}`)+`<p class="dove">Parte ${pa+1}: ${P[pa].n}</p><div class="co"><div><h2>${e.t}</h2><p class="es">${bello(e.x)}</p>${e.g?`<div class="fig">${e.g}</div>`:''}<div id="ri"></div><div id="az"></div></div>
+  <div class="fo"><p class="fa">Il tuo foglio per i calcoli</p><button class="b" id="ap" data-foglio>Apri il foglio</button><div id="fg" hidden><div class="st"><button class="b" data-penna aria-pressed="true">Penna</button><button class="b" data-gomma aria-pressed="false">Gomma</button><button class="b" data-ind>Annulla</button><button class="b" data-pul>Foglio nuovo</button></div><canvas id="cv" aria-label="Foglio a quadretti per scrivere a mano"></canvas></div></div></div>`,1);
+  righe();if(innerWidth>=700||tr.length)foglio()}
+function righe(fuoco){const e=P[pa].e[coda[es]];sl=[];
+  document.getElementById('ri').innerHTML=e.r.slice(0,ri+1).map((r,j)=>{S.t=fatte[j];const ok=j<ri;return `<div class="li ${ok?'ok':'on'}"><small>${bello(r[0])}${ok?' ✓':''}</small><div class="ri">${riga(r[1],ok?'ok':'')}</div></div>`}).join('');delete S.t;
+  const az=document.getElementById('az');
+  if(ri>=e.r.length){az.innerHTML=`<p class="ms" role="status">Esercizio finito.</p><p>Se vuoi, copia sul quaderno l’ultima riga.</p><button class="go" data-dopo>${es+1<coda.length?'Prossimo esercizio':'Ho finito'}</button>`;az.lastChild.scrollIntoView({block:'nearest'})}
+  else{az.innerHTML='<div class="ms" id="ms" role="status"></div><button class="go" data-ok>Controlla</button><div id="sa"></div>';if(fuoco){const k=M.querySelector('input.k');k.focus({preventScroll:true});M.querySelector('.li.on').scrollIntoView({block:'center'})}}}
+function controlla(){const r=P[pa].e[coda[es]].r[ri],inp=[...M.querySelectorAll('input.k')],ms=document.getElementById('ms');
+  const vuota=inp.find(k=>!k.value.trim());if(vuota){ms.textContent=inp.length>1?'C’è ancora una casella vuota.':'Scrivi nella casella.';vuota.focus();return}
+  const es2=inp.map(k=>giusta(k.value,sl[k.dataset.k]));inp.forEach((k,j)=>{k.classList.toggle('no',es2[j]!==1);k.classList.toggle('si',es2[j]===1)});
+  if(es2.every(x=>x===1)){fatte[ri]=inp.map(k=>k.value.trim().replace(/</g,'').replace('.',',').replace(/^-/,'−'));ri++;er=0;return righe(1)}
+  er++;const cifre=es2.every(x=>x!==0);
+  ms.innerHTML=cifre?'Il numero va bene. Guarda quante cifre devi scrivere.':'Non ancora. Riprova nella casella arancione.';if(er>1)ms.innerHTML+=`<div class="ai">Aiuto: ${bello(r[2])}</div>`;
+  if(er>2)document.getElementById('sa').innerHTML='<button class="go no" data-salta>Lo lascio per dopo</button>';
+  inp.find((k,j)=>es2[j]!==1).select()}
+function dopo(){es++;if(es<coda.length)return apri();S.f[pa]=1;save();
+  mostra(testa('Fatto')+`<h1>Hai finito</h1>${salt.length?`<p>Questi li hai lasciati per dopo. Puoi rifarli con chi ti aiuta:</p>${salt.map(j=>`<p class="es">${P[pa].e[j].t}</p>`).join('')}<button class="go" data-ancora>Riprova questi</button>`:'<p>Hai scritto tutti i passaggi.</p>'}${P[pa+1]?`<button class="go no" data-parte="${pa+1}">Parte dopo: ${P[pa+1].n}</button>`:''}<button class="go no" data-menu>Per ora basta</button>`)}
+/* ---- il foglio a quadretti: tratti {g:gomma, p:[x,y,…]} in larghezza 1000 ---- */
+let tr=[],cur=null,gomma=false,cx=null,penna=false;
+function foglio(){document.getElementById('ap').hidden=true;document.getElementById('fg').hidden=false;gomma=false;const c=document.getElementById('cv');misura();
+  c.onpointerdown=e=>{if(e.pointerType==='pen'&&!penna){penna=true;c.style.touchAction='pan-y'}if(penna&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch{}cur={g:gomma||e.buttons===32?1:0,p:[]};tr.push(cur);punto(e)};
+  c.onpointermove=e=>{if(!cur||(penna&&e.pointerType==='touch'))return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(punto)};
+  c.onpointerup=c.onpointercancel=()=>{if(!cur)return;cur=null;S.d[pa+'.'+coda[es]]=tr;save()}}
+function misura(){const c=document.getElementById('cv');if(!c||!c.offsetWidth)return;const d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;cx=c.getContext('2d');cx.lineCap=cx.lineJoin='round';ridis()}
+function punto(e){const c=e.target,b=c.getBoundingClientRect(),k=1000/c.clientWidth;cur.p.push(Math.round((e.clientX-b.left-2)*k),Math.round((e.clientY-b.top-2)*k));segno(cur,Math.max(0,cur.p.length-4))}
+function segno(t,da=0){const k=cx.canvas.width/1000,d=devicePixelRatio||1;cx.globalCompositeOperation=t.g?'destination-out':'source-over';cx.strokeStyle='#1e3a8a';cx.lineWidth=(t.g?28:3)*d;cx.beginPath();cx.moveTo(t.p[da]*k,t.p[da+1]*k);for(let i=da;i<t.p.length;i+=2)cx.lineTo(t.p[i]*k+.01,t.p[i+1]*k);cx.stroke()}
+function ridis(){cx.clearRect(0,0,cx.canvas.width,cx.canvas.height);tr.forEach(t=>segno(t))}
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;misura()}});
+/* ---- */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input.k'))return;e.preventDefault();const l=[...M.querySelectorAll('input.k')],v=l.find(k=>!k.value.trim());v?v.focus():controlla()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('menu'in d)menu();else if('parte'in d)parti(+d.parte);else if('ok'in d)controlla();else if('dopo'in d)dopo();else if('salta'in d){salt.push(coda[es]);dopo()}else if('ancora'in d)parti(pa,salt);
+  else if('foglio'in d)foglio();else if('penna'in d||'gomma'in d){gomma='gomma'in d;M.querySelector('[data-penna]').setAttribute('aria-pressed',!gomma);M.querySelector('[data-gomma]').setAttribute('aria-pressed',gomma)}
+  else if('ind'in d||'pul'in d){'ind'in d?tr.pop():tr.length=0;S.d[pa+'.'+coda[es]]=tr;save();ridis()}});
+if(H.get('p')!==null&&P[+H.get('p')])parti(+H.get('p'));else menu();
+</script></body></html>
