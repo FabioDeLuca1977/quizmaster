@@ -60,7 +60,7 @@ function menu(){Q=[];Tempo.ferma();const mz=mezza(),r=daRipetere(),n=nuova(),pri
    :righe?`<h2>Oggi</h2><ol>${righe}</ol><button class="go" data-via>${primo?'Comincia':'Vai'}</button>`
    :`<h2>Per oggi hai finito</h2><p>${n>=0?'La prossima parte la fai un altro giorno. Così ti resta in mente.':'Hai studiato tutte le parti. Le domande tornano nei prossimi giorni.'}</p>`)+
   (TAB&&!righe&&!tutto&&!mz?`<a class="go" style="text-align:center;text-decoration:none" href="tabella-di-lavoro.html#fatto=${TAB}">Torna alla tabella</a>`:'')+
-  (SPIEGA?'<button class="go no" data-indice>Guarda o leggi la spiegazione</button>':'')+
+  (SPIEGA?'<button class="go no" data-indice>Guarda o leggi la spiegazione</button>':'')+(primo?'':`<a class="go no" style="text-align:center;text-decoration:none" href="allenati.html#a=${QUALE}">Fai il test a domande</a>`)+
   `<details><summary>Scegli tu</summary>${primo||tutto?'':'<button class="r" data-tutto><span>Ripeti tutto quello che hai studiato</span></button>'}${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${p.n}</span><span>${S.f[a]?'fatta':''}</span></button>`).join('')}</details>`)}
 function riprendi(r){Q=r.q;visti=r.v||{};proposta=r.p||0;if(!proposta)Tempo.avvia(+H.get('m'),0,r.ms);passo()}
 function partenza(a,ripeti){visti={};proposta=0;Tempo.avvia(+H.get('m'),0,0);Q=ripeti.map(id=>({k:'dillo',id,vecchia:1}));
