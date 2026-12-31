@@ -66,7 +66,7 @@ figure{border:3px solid var(--ink);max-width:460px;background:#fff;color:#14161f
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="stampa" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".68"/><feColorMatrix values=".95 .04 0 0 .01  .02 .92 .02 0 .01  0 .06 .84 0 .02  0 0 0 1 0"/></filter><filter id="linee" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncG type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncB type="table" tableValues=".13 .75 .98 1 1 1"/></feComponentTransfer></filter></svg>
 <main id="m"></main>
 <nav class="nav" id="n" aria-label="Pagine"><button data-p="oggi">Oggi</button><button data-p="materie">Materie</button></nav>
-<script src="dati.js"></script><script src="esempi.js"></script><script src="../data/tabella.js"></script><script src="../data/verifiche.js"></script>
+<script src="dati.js?v=2"></script><script src="esempi.js?v=2"></script><script src="../data/tabella.js?v=2"></script><script src="../data/verifiche.js?v=2"></script>
 <script>
 const SITO=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)?'https://fabiodeluca1977.github.io/quizmaster/':'../';
 const M=document.getElementById('m'),N=document.getElementById('n'),$=(s,r=M)=>r.querySelector(s),A=(s,f)=>M.querySelectorAll(s).forEach(f),su=(s,f)=>{const b=$(s);if(b)b.onclick=f};
