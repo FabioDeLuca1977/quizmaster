@@ -66,6 +66,7 @@ window.REVIEW = [
       { "id": "gram-gpt-1", "topic": "Grammatica · verbi e analisi logica", "title": "🗣️ Verbi a voce con ChatGPT", "html": "ripasso/verbi-a-voce.html", "pages": "Ridire i tempi, riconoscerli, prova finale con il voto" },
       { "id": "gram-html-2", "topic": "Grammatica · verbi e analisi logica", "title": "I complementi e le loro domande", "html": "ripasso/complementi.html", "pages": "Pagina da telefono" },
       { "id": "gram-pdf-2", "topic": "Grammatica · verbi e analisi logica", "title": "Complementi da stampare (3 pagine)", "pdf": "stampa/complementi-analisi-logica.pdf", "pdfPages": 3, "pages": "Domanda ed esempio per ogni complemento" },
+      { "id": "map-ant", "sez": "mappa", "topic": "Antologia · il testo narrativo", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=narrativo", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       {
         "id": "ant-pdf-3",
         "topic": "Antologia · il testo narrativo",
