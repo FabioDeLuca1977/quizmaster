@@ -22,11 +22,11 @@
      ═══════════════════════════════════════════════════════ -->
 <script src="data/config.js"></script>
 <script src="data/registry.js"></script>
-<script src="data/ripasso.js"></script>
-<script src="data/verifiche.js"></script>
-<script src="data/argomenti.js"></script>
-<script src="data/tabella.js"></script>
-<script src="data/studia.js"></script>
+<script src="data/ripasso.js?v=31"></script>
+<script src="data/verifiche.js?v=31"></script>
+<script src="data/argomenti.js?v=31"></script>
+<script src="data/tabella.js?v=31"></script>
+<script src="data/studia.js?v=31"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -512,6 +512,12 @@ mark.rd-hl { background:#ffe27a; color:#15151d; padding:1px 3px; border-radius:3
 .rip-play { width:46px; height:46px; flex-shrink:0; border-radius:50%; display:grid; place-items:center; background:var(--acc); font-size:1.05rem; }
 .rip-item.seen .rip-play { background:var(--ok); color:#06281a; font-weight:900; }
 .rip-h { font-size:1.5rem; font-weight:900; margin:16px 2px 4px; } .rip-sub { color:var(--mu2); font-weight:600; margin:0 2px; }
+.fasi { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0 6px; }
+.fasi button { display:flex; flex-direction:column; align-items:center; gap:4px; border:2px solid var(--acc); background:color-mix(in srgb, var(--acc) 22%, var(--card)); color:#fff; border-radius:18px; padding:14px 6px; min-height:128px; font:inherit; cursor:pointer; text-align:center; }
+.fasi button:active { transform:scale(.98); } .fasi .fa-i { font-size:1.9rem; line-height:1; } .fasi b { font-size:1.1rem; font-weight:900; } .fasi small { font-size:.84rem; line-height:1.25; color:var(--mu2); font-weight:600; }
+.fasi button:disabled { border-style:dashed; border-color:var(--ln2); background:none; cursor:default; color:var(--mu2); }
+.arg { border:1px solid var(--ln2); background:var(--card); border-radius:22px; padding:14px; margin-bottom:12px; } .arg h3 { font-size:1.2rem; font-weight:900; } .arg p { color:var(--mu2); font-weight:600; font-size:.95rem; }
+.fa-d { font-size:1.05rem; font-weight:700; margin:14px 2px 4px; }
 .rip-item.big { padding:14px; } .rip-go { margin-left:auto; font-size:1.3rem; font-weight:900; color:var(--mu2); }
 .rip-item.big .rip-play { background:color-mix(in srgb, var(--acc) 30%, var(--card)); font-size:1.35rem; }
 .rip-tutti { width:100%; margin-top:18px; } #rip-all[hidden] { display:none; }
@@ -1190,8 +1196,15 @@ function reviewItem(id) {
 }
 function fmtDur(s) { return Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'); }
 // ── Argomenti (data/argomenti.js): ogni materiale e ogni quiz sta in un solo argomento
-const SEZ = [['leggi', '📖', 'Leggi'], ['guarda', '▶️', 'Guarda'], ['schema', '🌳', 'Fai lo schema'], ['es', '✏️', 'Esercitati'], ['voce', '🎤', 'Ripeti a voce'], ['stampa', '🖨️', 'Da stampare']];
+const SEZ = [['mappa', '🗺️', 'La mappa'], ['sunto', '📄', 'Il riassunto'], ['leggi', '📖', 'Leggi'], ['guarda', '▶️', 'Guarda'], ['schema', '🌳', 'Fai lo schema'], ['es', '✏️', 'Esercitati'], ['voce', '🎤', 'Ripeti a voce'], ['stampa', '🖨️', 'Da stampare']];
+// le tre scelte all'inizio di ogni argomento: chiave, icona, nome, spiegazione, sezioni
+const FASI = [['studio', '📖', 'Studio', 'Per imparare l’argomento', ['leggi', 'guarda', 'schema', 'stampa']],
+  ['verifica', '✏️', 'Verifica', 'Per vedere se lo sai', ['es', 'voce']],
+  ['sintesi', '🗺️', 'Sintesi', 'Tutto in una mappa', ['mappa', 'sunto']]];
+const SUNTO = /riassunto|sintesi|mappa|schema (per la verifica|da stampare)|lo schema:|ripasso lampo|indice e mappe/i;
 function sezOf(x) {
+  if (x.sez === 'mappa') return 'mappa';
+  if (SUNTO.test(x.title)) return 'sunto';
   if (x.sez) return x.sez;
   if (x.pdf) return 'stampa';
   if (x.file || x.anim) return 'guarda';
@@ -1225,9 +1238,13 @@ function subjList() {
     .map(s => ({ ...s, ora:s.tp.filter(a => a.ora) }))
     .sort((a, b) => (a.ora.length ? 0 : 1) - (b.ora.length ? 0 : 1) || (a.ora.map(x => x.fino).sort()[0] || '').localeCompare(b.ora.map(x => x.fino).sort()[0] || ''));
 }
-function openRipasso(subj, top) {
+const inFase = (a, f) => { const z = FASI.find(x => x[0] === f)[4]; return a.its.filter(x => z.includes(sezOf(x))).length + (f === 'verifica' ? a.ts.length : 0); };
+// i tre pulsanti; se una parte non c'è, si dice
+const fasiBtn = (subj, a) => `<div class="fasi">${FASI.map(([k, ico, n, d]) => { const c = inFase(a, k);
+  return `<button ${c ? `onclick="openRipasso('${subj}','${a.id}','${k}')"` : 'disabled'}><span class="fa-i" aria-hidden="true">${ico}</span><b>${n}</b><small>${!c ? 'Qui non c’è ancora' : k === 'sintesi' && !a.its.some(x => x.sez === 'mappa') ? 'Tutto in breve' : d}</small></button>`; }).join('')}</div>`;
+function openRipasso(subj, top, fase) {
   G.fatto = false;
-  G.verId = null; G.quizAll = false; G.ripSubj = subj || null; G.ripTop = top || null;
+  G.verId = null; G.quizAll = false; G.ripSubj = subj || null; G.ripTop = top || null; G.ripFase = fase || null;
   const el = document.getElementById('rip-list'), bk = document.getElementById('rip-all'), seen = loadSeen();
   bk.hidden = !subj;
   const riga = (ico, col, t, sub, go, ok) => `<button class="rip-item big" style="--acc:${col}" onclick="${go}"><span class="rip-play">${ico}</span><span class="rip-txt"><b>${escHtml(t)}</b>${sub ? `<span>${escHtml(sub)}</span>` : ''}</span><span class="rip-go" aria-hidden="true">${ok ? '✓' : '›'}</span></button>`;
@@ -1242,18 +1259,20 @@ function openRipasso(subj, top) {
       G.ripTop = null;
       bk.textContent = '← Materie'; bk.onclick = () => openRipasso();
       const ora = tp.filter(x => x.ora), poi = tp.filter(x => x.poi && !x.arc), arc = tp.filter(x => x.arc && !x.ora), alt = tp.filter(x => !x.ora && !x.poi && !x.arc), f = x => riga(s.icon, s.color, x.t, x.sub, `openRipasso('${subj}','${x.id}')`);
-      el.innerHTML = `<h2 class="rip-h">${s.icon} ${cap(subj)}</h2>` + [['Adesso', ora], ['Più avanti', poi], ['Altri argomenti', alt]].map(([n, L]) => L.length ? `<div class="lbl">${n}</div>` + L.map(f).join('') : '').join('') +
+      el.innerHTML = `<h2 class="rip-h">${s.icon} ${cap(subj)}</h2>` + [['Adesso', ora], ['Più avanti', poi], ['Altri argomenti', alt]].map(([n, L]) => L.length ? `<div class="lbl">${n}</div>` + L.map(n === 'Altri argomenti' ? f : x => `<section class="arg" style="--acc:${s.color}"><h3>${escHtml(x.t)}</h3>${x.sub ? `<p>${escHtml(x.sub)}</p>` : ''}${fasiBtn(subj, x)}</section>`).join('') : '').join('') +
         (ora.length + poi.length + alt.length ? '' : '<p class="rip-sub">Adesso qui non c’è niente da fare.</p>') +
         (arc.length ? `<details class="rip-det"${G.arcOp ? ' open' : ''}><summary>📦 Già fatti <small>${arc.length}</small></summary><p class="rip-sub">Sono finiti. Aprili solo se vuoi ripassare.</p>${arc.map(f).join('')}</details>` : '') +
         (tp.some(x => x.ts.length) ? `<button class="btn btn-o rip-tutti" onclick="selSubj('${subj}')">Tutti i quiz di ${cap(subj)}</button>` : '');
     } else {
-      bk.textContent = '← ' + cap(subj); G.arcOp = a.arc && !a.ora; bk.onclick = () => openRipasso(subj);
+      const FA = FASI.find(z => z[0] === fase); G.arcOp = a.arc && !a.ora;
+      bk.textContent = '← ' + (FA ? a.t : cap(subj)); bk.onclick = () => FA ? openRipasso(subj, a.id) : openRipasso(subj);
+      if (!FA) { el.innerHTML = `<h2 class="rip-h">${escHtml(a.t)}</h2>${a.sub ? `<p class="rip-sub">${escHtml(a.sub)}</p>` : ''}<p class="fa-d">Che cosa vuoi fare?</p>${fasiBtn(subj, a)}`; return showScr('s-rip'); }
       const voce = x => { const k = sezOf(x); return `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${s.color}" onclick="openItem('${x.id}')">
         <span class="rip-play">${seen[x.id] ? '✓' : SEZ.find(z => z[0] === k)[1]}</span><span class="rip-txt"><b>${escHtml(pulito(x.title))}</b>${x.pages ? `<span>${escHtml(x.pages)}</span>` : ''}</span></button>`; };
       const quiz = t => { const b = getBest(subj, t.id, window.QUIZ_BANK[t.id].version);
         return `<button class="rip-item ${b ? 'seen' : ''}" style="--acc:${s.color}" onclick="startQuiz('${t.id}')"><span class="rip-play">${b ? '✓' : '❓'}</span><span class="rip-txt"><b>${escHtml(shortTitle(t.title))}</b><span>Quiz · ${window.QUIZ_BANK[t.id].questions.length} domande${b ? ' · fatto' : ''}</span></span></button>`; };
       let n = 0;
-      el.innerHTML = `<h2 class="rip-h">${escHtml(a.t)}</h2>${a.sub ? `<p class="rip-sub">${escHtml(a.sub)}</p>` : ''}` + SEZ.map(([k, ico, nome]) => {
+      el.innerHTML = `<h2 class="rip-h">${escHtml(a.t)}</h2><p class="rip-sub">${FA[1]} ${FA[2]}: ${FA[3].toLowerCase()}</p>` + SEZ.filter(z => FA[4].includes(z[0])).map(([k, ico, nome]) => {
         const L = a.its.filter(x => sezOf(x) === k).map(voce).concat(k === 'es' ? a.ts.map(quiz) : []);
         if (!L.length) return '';
         if (k === 'stampa') return `<details class="rip-det"><summary>${ico} ${nome} <small>${L.length}</small></summary>${L.join('')}</details>`;
@@ -1265,7 +1284,7 @@ function openRipasso(subj, top) {
   showScr('s-rip');
 }
 // torna da dove si era partiti: scheda della verifica, argomento o materia
-function ripBack() { const y = G.ripY || 0; G.verId ? openVer(G.verId) : openRipasso(G.ripSubj, G.ripTop); scrollTo(0, y); }
+function ripBack() { const y = G.ripY || 0; G.verId ? openVer(G.verId) : openRipasso(G.ripSubj, G.ripTop, G.ripFase); scrollTo(0, y); }
 
 // ═══════════════════════════════════════════════════════
 //  VERIFICHE IN ARRIVO (dati in data/verifiche.js)
@@ -1333,7 +1352,7 @@ function openVer(id) {
   G.verId = id; G.quizAll = false; G.ripSubj = v.subject; G.ripTop = null;
   stopVideo(); setColor(s.subjectColor);
   document.getElementById('ver-body').innerHTML =
-    `<div class="ver-hd"><h2>${s.subjectIcon} ${escHtml(v.title)}</h2><p>${escHtml(v.what)} · ${escHtml(v.when)}${verDays(v)}</p></div>` +
+    `<div class="ver-hd"><h2>${s.subjectIcon} ${escHtml(v.title)}</h2><p>${escHtml(v.what)} · ${escHtml(v.when)}${verDays(v)}</p></div>` + (() => { const id = v.steps.flatMap(z => z.items || [])[0], a = id && topicsOf(v.subject).find(x => x.its.some(y => y.id === id)); return a && FASI.every(z => inFase(a, z[0])) ? `<p class="fa-d">Che cosa vuoi fare?</p>${fasiBtn(v.subject, a)}<p class="fa-d">Oppure segui il piano, giorno per giorno:</p>` : ''; })() +
     v.steps.map(st => `<div class="ver-step"><b>${escHtml(st.k)}</b><span>${escHtml(st.d || '')}</span></div>` +
       (st.items || []).map(rid => { const f = reviewItem(rid); if (!f) return ''; const x = f.it;
         return `<button class="rip-item ${seen[x.id] ? 'seen' : ''}" style="--acc:${s.subjectColor}" onclick="openItem('${x.id}')">

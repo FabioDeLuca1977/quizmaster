@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sintesi</title>
+<style>
+:root{--c:#15803d}*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#fff;color:#1b1b1b;font:18px/1.35 "Segoe UI",Verdana,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+header{display:flex;gap:10px;align-items:center;padding:10px 12px}.b{border:0;background:#eef2f6;border-radius:10px;padding:8px 13px;min-height:46px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+#dove{font-size:17px;color:#444;line-height:1.25;min-width:0}#dove b{color:#1b1b1b;display:block}
+#v{flex:1;position:relative;overflow:hidden;background:#f6f7f9;min-height:0}
+#pi{position:absolute;left:0;top:0;transform-origin:0 0}
+#pi svg.fili{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.cen{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:60px;padding:30px;font-size:84px;font-weight:800;line-height:1.08}.cen small{font-size:38px;font-weight:600;margin-top:18px;line-height:1.2}
+.ra{position:absolute;background:#fff;border:8px solid var(--k);border-radius:44px;overflow:hidden}
+.ra h2{margin:0;background:var(--k);color:#fff;font-size:46px;line-height:1.1;height:104px;display:flex;align-items:center;gap:18px;padding:0 26px}
+.nu{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;color:var(--k);display:flex;align-items:center;justify-content:center;font-weight:800}
+.vo{display:grid;gap:14px;padding:14px}
+.i{border:3px solid #d5dbe3;border-radius:22px;background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:23px;line-height:1.28;transition:opacity .4s}
+.i h3{margin:8px 0 6px;font-size:25px;line-height:1.15;color:var(--k)}.i p{margin:0}.i.on{border-color:var(--k);box-shadow:0 0 0 7px var(--k)}
+.ra.at .i:not(.on){opacity:.45}.ra.at.tu .i{opacity:1}
+.fi{height:180px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:58px;line-height:1.15;flex:none}.fi img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px}.fi svg{height:100%;width:auto;max-width:100%;min-width:0;flex:0 1 auto}.fi.t{font-size:32px;font-weight:700;flex-direction:column;gap:2px}.fi u{color:#b91c1c;text-decoration:none}
+.co{position:absolute;inset:0;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:30px;text-align:center;transition:opacity .5s}.co b{font-size:104px;line-height:1.05;color:var(--k);overflow-wrap:break-word;max-width:100%}.co .fi{height:44%;font-size:190px}.co .fi.t{font-size:90px}.co .nu{background:var(--k);color:#fff;width:150px;height:150px;font-size:100px;position:absolute;left:26px;top:26px}
+.co:not(:has(.fi)){padding-top:150px}
+.ra.ap .co{opacity:0;pointer-events:none}
+footer{padding:10px 12px calc(12px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+.ta{display:flex;gap:5px;margin-bottom:10px}.ta button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:10px;min-height:44px;min-width:0;padding:0;font-weight:700}.ta button[aria-current=true]{background:var(--k);border-color:var(--k);color:#fff}
+.go{border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:14px;padding:10px 12px;min-height:56px;flex:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}.go.no{background:#fff;color:#1b1b1b;border-color:#cbd5e1}.fl{display:flex;gap:8px;justify-content:center}[data-pl][hidden]{display:none}.fl .q{flex:0 0 62px;font-size:24px}
+#di{min-height:1.35em;margin:0 0 10px;text-align:center}
+#fi{position:absolute;inset:0;background:#fffffff2;display:flex;align-items:center;justify-content:center;padding:18px}#fi[hidden]{display:none}#fi div{max-width:460px;width:100%}#fi h2{margin:0 0 8px;font-size:27px}#fi .go{margin-top:12px}
+@media(max-height:520px){header{padding:4px 10px}footer{display:flex;gap:10px;max-width:none;padding:6px 10px}.ta{flex:1;margin:0}.fl{flex:1}#di{display:none}.go{min-height:44px;padding:4px 10px}}
+</style></head><body>
+<header><a class="b" href="../index.html">‹ App</a><span id="dove" role="status"></span></header>
+<div id="v"><div id="pi"></div><div id="fi" hidden></div></div>
+<footer><p id="di"></p><div class="ta" id="ta" aria-label="Le parti"></div><div class="fl"><button class="go no q" data-pr aria-label="Indietro">‹</button><button class="go" data-pl></button><button class="go no q" data-su aria-label="Avanti">›</button></div></footer>
+<audio id="au" preload="metadata"></audio>
+<script src="../data/sintesi.js"></script>
+<script>
+/* mappe in ../data/sintesi.js. Indirizzo: #a=argomento &p=parte. La voce guida la camera: A.t sono i secondi in cui comincia ogni passo */
+const H=new URLSearchParams(location.hash.slice(1)),K=SINTESI[H.get('a')]?H.get('a'):Object.keys(SINTESI)[0],A=SINTESI[K],P=A.p,$=x=>document.getElementById(x),V=$('v'),PI=$('pi'),au=$('au');
+document.title='Sintesi · '+A.nome;document.documentElement.style.setProperty('--c',A.c);
+const COL=['#b91c1c','#1d4ed8','#15803d','#a21caf','#b45309','#0e7490','#6d28d9','#be185d'],LENTO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* passi del giro: tutta la mappa, poi ogni parte e le sue cose, poi di nuovo tutta */
+const G=[{}];P.forEach((p,a)=>{G.push({a});p.i.forEach((_,i)=>G.push({a,i}))});G.push({fine:1});
+const LI=300,GA=70,BO=8;let cam={x:0,y:0,s:1},g=0,box={},largo=0,mo=0,visto=0;
+const fig=f=>!f?'':`<div class="fi${/^<(img|svg)/.test(f)||!/[a-z]/i.test(f.replace(/<[^>]+>/g,''))?'':' t'}">${/^<(img|svg)/.test(f)?f:`<span>${f}</span>`}</div>`;
+/* disegna la mappa; in orizzontale il titolo sta al centro, in verticale in alto */
+function mappa(){const o=V.clientWidth>V.clientHeight;largo=o;PI.innerHTML='<svg class="fili" width="1" height="1"></svg>'+`<div class="cen" id="c">${A.nome}<small>${P.length} parti</small></div>`+P.map((p,a)=>{const n=p.i.length===4?2:3,w=n*LI+(n-1)*14+28+2*BO;return `<section class="ra" id="r${a}" style="--k:${COL[a]};width:${w}px"><h2><span class="nu">${a+1}</span>${p.n}</h2><div class="vo" style="grid-template-columns:repeat(${n},${LI}px)">${p.i.map((x,i)=>`<div class="i" data-i="${a}.${i}">${fig(x[2])}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div><button class="co" data-ra="${a}"><span class="nu">${a+1}</span>${fig((p.i.find(x=>/<(img|svg)/.test(x[2]))||p.i[0])[2])}<b>${p.n}</b></button></section>`}).join('');
+  const R=P.map((_,a)=>$('r'+a)),C=$('c'),dim=R.map(e=>[e.offsetWidth,e.offsetHeight]);
+  const pos=o?{2:[3,5],3:[0,2,7],4:[0,2,8,6],5:[0,2,8,7,6],6:[0,1,2,8,7,6],7:[0,1,2,5,8,7,6],8:[0,1,2,5,8,7,6,3]}[P.length]:null,cw=o?860:900,ch=o?520:360;let cx,cy;box={};
+  if(o){const W=[0,cw,0],Q=[0,ch,0];dim.forEach(([w,h],a)=>{const c=pos[a]%3,r=pos[a]/3|0;W[c]=Math.max(W[c],w);Q[r]=Math.max(Q[r],h)});const X=[0,W[0]+GA,W[0]+W[1]+2*GA],Y=[0,Q[0]+GA,Q[0]+Q[1]+2*GA];
+    dim.forEach(([w],a)=>{const c=pos[a]%3,r=pos[a]/3|0,h=Q[r];box[a]={x:X[c]+(W[c]-w)/2,y:Y[r]+(Q[r]-h)/2,w,h}});cx=X[1]+(W[1]-cw)/2;cy=Y[1]+(Q[1]-ch)/2;box.t={x:0,y:0,w:X[2]+W[2],h:Y[2]+Q[2]}}
+  else{const W=Math.max(...dim.map(d=>d[0]));let y=ch+GA+20;for(let a=0;a<P.length;a+=2){const due=a+1<P.length,h=Math.max(dim[a][1],due?dim[a+1][1]:0);[a,a+1].forEach((b,j)=>{if(P[b])box[b]={x:(due?j*(W+GA):(W+GA)/2)+(W-dim[b][0])/2,y,w:dim[b][0],h}});y+=h+GA}cx=(2*W+GA-cw)/2;cy=0;box.t={x:0,y:0,w:2*W+GA,h:y-GA}}
+  Object.assign(C.style,{left:cx+'px',top:cy+'px',width:cw+'px',height:ch+'px'});R.forEach((e,a)=>{e.style.left=box[a].x+'px';e.style.top=box[a].y+'px';e.style.height=box[a].h+'px'});
+  const mx=cx+cw/2,my=cy+ch/2;PI.firstChild.innerHTML=P.map((_,a)=>{const b=box[a],x=b.x+b.w/2,y=b.y+b.h/2,ox=(b.x+b.w/2-mx)*.2;return `<path d="M${mx} ${my}C${o?x:mx+ox} ${my},${x} ${o?(my+y)/2:y-b.h*.7},${x} ${y}" fill="none" stroke="${COL[a]}" stroke-width="16" stroke-linecap="round"/>`}).join('');
+  $('ta').innerHTML=P.map((p,a)=>`<button data-ra="${a}" style="--k:${COL[a]}" aria-label="Parte ${a+1}: ${p.n}">${a+1}</button>`).join('')}
+const rett=s=>{if(s.a===undefined)return[box.t,14,9];if(s.i===undefined)return[box[s.a],12,1.25];const e=$('r'+s.a).querySelectorAll('.i')[s.i],b=box[s.a];return[{x:b.x+BO+e.offsetLeft,y:b.y+BO+e.offsetTop,w:e.offsetWidth,h:e.offsetHeight},Math.min(34,V.clientWidth*.05),1.75]};
+const meta=s=>{const[r,m,max]=rett(s),W=V.clientWidth,Z=V.clientHeight,k=Math.min((W-2*m)/r.w,(Z-2*m)/r.h,max);return{x:r.x+r.w/2,y:r.y+r.h/2,s:k}};
+const metti=c=>{cam=c;PI.style.transform=`translate(${V.clientWidth/2-c.x*c.s}px,${V.clientHeight/2-c.y*c.s}px) scale(${c.s})`};
+/* la camera vola: se la strada è lunga si allontana un po' a metà, poi si avvicina */
+function vola(b,sub){cancelAnimationFrame(mo);if(sub||LENTO){PI.style.willChange='';return metti(b)}const a={...cam},d=Math.hypot(b.x-a.x,b.y-a.y),mn=Math.min(a.s,b.s),giu=Math.max(0,Math.log(d*mn/(Math.min(V.clientWidth,V.clientHeight)*.9)))*.7,T=Math.min(1700,650+(d*mn)*.6+Math.abs(Math.log(b.s/a.s))*260),t0=performance.now();PI.style.willChange='transform';
+  const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/T)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,s=Math.exp(Math.log(a.s)+(Math.log(b.s)-Math.log(a.s))*e-giu*Math.sin(Math.PI*u));metti({x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,s});if(u<1)mo=requestAnimationFrame(f);else PI.style.willChange=''};mo=requestAnimationFrame(f)}
+const suona=()=>!au.paused&&!au.ended,dura=()=>{if(!A.t)return'';const m=Math.max(1,Math.round(A.t[G.length]/60));return m===1?'1 minuto':m+' minuti'};
+function mostra(n,sub){if(n!==g)$('fi').hidden=true;g=n;const s=G[n];P.forEach((_,a)=>{const e=$('r'+a);e.classList.toggle('ap',a===s.a);e.classList.toggle('at',a===s.a);e.classList.toggle('tu',a===s.a&&s.i===undefined);e.querySelector('.co').tabIndex=a===s.a?-1:0;e.querySelectorAll('.i').forEach((x,i)=>x.classList.toggle('on',a===s.a&&i===s.i))});
+  $('dove').innerHTML=`Sintesi: ${A.nome}<b>${s.a===undefined?'Tutta la mappa':`Parte ${s.a+1} di ${P.length}: ${P[s.a].n}`}</b>`;$('ta').childNodes.forEach((b,a)=>b.setAttribute('aria-current',a===s.a));vola(meta(s),sub);tasti()}
+function tasti(){const s=G[g],b=document.querySelector('[data-pl]');b.hidden=!A.t;b.textContent=suona()?'⏸ Ferma':s.a!==undefined?'▶ Ascolta da qui':visto?'▶ Riguarda la mappa':`▶ Guarda la mappa con la voce (${dura()})`;document.querySelector('[data-pr]').disabled=!g;
+  $('di').textContent=suona()||s.a!==undefined?(s.a===undefined?'':s.i===undefined?'Tocca una casella per vederla da vicino.':'Tocca la casella per tornare alla parte.'):A.t?'Oppure tocca una parte della mappa.':'Tocca una parte della mappa.';if(suona())$('di').textContent=''}
+function vai(n){n=Math.max(0,Math.min(G.length-1,n));const s=suona();mostra(n);if(A.t)au.currentTime=A.t[n]+.02;if(s&&G[n].fine){}}
+function fine(){visto=1;au.pause();mostra(0);const f=$('fi');f.innerHTML=`<div><h2>Hai visto tutta la mappa</h2><p>Copri lo schermo e di’ a voce i nomi delle ${P.length} parti. Poi controlla.</p><button class="go" data-chiudi>Controlla sulla mappa</button><a class="go no" href="${A.studio}">Vai allo studio</a><a class="go no" href="${A.verifica}">Vai alla verifica</a></div>`;f.hidden=false;f.querySelector('button').focus()}
+function giro(){if(!suona())return;const t=au.currentTime;let n=g;while(n+1<G.length&&t>=A.t[n+1])n++;while(n>0&&t<A.t[n]-.05)n--;if(n!==g)mostra(n)}
+setInterval(giro,60);au.onended=fine;au.onplay=au.onpause=tasti;au.onerror=()=>{$('di').textContent='La voce adesso non parte. Puoi girare la mappa con le frecce.'};
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-i]');if(!b)return;const d=b.dataset,s=G[g];
+  if('pl'in d){if(suona())au.pause();else{$('fi').hidden=true;if(G[g].fine){g=0;au.currentTime=0}au.play().catch(()=>au.onerror())}}
+  else if('pr'in d)vai(g-1);else if('su'in d)G[g+1]&&!G[g+1].fine?vai(g+1):fine();
+  else if('chiudi'in d){$('fi').hidden=true;tasti()}
+  else if('ra'in d){const n=G.findIndex(x=>x.a===+d.ra);s.a===+d.ra&&s.i===undefined&&b.parentNode.id==='ta'?vai(0):vai(n)}
+  else if('i'in d){const[a,i]=d.i.split('.').map(Number);if(s.a!==a)return;vai(G.findIndex(x=>x.a===a&&x.i===(s.i===i?undefined:i)))}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&g+2<G.length)vai(g+1);if(e.key==='ArrowLeft')vai(g-1);if(e.key==='Escape')vai(0)});
+let ri=0;new ResizeObserver(()=>{clearTimeout(ri);ri=setTimeout(()=>{if((V.clientWidth>V.clientHeight)!==largo)mappa();mostra(g,1)},80)}).observe(V);
+if(A.t)au.src='../audio/sintesi/'+K+'.mp3?v='+(A.v||1);mappa();const via=H.get('p');mostra(via!==null&&P[+via]?G.findIndex(x=>x.a===+via):0,1);if(g&&A.t)au.addEventListener('loadedmetadata',()=>{au.currentTime=A.t[g]+.02},{once:true});
+addEventListener('load',()=>mostra(g,1));
+</script></body></html>

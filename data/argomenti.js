@@ -33,7 +33,7 @@ window.ARGOMENTI = {
       topics: ["Geometria · cap. G2 Triangoli", "Geometria · compito di mercoledì 16 dicembre", "Geometria · le dimostrazioni"], tests: ["geometria-simulazione"] },
     { id: "criteri", t: "I criteri di congruenza", sub: "Geometria", topics: ["Geometria euclidea · criteri di congruenza"], items: ["pdf-2"], tests: ["bma-1", "criteri-1", "criteri-2", "criteri-3"] },
     { id: "assiomi", t: "Gli assiomi", sub: "Geometria, cap. G1", topics: ["Geometria euclidea · cap. G1"], items: ["html-1", "pdf-1"], tests: ["assiomi-completa-1", "assiomi-completa-2", "assiomi-g1", "assiomi-g1-enunciati"] },
-    { id: "espressioni", t: "Espressioni", sub: "Segni, frazioni, potenze: esercizi da scrivere", topics: ["Espressioni · da scrivere"] },
+    { id: "espressioni", t: "Espressioni", sub: "Segni, frazioni, potenze: esercizi da scrivere", topics: ["Espressioni · da scrivere"], items: ["bas-1", "mat-6", "mat-9", "mat-10"] },
     { id: "gradi", fatto: true, t: "Gradi, primi e secondi", sub: "Misura degli angoli", topics: ["Misura degli angoli", "Geometria · gradi, primi e secondi"], tests: ["gradi-1", "gradi-2", "gradi-3"] },
     { id: "razionali", fatto: true, t: "Frazioni e numeri razionali", sub: "Cap. 2", topics: ["Numeri razionali · cap. 2"], tests: ["razionali-cap2", "razionali-cap2-calcoli", "razionali-cap2-decimali", "razionali-cap2-giochi"] },
     { id: "basi", fatto: true, t: "Le basi: segni, MCD e mcm", sub: "Dalle medie", topics: ["Inizia da qui", "Basi delle medie"], tests: ["diagnosi-basi", "segni-1", "segni-2", "segni-3", "mcm-1", "mcm-2", "mcm-3"] }
@@ -48,7 +48,7 @@ window.ARGOMENTI = {
   "inglese": [
     { id: "myday", t: "My day", sub: "Vocaboli, ore, present simple", fino: "2027-01-31",
       topics: ["My day: vocaboli, ore, present simple (schede di dicembre)", "Daily routine · scheda del prof (1 dicembre)", "Word list p. 146 (per il 4 dicembre)"], tests: ["en-present-simple", "en-avverbi"] },
-    { id: "schede", t: "Esercizi sulle schede", sub: "Dalle schede dell’insegnante: 12 parti", topics: ["Esercizi sulle schede dell’insegnante"] },
+    { id: "schede", t: "Esercizi sulle schede", sub: "Dalle schede dell’insegnante: 12 parti", topics: ["Esercizi sulle schede dell’insegnante"], items: ["en-gt-1", "en-l1", "en-l2", "en-l3", "en-l4"] },
     { id: "regole", fatto: true, t: "Le regole di base", sub: "To be, have got, plurali, possessivi", topics: ["Grammar test · venerdì 27 novembre", "Da stampare", "Ripasso generale di grammatica"], tests: ["en-be-have", "en-plurali", "en-possessivi", "en-continuous", "en-verifica"] },
     { id: "mappe", t: "Passato, futuro e altri tempi", sub: "Dalle mappe, pp. 108-118", topics: ["Dalle mappe per ripassare (pp. 108-118)"], tests: ["en-quantita", "en-passato", "en-futuro", "en-confronti", "en-modali", "en-perfect", "en-passivo"] },
     { id: "reading", t: "Leggere e capire un testo", sub: "Reading", tests: ["en-read-1", "en-read-2", "en-read-3"] }
