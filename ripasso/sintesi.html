@@ -17,7 +17,7 @@ header{display:flex;gap:10px;align-items:center;padding:10px 12px}.b{border:0;ba
 .i{border:3px solid #d5dbe3;border-radius:22px;background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:23px;line-height:1.28;transition:opacity .4s}
 .i h3{margin:8px 0 6px;font-size:25px;line-height:1.15;color:var(--k)}.i p{margin:0}.i.on{border-color:var(--k);box-shadow:0 0 0 7px var(--k)}
 .ra.at .i:not(.on){opacity:.45}.ra.at.tu .i{opacity:1}
-.fi{height:180px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:58px;line-height:1.15;flex:none}.fi img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px}.fi svg{height:100%;width:auto;max-width:100%;min-width:0;flex:0 1 auto}.fi.t{font-size:32px;font-weight:700;flex-direction:column;gap:2px}.fi u{color:#b91c1c;text-decoration:none}
+.fi{height:180px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:58px;line-height:1.15;flex:none}.fi img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px}.fi svg{height:100%;width:auto;max-width:100%;min-width:0;flex:0 1 auto}.fi.t{font-size:32px;font-weight:700;flex-direction:column;gap:2px}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1}.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .18em}.fi u{color:#b91c1c;text-decoration:none}
 .co{position:absolute;inset:0;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:30px;text-align:center;transition:opacity .5s}.co b{font-size:104px;line-height:1.05;color:var(--k);overflow-wrap:break-word;max-width:100%}.co .fi{height:44%;font-size:190px}.co .fi.t{font-size:90px}.co .nu{background:var(--k);color:#fff;width:150px;height:150px;font-size:100px;position:absolute;left:26px;top:26px}
 .co:not(:has(.fi)){padding-top:150px}
 .ra.ap .co{opacity:0;pointer-events:none}
@@ -32,7 +32,7 @@ footer{padding:10px 12px calc(12px + env(safe-area-inset-bottom));max-width:760p
 <div id="v"><div id="pi"></div><div id="fi" hidden></div></div>
 <footer><p id="di"></p><div class="ta" id="ta" aria-label="Le parti"></div><div class="fl"><button class="go no q" data-pr aria-label="Indietro">‹</button><button class="go" data-pl></button><button class="go no q" data-su aria-label="Avanti">›</button></div></footer>
 <audio id="au" preload="metadata"></audio>
-<script src="../data/sintesi.js"></script>
+<script src="../data/sintesi.js?v=2"></script>
 <script>
 /* mappe in ../data/sintesi.js. Indirizzo: #a=argomento &p=parte. La voce guida la camera: A.t sono i secondi in cui comincia ogni passo */
 const H=new URLSearchParams(location.hash.slice(1)),K=SINTESI[H.get('a')]?H.get('a'):Object.keys(SINTESI)[0],A=SINTESI[K],P=A.p,$=x=>document.getElementById(x),V=$('v'),PI=$('pi'),au=$('au');
@@ -41,7 +41,7 @@ const COL=['#b91c1c','#1d4ed8','#15803d','#a21caf','#b45309','#0e7490','#6d28d9'
 /* passi del giro: tutta la mappa, poi ogni parte e le sue cose, poi di nuovo tutta */
 const G=[{}];P.forEach((p,a)=>{G.push({a});p.i.forEach((_,i)=>G.push({a,i}))});G.push({fine:1});
 const LI=300,GA=70,BO=8;let cam={x:0,y:0,s:1},g=0,box={},largo=0,mo=0,visto=0;
-const fig=f=>!f?'':`<div class="fi${/^<(img|svg)/.test(f)||!/[a-z]/i.test(f.replace(/<[^>]+>/g,''))?'':' t'}">${/^<(img|svg)/.test(f)?f:`<span>${f}</span>`}</div>`;
+const fig=f=>!f?'':`<div class="fi${/^<(img|svg)/.test(f)||!/data-t|[a-z]/i.test(f.replace(/<(?!span data-t)[^>]+>/g,''))?'':' t'}">${/^<(img|svg)/.test(f)?f:`<span>${f}</span>`}</div>`;
 /* disegna la mappa; in orizzontale il titolo sta al centro, in verticale in alto */
 function mappa(){const o=V.clientWidth>V.clientHeight;largo=o;PI.innerHTML='<svg class="fili" width="1" height="1"></svg>'+`<div class="cen" id="c">${A.nome}<small>${P.length} parti</small></div>`+P.map((p,a)=>{const n=p.i.length===4?2:3,w=n*LI+(n-1)*14+28+2*BO;return `<section class="ra" id="r${a}" style="--k:${COL[a]};width:${w}px"><h2><span class="nu">${a+1}</span>${p.n}</h2><div class="vo" style="grid-template-columns:repeat(${n},${LI}px)">${p.i.map((x,i)=>`<div class="i" data-i="${a}.${i}">${fig(x[2])}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div><button class="co" data-ra="${a}"><span class="nu">${a+1}</span>${fig((p.i.find(x=>/<(img|svg)/.test(x[2]))||p.i[0])[2])}<b>${p.n}</b></button></section>`}).join('');
   const R=P.map((_,a)=>$('r'+a)),C=$('c'),dim=R.map(e=>[e.offsetWidth,e.offsetHeight]);
@@ -64,7 +64,7 @@ function mostra(n,sub){if(n!==g)$('fi').hidden=true;g=n;const s=G[n];P.forEach((
 function tasti(){const s=G[g],b=document.querySelector('[data-pl]');b.hidden=!A.t;b.textContent=suona()?'⏸ Ferma':s.a!==undefined?'▶ Ascolta da qui':visto?'▶ Riguarda la mappa':`▶ Guarda la mappa con la voce (${dura()})`;document.querySelector('[data-pr]').disabled=!g;
   $('di').textContent=suona()||s.a!==undefined?(s.a===undefined?'':s.i===undefined?'Tocca una casella per vederla da vicino.':'Tocca la casella per tornare alla parte.'):A.t?'Oppure tocca una parte della mappa.':'Tocca una parte della mappa.';if(suona())$('di').textContent=''}
 function vai(n){n=Math.max(0,Math.min(G.length-1,n));const s=suona();mostra(n);if(A.t)au.currentTime=A.t[n]+.02;if(s&&G[n].fine){}}
-function fine(){visto=1;au.pause();mostra(0);const f=$('fi');f.innerHTML=`<div><h2>Hai visto tutta la mappa</h2><p>Copri lo schermo e di’ a voce i nomi delle ${P.length} parti. Poi controlla.</p><button class="go" data-chiudi>Controlla sulla mappa</button><a class="go no" href="${A.studio}">Vai allo studio</a><a class="go no" href="${A.verifica}">Vai alla verifica</a></div>`;f.hidden=false;f.querySelector('button').focus()}
+function fine(){visto=1;au.pause();mostra(0);const f=$('fi');f.innerHTML=`<div><h2>Hai visto tutta la mappa</h2><p>Copri lo schermo e di’ a voce i nomi delle ${P.length} parti. Poi controlla.</p><button class="go" data-chiudi>Controlla sulla mappa</button>${A.studio?`<a class="go no" href="${A.studio}">Vai allo studio</a>`:''}<a class="go no" href="${A.verifica}">Vai alla verifica</a></div>`;f.hidden=false;f.querySelector('button').focus()}
 function giro(){if(!suona())return;const t=au.currentTime;let n=g;while(n+1<G.length&&t>=A.t[n+1])n++;while(n>0&&t<A.t[n]-.05)n--;if(n!==g)mostra(n)}
 setInterval(giro,60);au.onended=fine;au.onplay=au.onpause=tasti;au.onerror=()=>{$('di').textContent='La voce adesso non parte. Puoi girare la mappa con le frecce.'};
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-i]');if(!b)return;const d=b.dataset,s=G[g];

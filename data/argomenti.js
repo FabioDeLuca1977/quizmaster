@@ -51,7 +51,7 @@ window.ARGOMENTI = {
     { id: "schede", t: "Esercizi sulle schede", sub: "Dalle schede dell’insegnante: 12 parti", topics: ["Esercizi sulle schede dell’insegnante"], items: ["en-gt-1", "en-l1", "en-l2", "en-l3", "en-l4"] },
     { id: "regole", fatto: true, t: "Le regole di base", sub: "To be, have got, plurali, possessivi", topics: ["Grammar test · venerdì 27 novembre", "Da stampare", "Ripasso generale di grammatica"], tests: ["en-be-have", "en-plurali", "en-possessivi", "en-continuous", "en-verifica"] },
     { id: "mappe", t: "Passato, futuro e altri tempi", sub: "Dalle mappe, pp. 108-118", topics: ["Dalle mappe per ripassare (pp. 108-118)"], tests: ["en-quantita", "en-passato", "en-futuro", "en-confronti", "en-modali", "en-perfect", "en-passivo"] },
-    { id: "reading", t: "Leggere e capire un testo", sub: "Reading", tests: ["en-read-1", "en-read-2", "en-read-3"] }
+    { id: "reading", t: "Leggere e capire un testo", sub: "Reading", topics: ["Leggere e capire un testo"], tests: ["en-read-1", "en-read-2", "en-read-3"] }
   ],
   "informatica": [
     { id: "binario", fatto: true, t: "I numeri binari", sub: "Conversioni", topics: ["Numeri binari · conversioni"] },

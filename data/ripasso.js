@@ -334,6 +334,7 @@ window.REVIEW = [
       { "id": "crit-test", "sez": "es", "topic": "Geometria euclidea · criteri di congruenza", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria&p=3", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "map-ass-test", "sez": "mappa", "topic": "Geometria euclidea · cap. G1", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=triangoli&p=4", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       { "id": "ass-test", "sez": "es", "topic": "Geometria euclidea · cap. G1", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria&p=4", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
+      { "id": "map-espr", "sez": "mappa", "topic": "Espressioni · da scrivere", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=espressioni", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       { "id": "espr-scrivi", "sez": "es", "topic": "Espressioni · da scrivere", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=espressioni", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
       { "id": "geo-schema5", "topic": "Geometria · cap. G2 Triangoli", "title": "🌳 I triangoli in 5 passi: lo schema che cresce", "html": "ripasso/geometria-schema-5-passi.html", "pages": "4 giorni da circa 15 minuti, pp. G52-G59: impari il metodo con un argomento che sai già" },
       { "id": "geo-schema5-pdf", "topic": "Geometria · cap. G2 Triangoli", "title": "🖨️ I triangoli in 5 passi, da stampare (6 pagine)", "pdf": "stampa/geometria-schema-5-passi.pdf", "pdfPages": 6, "pages": "Il metodo in una pagina, i triangoli passo per passo, uno schema vuoto da fotocopiare" },
@@ -853,6 +854,8 @@ window.REVIEW = [
         "pages": "to be + -ing, love + -ing, Don't…!",
         "test": "en-continuous"
       },
+      { "id": "map-en-mappe", "sez": "mappa", "topic": "Dalle mappe per ripassare (pp. 108-118)", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=mappe", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
+      { "id": "map-en-read", "sez": "mappa", "topic": "Leggere e capire un testo", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=reading", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       {
         "id": "en-l5",
         "topic": "Dalle mappe per ripassare (pp. 108-118)",

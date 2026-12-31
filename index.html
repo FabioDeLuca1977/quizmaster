@@ -22,11 +22,11 @@
      ═══════════════════════════════════════════════════════ -->
 <script src="data/config.js"></script>
 <script src="data/registry.js"></script>
-<script src="data/ripasso.js?v=31"></script>
-<script src="data/verifiche.js?v=31"></script>
-<script src="data/argomenti.js?v=31"></script>
-<script src="data/tabella.js?v=31"></script>
-<script src="data/studia.js?v=31"></script>
+<script src="data/ripasso.js?v=32"></script>
+<script src="data/verifiche.js?v=32"></script>
+<script src="data/argomenti.js?v=32"></script>
+<script src="data/tabella.js?v=32"></script>
+<script src="data/studia.js?v=32"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -1341,6 +1341,10 @@ function buildVerHome() {
   if (G_.length) o += '<a class="og-t" href="ripasso/tabella-di-lavoro.html#tutti">Tutti i giorni della tabella</a>';
   el.innerHTML = o;
 }
+// dalle mappe si arriva dritti a una scelta: #vai=materia,argomento,studio
+addEventListener('DOMContentLoaded', () => { const v = location.hash.match(/^#vai=([^,]+),([^,]+),(\w+)$/); if (!v) return; const [m, a, f] = v.slice(1).map(decodeURIComponent);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (localStorage.getItem(LS_USER) && window.ARGOMENTI?.[m]?.some(x => x.id === a)) openRipasso(m, a, f); });
 if (location.hash === '#fatto') { G.fatto = true; history.replaceState(null, '', location.pathname + location.search); }
 // tornando sulla home (o il giorno dopo) le attività si aggiornano
 const rifaiHome = () => { if (document.querySelector('#s-home.on')) buildVerHome(); };
