@@ -856,6 +856,7 @@ window.REVIEW = [
         "test": "en-continuous"
       },
       { "id": "map-en-mappe", "sez": "mappa", "topic": "Dalle mappe per ripassare (pp. 108-118)", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=mappe", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
+      { "id": "en-lettura", "sez": "leggi", "topic": "Leggere e capire un testo", "title": "📖 Impara a leggere un testo", "html": "ripasso/inglese-lettura.html", "pages": "Una lettura guidata, poi le parole dei tre testi. Una parte alla volta" },
       { "id": "map-en-read", "sez": "mappa", "topic": "Leggere e capire un testo", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=reading", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       {
         "id": "en-l5",

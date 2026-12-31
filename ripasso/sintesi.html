@@ -32,7 +32,7 @@ footer{padding:10px 12px calc(12px + env(safe-area-inset-bottom));max-width:760p
 <div id="v"><div id="pi"></div><div id="fi" hidden></div></div>
 <footer><p id="di"></p><div class="ta" id="ta" aria-label="Le parti"></div><div class="fl"><button class="go no q" data-pr aria-label="Indietro">‹</button><button class="go" data-pl></button><button class="go no q" data-su aria-label="Avanti">›</button></div></footer>
 <audio id="au" preload="metadata"></audio>
-<script src="../data/sintesi.js?v=3"></script>
+<script src="../data/sintesi.js?v=4"></script>
 <script>
 /* mappe in ../data/sintesi.js. Indirizzo: #a=argomento &p=parte. La voce guida la camera: A.t sono i secondi in cui comincia ogni passo */
 const H=new URLSearchParams(location.hash.slice(1)),K=SINTESI[H.get('a')]?H.get('a'):Object.keys(SINTESI)[0],A=SINTESI[K],P=A.p,$=x=>document.getElementById(x),V=$('v'),PI=$('pi'),au=$('au');

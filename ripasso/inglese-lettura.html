@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impara a leggere un testo</title>
+<style>
+:root{--c:#0369a1}*{box-sizing:border-box}body{margin:0;background:#fff;color:#1b1b1b;font:20px/1.5 "Segoe UI",Verdana,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}h1{font-size:27px;line-height:1.2;margin:14px 0 8px}h2{font-size:24px;line-height:1.3;margin:12px 0 8px}p{margin:10px 0}
+button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{display:flex;gap:10px;align-items:center}.b{border:0;background:#eef2f6;border-radius:10px;padding:8px 13px;min-height:46px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.dove{font-size:17px;color:#444;line-height:1.3}.dove b{display:block;color:#1b1b1b}
+.ba{height:8px;background:#e5e7eb;border-radius:4px;margin:12px 0}.ba i{display:block;height:100%;background:var(--c);border-radius:4px}
+.go{display:block;width:100%;border:2px solid var(--c);background:var(--c);color:#fff;font-weight:700;border-radius:14px;padding:12px;margin-top:14px;min-height:58px;text-align:center;text-decoration:none}.go.no{background:#fff;color:#1b1b1b;border-color:#cbd5e1}.go:disabled{background:#e5e7eb;border-color:#e5e7eb;color:#555;cursor:default}
+.r{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:11px 14px;margin:8px 0;min-height:54px}.r.si{border-color:#15803d;background:#e8f7ec;font-weight:700}.r.no{color:#555;border-style:dashed}
+.te{border:2px solid var(--c);border-radius:14px;padding:12px 16px;font-size:22px;line-height:1.65}.te b.t{display:block;color:var(--c)}
+.f{display:block;width:100%;text-align:left;border:0;border-bottom:2px dotted #b8c2cc;background:none;padding:8px 6px;line-height:1.4;min-height:46px}.f.si{background:#ffe680;border-radius:8px;font-weight:600}.f.no{color:#777}
+.g{border:0;background:none;padding:0 1px;margin:0;font:inherit;border-bottom:3px solid #7dd3fc}
+.nw{white-space:nowrap}.st{position:sticky;top:6px}.gi{background:#fff6cc;border-radius:12px;padding:10px 14px}.do{font-size:23px;font-weight:700;line-height:1.35;margin:10px 0}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;border-top:1px solid #dbe2ea;padding:12px 0}.pa b{font-size:23px;color:var(--c)}.pa .x{border:2px dashed #94a3b8;background:#f8fafc;border-radius:10px;min-height:50px;color:#444}.pa .x.v{border-style:solid;border-color:#cbd5e1;background:#fff;color:#1b1b1b;font-weight:700}
+</style></head><body><main id="m"></main>
+<script>
+/* Studio di «Leggere e capire un testo». Il metodo, il testo di prova e le liste di parole sono nostri (31/12): dalla prof non c'è una scheda sulla lettura.
+   Le risposte dei tre testi dell'app non compaiono qui. Nessun punteggio; si riprende da dove si era arrivati */
+const TIT='Anna’s Saturday',T=['Anna is fourteen and she lives in Turin.','On Saturdays she gets up at nine o’clock.','She has breakfast with her brother.','In the morning she goes to the market with her dad.','They usually buy fruit.','In the afternoon Anna plays tennis with her friend Sara.','She doesn’t play when it rains.','In the evening she often watches a film.'],
+ G={'gets up':'si alza','market':'mercato','buy':'comprano','rains':'piove','often':'spesso','usually':'di solito'};
+const parole=(L)=>[{k:'par',L:L.slice(0,4)},{k:'copri',L:L.slice(0,4)},{k:'par',L:L.slice(4)},{k:'copri',L:L.slice(4)}];
+const P=[
+{n:'Come si legge un testo',q:'circa 10 minuti',s:[
+ {h:'<h2>Prima guarda il titolo</h2><div class="te"><b class="t">'+TIT+'</b></div><p><b>Saturday</b> vuol dire sabato. Di che cosa parlerà il testo, secondo te? Dillo a voce.</p>',b:'L’ho detto'},
+ {h:'<h2>Leggi tutto, senza fermarti</h2><p>Non serve capire ogni parola. Se una parola è sottolineata, toccala: vedi che cosa vuol dire.</p>',t:1,b:'Ho letto tutto'},
+ {k:'scegli',h:'<h2>Di che cosa parla?</h2><p>Scegli l’idea principale.</p>',o:['Che cosa fa Anna il sabato','La scuola di Anna','La casa di Anna'],g:0,a:'Riguarda il titolo: parla di un giorno.',si:'Il titolo e tutte le frasi parlano del suo sabato.'},
+ {h:'<h2>La parola che comincia la domanda</h2><p>Ti dice che cosa devi cercare.</p>'+[['Who','una persona'],['What','una cosa'],['Where','un posto'],['When, What time','un giorno, un’ora'],['Why','un motivo'],['How','un modo'],['How often','quante volte']].map(([a,b])=>`<div class="pa"><b>${a}</b><span>cerca <strong>${b}</strong></span></div>`).join(''),b:'Avanti'},
+ {k:'frase',d:'What time does Anna get up?',g:1,a:'What time chiede un’ora. In quale frase c’è un’ora?',si:'Qui c’è l’ora: at nine o’clock.'},
+ {k:'frase',d:'Who does Anna play tennis with?',g:5,a:'Who chiede una persona. Cerca la parola tennis.',si:'La persona è la sua amica Sara.'},
+ {k:'frase',d:'Where does Anna go with her dad?',g:3,a:'Where chiede un posto. Cerca la parola dad.',si:'Il posto è the market, il mercato.'},
+ {h:'<h2>Vero, falso o non lo dice?</h2><p><b>True</b>: il testo dice la stessa cosa.</p><p><b>False</b>: il testo dice una cosa diversa.</p><p><b>The text doesn’t say</b>: il testo non ne parla. Anche se ti sembra probabile.</p><p class="gi">Prima cerchi la frase, poi rispondi.</p>',b:'Provo'},
+ {k:'tf',d:'Anna has breakfast with her brother.',g:0,f:2,a:'Cerca breakfast nel testo e confronta.',si:'Il testo dice la stessa cosa.'},
+ {k:'tf',d:'Anna plays tennis in the evening.',g:1,f:5,a:'Cerca tennis. In quale momento della giornata gioca?',si:'Il testo dice in the afternoon: è una cosa diversa.'},
+ {k:'tf',d:'Anna’s brother plays tennis.',g:2,a:'Che cosa dice il testo del fratello? Cerca brother.',si:'Del fratello il testo dice solo che fa colazione con Anna. Del tennis non parla.'},
+ {h:'<h2>Dillo a voce, senza guardare</h2><p>1. Qual è la prima cosa che guardi in un testo?</p><p>2. Se la domanda comincia con <b>Who</b>, che cosa cerchi?</p><p>3. Quando scegli <b>The text doesn’t say</b>?</p>',b:'Le ho dette. Controllo'},
+ {h:'<h2>Controlla</h2><p>1. Il <b>titolo</b>.</p><p>2. Una <b>persona</b>.</p><p>3. Quando il testo <b>non ne parla</b>.</p><p class="gi">Funziona con tutti i testi: <b>titolo, leggi tutto, cerca la frase, controlla</b>.</p>',b:'Ho finito'}]},
+{n:'Le parole del testo 1: Superstitions in the UK',q:'circa 5 minuti',s:parole([['a belief','una credenza'],['luck','fortuna'],['a ladder','una scala'],['to break','rompere'],['unlucky','sfortunato'],['wood','legno'],['a horseshoe','un ferro di cavallo'],['to lose','perdere']])},
+{n:'Le parole del testo 2: Emma’s family',q:'circa 5 minuti',s:parole([['parents','genitori'],['twins','gemelli'],['glasses','occhiali'],['curly hair','capelli ricci'],['quiet','tranquillo, silenzioso'],['friendly','socievole'],['a kitchen','una cucina'],['favourite','preferito']])},
+{n:'Le parole del testo 3: Tom’s week',q:'circa 5 minuti',s:parole([['a town','una cittadina'],['a subject','una materia di scuola'],['homework','compiti'],['twice','due volte'],['half past three','le tre e mezza'],['never','mai'],['grandparents','nonni'],['the country','la campagna']])}];
+const M=document.getElementById('m'),KEY='quizmaster:lettura';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}if(!S.f||typeof S.f!='object')S.f={};let a=-1,i=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},VER='../index.html#vai=inglese,reading,verifica';
+const testo=x=>Object.keys(G).reduce((s,k)=>s.replace(new RegExp(k+'(\\.?)'),(_,z)=>`<span class="nw"><button class="g" data-g="${k}">${k}</button>${z}</span>`),x);
+const testa=()=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${P[a].n}<b>Passo ${i+1} di ${P[a].s.length}</b></span></div><div class="ba" aria-hidden="true"><i style="width:${(i+1)/P[a].s.length*100}%"></i></div>`;
+const metti=h=>{M.innerHTML=h;scrollTo(0,0)},avanti=t=>`<button class="go" data-ok>${t}</button>`;
+function menu(){a=-1;const r=S.r&&P[S.r[0]]?.s[S.r[1]]&&S.r[1]>0?S.r:null,n=P.findIndex((_,k)=>!S.f[k]);
+  metti(`<div class="top"><a class="b" href="../index.html#vai=inglese,reading,studio">‹ App</a></div><h1>Impara a leggere un testo in inglese</h1><p class="dove">👉 Il metodo e il testo di prova sono nostri.</p>`+
+  (r?`<h2>Sei a metà</h2><p>${P[r[0]].n}</p><button class="go" data-riprendi>Riprendi</button>`:n>=0?`<h2>${n?'La prossima parte':'Comincia da qui'}</h2><p>${P[n].n}. ${P[n].q[0].toUpperCase()+P[n].q.slice(1)}.</p><button class="go" data-p="${n}">Comincia</button>`:`<h2>Hai fatto tutte le parti</h2><p>Adesso prova con i tre testi.</p><a class="go" href="${VER}">Vai alla verifica</a>`)+
+  `<h2>Tutte le parti</h2>${P.map((p,k)=>`<button class="r" data-p="${k}"><span>${k+1}. ${p.n}</span><span>${S.f[k]?'fatta':'›'}</span></button>`).join('')}`)}
+function passo(){const p=P[a],s=p.s[i];if(!s)return fine();S.r=[a,i];save();let h=testa();
+  if(!s.k)h+=s.h+(s.t?`<p id="gl" class="gi st" role="status">Tocca una parola sottolineata.</p><div class="te" lang="en"><b class="t">${TIT}</b>${T.map(testo).join(' ')}</div>`:'')+avanti(s.b);
+  if(s.k==='scegli')h+=s.h+s.o.map((o,k)=>`<button class="r" data-s="${k}">${o}</button>`).join('')+'<div id="es" role="status"></div>';
+  if(s.k==='frase')h+=`<h2>Trova la frase che risponde</h2><p class="do" lang="en">${s.d}</p><p>Tocca la frase giusta nel testo.</p><div class="te" lang="en"><b class="t">${TIT}</b>${T.map((x,k)=>`<button class="f" data-s="${k}">${x}</button>`).join('')}</div><div id="es" role="status"></div>`;
+  if(s.k==='tf')h+=`<h2>Vero, falso o non lo dice?</h2><p class="do" lang="en">${s.d}</p><div class="te" lang="en"><b class="t">${TIT}</b>${T.map((x,k)=>`<span class="f" data-f="${k}">${x}</span>`).join('')}</div>${['True','False','The text doesn’t say'].map((o,k)=>`<button class="r" data-s="${k}">${o}</button>`).join('')}<div id="es" role="status"></div>`;
+  if(s.k==='par')h+=`<h2>Leggi queste 4 parole</h2><p>Dille a voce, prima in inglese e poi in italiano.</p>${s.L.map(([e,t])=>`<div class="pa"><b lang="en">${e}</b><span>${t}</span></div>`).join('')}`+avanti('Avanti: copro l’italiano');
+  if(s.k==='copri')h+=`<h2>Che cosa vuol dire?</h2><p>Dillo a voce, poi tocca per controllare.</p>${s.L.map(([e,t])=>`<div class="pa"><b lang="en">${e}</b><button class="x" data-x="${t}">tocca</button></div>`).join('')}`+avanti('Avanti');
+  metti(h)}
+function fine(){S.f[a]=1;delete S.r;save();const n=P[a+1]&&!S.f[a+1]?a+1:-1,q=a;
+  metti(`<div class="top"><button class="b" data-menu>‹ Tutte le parti</button></div><h1>Questa parte è fatta</h1>${q?`<p>Adesso leggi il testo ${q} e rispondi alle domande. Lo trovi in Verifica.</p><a class="go" href="${VER}">Vai alla verifica</a>`:''}${n>0?`<button class="go${q?' no':''}" data-p="${n}">Parte dopo: ${P[n].n}</button>`:''}<button class="go no" data-menu>Basta per oggi</button>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=a>=0&&P[a].s[i];
+  if('menu'in d)menu();else if('p'in d){a=+d.p;i=0;passo()}else if('riprendi'in d){[a,i]=S.r;passo()}else if('ok'in d){i++;passo()}
+  else if('g'in d)document.getElementById('gl').innerHTML=`<b lang="en">${d.g}</b> vuol dire <b>${G[d.g]}</b>`;
+  else if('x'in d){b.textContent=d.x;b.classList.add('v')}
+  else if('s'in d){const E=document.getElementById('es');if(+d.s!==s.g){b.classList.add('no');E.innerHTML=`<p class="gi">Non è questa. ${s.a}</p>`}
+    else{b.classList.add('si');M.querySelectorAll('[data-s]').forEach(x=>x.disabled=true);if(s.f!==undefined)M.querySelector(`[data-f="${s.f}"]`).classList.add('si');E.innerHTML=`<p class="gi"><b>Sì.</b> ${s.si}</p>`+avanti('Avanti')}E.scrollIntoView({block:'nearest'})}});
+menu();
+</script></body></html>
