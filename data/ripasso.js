@@ -327,6 +327,11 @@ window.REVIEW = [
     "icon": "📐",
     "color": "#7c3aed",
     "items": [
+      { "id": "map-g3", "sez": "mappa", "topic": "Geometria · cap. G3 Rette perpendicolari e parallele", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=g3", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
+      { "id": "g3-spiega", "sez": "leggi", "topic": "Geometria · cap. G3 Rette perpendicolari e parallele", "title": "📖 Leggi la spiegazione", "html": "ripasso/studia.html#a=g3&sp=1", "pages": "Comincia da qui: libro pp. G97-G113, 5 parti brevi con i disegni" },
+      { "id": "g3-studia", "sez": "leggi", "topic": "Geometria · cap. G3 Rette perpendicolari e parallele", "title": "🧠 Studia: leggi, copri e dillo, controlla", "html": "ripasso/studia.html#a=g3", "pages": "5 parti con i disegni. Le domande tornano nei giorni dopo" },
+      { "id": "g3-test", "sez": "es", "topic": "Geometria · cap. G3 Rette perpendicolari e parallele", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=g3", "pages": "Disegni e parole, frasi da completare, frasi da unire, risposte da scegliere. Dopo aver studiato" },
+      { "id": "g3-scrivi", "sez": "es", "topic": "Geometria · cap. G3 Rette perpendicolari e parallele", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=g3", "pages": "Angoli, poligoni, triangoli rettangoli e due dimostrazioni guidate. Un passaggio alla volta" },
       { "id": "map-geo-scrivi", "sez": "mappa", "topic": "Geometria · cap. G2 Triangoli", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=triangoli", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
       { "id": "geo-scrivi", "sez": "es", "topic": "Geometria · cap. G2 Triangoli", "title": "✍️ Esercizi da scrivere", "html": "ripasso/scrivi.html#a=geometria", "pages": "Scrivi nelle caselle, un passaggio alla volta. Con il foglio a quadretti per i calcoli" },
       { "id": "geo-test", "sez": "es", "topic": "Geometria · cap. G2 Triangoli", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=geometria", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },

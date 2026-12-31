@@ -29,6 +29,7 @@ window.ARGOMENTI = {
     { id: "matbase", fatto: true, t: "La matematica per cominciare", sub: "Unità 0", topics: ["Unità 0 · La matematica per cominciare"], tests: ["matematica-per-cominciare"] }
   ],
   "matematica": [
+    { id: "g3", t: "Rette perpendicolari e parallele", sub: "Geometria, cap. G3", fino: "2027-01-07", topics: ["Geometria · cap. G3 Rette perpendicolari e parallele"] },
     { id: "triangoli", t: "I triangoli", sub: "Geometria, cap. G2", fino: "2027-01-07",
       topics: ["Geometria · cap. G2 Triangoli", "Geometria · compito di mercoledì 16 dicembre", "Geometria · le dimostrazioni"], tests: ["geometria-simulazione"] },
     { id: "criteri", t: "I criteri di congruenza", sub: "Geometria", topics: ["Geometria euclidea · criteri di congruenza"], items: ["pdf-2"], tests: ["bma-1", "criteri-1", "criteri-2", "criteri-3"] },
