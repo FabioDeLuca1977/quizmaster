@@ -2,148 +2,207 @@
 <html lang="it" data-tema="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tavole (prototipo)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap">
 <style>
-/* Un fumetto: vignette con il bordo nero, didascalie nel colore dell'argomento, i disegni in primo piano. */
-:root{--ink:#14161f;--carta:#fff;--tx:#14161f;--tx2:#4b5060;--linea:#d9dce5;--ott:#e9ebf1;--c:#e6c561;
---tit:'Bricolage Grotesque',system-ui,sans-serif;--txt:'Lexend',system-ui,sans-serif}
-[data-tema=notte]{--ink:#05060a;--carta:#181a26;--tx:#f4f5fa;--tx2:#b4b9cb;--linea:#34384c;--ott:#282b3c}
+:root{--ink:#14161f;--carta:#fff;--tx:#14161f;--tx2:#4b5060;--bo:#767c8c;--ott:#eceef3;--c:#e6c561}
+[data-tema=notte]{--ink:#05060a;--carta:#181a26;--tx:#f4f5fa;--tx2:#b4b9cb;--bo:#858ca6;--ott:#282b3c}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:var(--carta);color:var(--tx);font:17px/1.5 var(--txt);-webkit-text-size-adjust:100%;min-height:100svh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:4px solid #2f7bff;outline-offset:3px}
-h1,h2,h3{font-family:var(--tit);font-weight:800;font-stretch:82%;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+body{background:var(--carta);color:var(--tx);font:17px/1.5 Lexend,system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100svh;overflow-wrap:break-word}
+button,summary,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #2f7bff;outline-offset:3px}h1:focus{outline:0}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .pg{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 104px}
-.alto{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.alto h1{font-size:30px}
-.tondo{min-width:48px;height:48px;border-radius:24px;padding:0 14px;background:var(--ott);font-weight:700;font-size:16px;white-space:nowrap}
-/* vignette */
-.v{position:relative;display:block;width:100%;border:3px solid var(--ink);background:#fff;overflow:hidden;color:#14161f}
-.v>.dis{position:absolute;inset:0}.dis img,.dis svg{width:100%;height:100%;object-fit:cover;display:block}
-.dis img{filter:url(#stampa)}.dis.sv{display:flex;align-items:center;justify-content:center;gap:12px;padding:8%;font-size:44px;background:#fff}.dis.sv svg{object-fit:contain;flex:1;min-width:0;height:auto;max-height:100%}
-.did{position:absolute;left:0;bottom:0;background:#fff;box-shadow:inset 0 7px 0 var(--c);border-top:3px solid var(--ink);border-right:3px solid var(--ink);padding:15px 16px 12px;max-width:88%;color:#14161f}
-.did h2,.did h3{font-size:26px}.did p{font-size:16px;line-height:1.35;margin-top:3px}
-.eroe{aspect-ratio:4/5;max-height:66svh}.eroe .did{max-width:none;right:0;border-right:0;padding:20px 16px 16px}.eroe h2{font-size:38px}.eroe .did p{font-size:18px}
-.via{display:block;width:100%;min-height:60px;margin-top:12px;background:#14161f;color:#fff;font:800 22px var(--tit);text-align:center;border-radius:6px}
-.via:active{transform:translateY(2px)}
-.basta{color:var(--tx2);margin:10px 2px 18px}
-.due{display:flex;gap:0;margin-top:10px;height:230px}.due .v{border:0;background:var(--ink);padding:3px;flex:1}.due .in{position:relative;width:100%;height:100%;overflow:hidden;background:#fff}
-.due .v:nth-child(1),.due .v:nth-child(1) .in{clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
-.due .v:nth-child(2){margin-left:-17px}.due .v:nth-child(2),.due .v:nth-child(2) .in{clip-path:polygon(26px 0,100% 0,100% 100%,0 100%)}
-.due .did{right:0;max-width:none;border-right:0;padding:14px 30px 10px 12px}.due .v:nth-child(2) .did{padding-left:16px;padding-right:10px}.due .did h3{font-size:20px}.due .did p{font-size:15px}
-.due .dis{position:absolute;inset:0}
-.due .in.tinta{background:var(--c)}.gros{position:absolute;left:32px;right:6px;top:14px;font:800 54px/.95 var(--tit);font-stretch:78%}
-.lb{font:800 22px var(--tit);font-stretch:82%;margin:28px 2px 10px}
-/* strada dei giorni */
-.gg{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;margin:0 -16px;scrollbar-width:none}
-.g{flex:0 0 58px;text-align:center;padding:8px 0;border:2px solid var(--linea);border-radius:6px;font-size:15px;line-height:1.25}.g b{display:block;font:800 22px var(--tit)}
-.g.og{background:var(--tx);color:var(--carta);border-color:var(--tx)}.g.ve{background:var(--c);color:#14161f;border-color:var(--ink);flex-basis:auto;padding:8px 12px;text-align:left;white-space:nowrap}
-/* barra */
-.nav{position:fixed;left:0;right:0;bottom:0;background:var(--carta);border-top:3px solid var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-[data-tema=notte] .nav{border-color:var(--linea)}
-.nav button{flex:1;max-width:200px;min-height:62px;text-align:center;font:700 17px var(--tit);color:var(--tx2)}.nav [aria-current]{color:var(--tx);box-shadow:inset 0 5px 0 var(--tx)}
-/* materie */
-.mm{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.mm .v{height:178px}.mm .sv,.due .sv{padding:10px 12% 96px}.eroe .sv{padding:16px 16px 46%}
-/* tavola */
-.tav{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((100vw - 48px)/3)}.tav .v{grid-column:span var(--s)}
-.riga{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 10px}.riga h3{font-size:22px}
-.riga button{flex:none;min-height:46px;padding:0 16px;border:2px solid var(--tx);border-radius:6px;font:700 16px var(--tit)}
-/* il disegno: solo linee finché non lo ricorda */
-.dis.lin img,.dis.lin svg{filter:url(#linee)}
-.dis .col{position:absolute;inset:0;clip-path:circle(0 at 50% 50%)}.dis.apre .col{animation:colora 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+.alto{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:14px}.alto h1{font-size:25px}
+.tondo{flex:none;white-space:nowrap;min-width:48px;min-height:48px;border-radius:24px;padding:0 16px;background:var(--ott);font-weight:700;font-size:16px}
+/* vignetta: il disegno intero e, sotto, la didascalia */
+.v{display:block;width:100%;border:3px solid var(--ink);background:#fff;color:#14161f;overflow:hidden}
+.dis{position:relative;aspect-ratio:1;overflow:hidden;background:#fff}.dis.sch{aspect-ratio:3/2}
+.dis img,.dis svg{width:100%;height:100%;object-fit:contain;display:block}.dis img{filter:url(#stampa)}.dis.sch img{filter:none}
+.dis.sch.sv{padding:5%}.dis:not(.sch) img{object-fit:cover}
+[data-tema=notte] .dis.sch{filter:brightness(.86)}
+.dis.lin img{filter:url(#linee)}.dis.sch.lin img,.dis.sch.lin svg{filter:grayscale(1);opacity:.4}
+.dis .col{position:absolute;inset:0;background:#fff;clip-path:circle(0 at 50% 50%)}.dis.apre .col{animation:colora 1s cubic-bezier(.3,.7,.2,1) forwards}.sch.sv .col{padding:5%}
 @keyframes colora{to{clip-path:circle(75% at 50% 50%)}}
 @media(prefers-reduced-motion:reduce){.dis.apre .col{animation:none;clip-path:none}}
+.cap{border-top:3px solid var(--ink);box-shadow:inset 0 6px 0 var(--c);padding:14px 14px 9px;font-weight:700;font-size:17px;line-height:1.25}
+.eroe .dis{aspect-ratio:4/3}.eroe .cap{padding:20px 16px 16px;font-weight:400;font-size:17px;line-height:1.45}.eroe h2{font-size:31px;margin-bottom:4px}
+.gr,.pi{display:block;width:100%;min-height:58px;padding:10px 14px;border-radius:8px;text-align:center;font-weight:800;font-size:19px;line-height:1.25}
+.gr{background:var(--tx);color:var(--carta)}.v .gr{background:#14161f;color:#fff;margin-top:14px}.pi{border:2px solid var(--bo);font-weight:700;font-size:17px;min-height:52px}.gr:active,.pi:active{transform:translateY(2px)}
+.dopo{color:var(--tx2);margin:10px 2px 0}.lb{font-size:20px;margin:30px 0 8px}
+/* righe */
+.rg{border-top:2px solid var(--ott)}.rg>*{display:flex;width:100%;align-items:center;gap:14px;min-height:68px;padding:10px 2px;border-bottom:2px solid var(--ott)}
+.rg .mini{flex:0 0 58px;border:2px solid var(--ink);background:#fff;overflow:hidden}.rg .mini .dis{aspect-ratio:1}.rg b{display:block;line-height:1.3}.rg span.d{color:var(--tx2);font-size:16px;line-height:1.35;display:block}.rg .q{flex:0 0 14px;height:42px;background:var(--c)}.rg .tt{flex:1;min-width:0}
+.rg details{display:block;padding:0}.rg summary{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 2px;cursor:pointer;list-style:none}.rg summary::-webkit-details-marker{display:none}.rg details>div{padding:2px 2px 16px;display:grid;gap:10px}
+.piano{border:2px solid var(--bo);border-radius:8px;padding:14px 16px;margin-top:22px}.sce{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sce button{border:2px solid var(--bo);border-radius:8px;min-height:48px;padding:6px 14px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--carta);border-top:3px solid var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}[data-tema=notte] .nav{border-color:var(--bo)}
+.nav button{flex:1;max-width:240px;min-height:62px;text-align:center;font-weight:700;color:var(--tx2)}.nav [aria-current]{color:var(--tx);box-shadow:inset 0 5px 0 var(--tx)}
+.mm{display:grid;gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.mm .cap{min-height:92px}.cap small{display:block;font-weight:400;font-size:15px;line-height:1.3;margin-top:4px;color:#4b5060}
+.parte{margin-top:34px}.parte h2{font-size:22px;margin-bottom:10px}.du{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tav{display:grid;gap:12px 10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.tav .v{align-self:start}.tav .cap{font-size:15px;padding:11px 9px 7px;box-shadow:none}.tav .fat .cap{box-shadow:inset 0 5px 0 var(--c)}.tav .dis.sch{aspect-ratio:1}
 /* studio */
 .st{max-width:1080px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px)}
-.te{display:flex;align-items:center;gap:12px;margin-bottom:12px}.te p{font-size:15px;line-height:1.25;color:var(--tx2)}.te b{color:var(--tx);display:block;font-size:17px}
-.pz{display:flex;gap:4px;margin-bottom:12px}.pz i{flex:1;height:8px;background:var(--ott);border-radius:2px}.pz .ok{background:var(--c)}.pz .qui{background:var(--tx)}
-.sc{flex:1;display:flex;flex-direction:column;gap:14px}.sc .v{aspect-ratio:1;max-height:44svh}
-.sc.ctr .v{max-height:30svh}.sc.rac .v{max-height:56svh}.la{display:flex;flex-direction:column;gap:12px;flex:1}.la .giu{margin-top:auto}
-.fa{font:800 26px/1.1 var(--tit);font-stretch:82%}.le{font-size:19px;line-height:1.6}
-.le button{padding:3px 1px;border-radius:4px;font:inherit;display:inline;line-height:1.7}.le button[data-w]{text-decoration:underline dotted 1.5px color-mix(in srgb,var(--tx) 32%,transparent);text-underline-offset:5px}.le button[aria-pressed=true]{background:var(--c);color:#14161f;text-decoration:none}
-.asc{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border:2px solid var(--tx);border-radius:6px;font-weight:700;align-self:flex-start}
-.asc.on{background:var(--c);color:#14161f;border-color:var(--ink)}
-.gr{display:block;width:100%;min-height:60px;background:var(--tx);color:var(--carta);border-radius:6px;font:800 21px var(--tit);text-align:center}.gr[disabled]{background:var(--ott);color:var(--tx2);cursor:default}
-.pi{display:block;width:100%;min-height:52px;text-align:center;font-weight:700;border:2px solid var(--linea);border-radius:6px}
-.gu{position:absolute;inset:0;background:#14161f;color:#fff;display:flex;align-items:center;justify-content:center;padding:26px;text-align:center}.gu h2{font-size:34px;line-height:1.12}
-.gu.bas{inset:auto 0 0 0;padding:12px 16px}.gu.bas h2{font-size:21px}
-.pa{display:flex;flex-wrap:wrap;gap:8px}.pa span{background:var(--c);color:#14161f;padding:6px 12px;font-weight:700;border-radius:4px}
-.du{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fin{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:14px 0}.fin .v{aspect-ratio:1;max-height:none}
-@media(min-width:800px){.pg{padding-top:26px}.alto h1{font-size:38px}.casa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;align-items:start}.eroe{aspect-ratio:auto;height:min(66svh,620px);max-height:none}.due{height:300px;margin-top:0}.lb:first-child{margin-top:0}
-.sc{flex-direction:row;gap:28px;align-items:stretch}.sc .v{flex:1.05;align-self:flex-start;max-height:calc(100svh - 130px)}.sc.ctr .v{max-height:calc(100svh - 130px)}.la{flex:1}.fa{font-size:32px}.le{font-size:22px}.gu h2{font-size:40px}.gu.bas h2{font-size:26px}
-.tav{grid-template-columns:repeat(var(--n),1fr);grid-auto-rows:auto}.tav .v{grid-column:auto;aspect-ratio:1;max-height:230px}.fin{grid-template-columns:repeat(6,1fr)}}
+.te{display:flex;align-items:center;gap:12px;margin-bottom:12px}.te h1{font-size:17px;letter-spacing:0;line-height:1.25}.te p{font-size:16px;line-height:1.3;color:var(--tx2)}
+.pz{display:flex;gap:5px;margin-bottom:14px}.pz i{flex:1;height:12px;border:2px solid var(--bo);border-radius:3px}.pz .ok{background:var(--tx);border-color:var(--tx)}.pz .qui{background:var(--c);border-color:var(--tx)}
+.sc{flex:1;display:flex;flex-direction:column;gap:14px}.sc>.v{width:min(100%,36svh,520px);align-self:center}.sc>.v.larga{width:min(100%,560px)}.sc.pic .v{width:min(56%,24svh);align-self:center}.sc.pic .v.larga{width:min(80%,300px)}
+.la{display:flex;flex-direction:column;gap:14px;flex:1}.giu{margin-top:auto;display:grid;gap:10px}
+.fa{font-weight:700;font-size:20px;line-height:1.3}.le{font-size:20px;line-height:1.6;max-width:34em}.le b{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 62%,transparent) 58%)}
+.le.tocca{line-height:1.3}.le.tocca button{display:inline-block;min-height:46px;min-width:44px;padding:8px 6px;margin:2px 0;border:2px solid var(--bo);border-radius:8px;text-align:center}.le.tocca button[aria-pressed=true]{background:var(--c);color:#14161f;border-color:var(--tx);font-weight:700}
+.asc{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:2px solid var(--bo);border-radius:8px;font-weight:700}.asc.on{background:var(--c);color:#14161f}.file{display:flex;flex-wrap:wrap;gap:10px}
+.dom{background:#14161f;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 20px;min-height:30svh;border:3px solid var(--ink)}[data-tema=notte] .dom{border-color:var(--bo)}.dom h2{font-size:27px;line-height:1.25}
+.aiu{display:grid;gap:12px}.pa{display:flex;flex-wrap:wrap;gap:8px}.pa span{background:var(--c);color:#14161f;padding:6px 12px;font-weight:700;border-radius:6px}.aiu .v{width:min(70%,30svh)}
+.id{display:grid;gap:8px}.id button{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:9px 12px;border:2px solid var(--bo);border-radius:8px;font-size:18px;line-height:1.35}.id button::before{content:"";flex:0 0 26px;height:26px;border:2px solid var(--tx);border-radius:6px}
+.id [aria-pressed=true]{background:var(--c);color:#14161f;border-color:var(--tx)}.id [aria-pressed=true]::before{content:"✓";background:#14161f;color:#fff;border-color:#14161f;text-align:center;font:800 18px/22px Lexend,sans-serif}
+.piu{color:var(--tx2);font-size:16px}.piu li{margin:3px 0}.piu ul{padding-left:20px}video{width:100%;max-width:430px;aspect-ratio:4/5;display:block;border:3px solid var(--ink);background:#fff}
+figure{border:3px solid var(--ink);max-width:460px;background:#fff;color:#14161f}figure img{display:block;width:100%;height:auto;max-height:26svh;object-fit:cover}figure small{display:block;padding:4px 10px 8px;font-size:13px;color:#4b5060}figcaption{padding:8px 10px 0;font-weight:700}
+.ps{border-left:6px solid var(--c);padding:4px 0 4px 14px;display:grid;gap:6px}.fo{font-size:22px;font-weight:700;line-height:2}.fo input{width:5.2em;height:48px;border:2px solid var(--tx);border-radius:8px;background:var(--carta);text-align:center;font-weight:700;margin:0 4px}.fo input.no{border-style:dashed;border-color:#c2410c}.fo i{font-style:normal;background:color-mix(in srgb,var(--c) 45%,transparent);padding:2px 6px;border-radius:5px}
+@media(min-width:700px){.alto h1{font-size:34px}.mm{grid-template-columns:repeat(3,minmax(0,1fr))}.tav{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}.le{font-size:23px}.dom h2{font-size:34px}.id button{font-size:20px}.te h1{font-size:20px}.st{padding-left:28px;padding-right:28px}.giu{margin-top:10px;max-width:560px;width:100%}.la{max-width:720px;width:100%;margin:0 auto}.dom{min-height:34svh}}
+@media(min-width:1000px){.casa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 30px;align-items:start}.casa .lb:first-child{margin-top:0}.sc{flex-direction:row;gap:32px;align-items:flex-start}.sc>.v,.sc>.dom{flex:0 0 46%;width:46%;max-width:calc(100svh - 190px);align-self:flex-start}.sc.pic .v,.sc.pic .v.larga{width:38%;flex:0 0 38%;max-width:calc(100svh - 190px);align-self:flex-start}.dom{min-height:52svh}.la{margin:0}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="stampa" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".62"/><feColorMatrix values=".95 .04 0 0 .01  .02 .92 .02 0 .01  0 .06 .84 0 .02  0 0 0 1 0"/></filter><filter id="linee" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncG type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncB type="table" tableValues=".13 .75 .98 1 1 1"/></feComponentTransfer></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="stampa" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".68"/><feColorMatrix values=".95 .04 0 0 .01  .02 .92 .02 0 .01  0 .06 .84 0 .02  0 0 0 1 0"/></filter><filter id="linee" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncG type="table" tableValues=".1 .72 .97 1 1 1"/><feFuncB type="table" tableValues=".13 .75 .98 1 1 1"/></feComponentTransfer></filter></svg>
 <main id="m"></main>
-<nav class="nav" id="n" aria-label="Pagine"><button data-p="oggi">Oggi</button><button data-p="materie">Materie</button><button data-p="so">Cosa so</button></nav>
-<script src="dati.js"></script><script src="../data/tabella.js"></script><script src="../data/verifiche.js"></script>
+<nav class="nav" id="n" aria-label="Pagine"><button data-p="oggi">Oggi</button><button data-p="materie">Materie</button></nav>
+<script src="dati.js"></script><script src="esempi.js"></script><script src="../data/tabella.js"></script><script src="../data/verifiche.js"></script>
 <script>
-const M=document.getElementById('m'),N=document.getElementById('n'),$=(s,r=M)=>r.querySelector(s),A=(s,f)=>M.querySelectorAll(s).forEach(f);
-const COL={green:'#93cf9d',storia:'#eb9a74',fisica:'#e9b064',epica:'#e6c561',poleis:'#86bddb',sparta:'#e58a8d',arte:'#baa8e0'},MAT={green:'Educazione civica',storia:'Storia',fisica:'Fisica',epica:'Epica',poleis:'Storia',sparta:'Storia',arte:'Arte'};
-const COP={green:[1,1],storia:[3,0],fisica:[0,0],epica:[4,2],poleis:[5,2],sparta:[1,0],arte:[1,1]};
-let S={};try{S=JSON.parse(localStorage.getItem('tavole-prova'))||{}}catch{}
-const salva=()=>{try{localStorage.setItem('tavole-prova',JSON.stringify(S))}catch{}};
-let T;try{T=localStorage.getItem('tavole-tema')}catch{}
-const tema=t=>{document.documentElement.dataset.tema=t;try{localStorage.setItem('tavole-tema',t)}catch{}};tema(T||'giorno');
+const SITO=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)?'https://fabiodeluca1977.github.io/quizmaster/':'../';
+const M=document.getElementById('m'),N=document.getElementById('n'),$=(s,r=M)=>r.querySelector(s),A=(s,f)=>M.querySelectorAll(s).forEach(f),su=(s,f)=>{const b=$(s);if(b)b.onclick=f};
+const COL={green:'#93cf9d',storia:'#eb9a74',fisica:'#e9b064',epica:'#e6c561',poleis:'#86bddb',sparta:'#e58a8d',arte:'#c9b08a'},MAT={green:'Educazione civica',storia:'Storia',fisica:'Fisica',epica:'Epica',poleis:'Storia',sparta:'Storia',arte:'Arte'};
+const COP={green:'1.1',storia:'3.0',fisica:'0.4',epica:'4.2',poleis:'4.3',sparta:'1.0',arte:'1.4'};
 const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const so=(k,a,i)=>S[k+a+'_'+i];
-// disegno: 'pieno' a colori, 'lin' solo linee, 'apre' si colora
-function dis(f,modo='pieno'){const im=/<img/.test(f),h=im?f.replace(/width="\d+" height="\d+"/,'').replace('alt=""','alt="" loading="lazy"'):f,cl='dis'+(im?'':' sv');
- return modo==='pieno'?`<div class="${cl}">${h}</div>`:modo==='lin'?`<div class="${cl} lin">${h}</div>`:`<div class="${cl} lin">${h}</div><div class="dis apre"><div class="col ${cl}">${h}</div></div>`}
-const figura=(k,a)=>{const s=D[k].parti[a].s;return(s.find(x=>/<img/.test(x.f))||s[0]).f};
-const cop=k=>{const[a,i]=COP[k];return(D[k].parti[a].s[i]||D[k].parti[a].s[0]).f};
-const SP={2:"21",4:"2112",5:"21111",6:"211221",7:"2111112"};
-let au=null;const zitto=()=>{if(au){au.pause();au=null}};
-function nav(p){N.hidden=!p;[...N.children].forEach(b=>b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));zitto();scrollTo(0,0)}
-N.onclick=e=>{const p=e.target.dataset.p;if(p)({oggi,materie,so:()=>cosaSo()})[p]()};
-const tasto=()=>`<button class="tondo" data-tema-b>${document.documentElement.dataset.tema==='notte'?'Giorno':'Notte'}</button>`;
-const temaB=()=>{const b=$('[data-tema-b]');if(b)b.onclick=()=>{tema(document.documentElement.dataset.tema==='notte'?'giorno':'notte');b.textContent=document.documentElement.dataset.tema==='notte'?'Giorno':'Notte'}};
-const kDi=a=>{const m=/a=(\w+)/.exec(a[4]||'');return m&&D[m[1]]?m[1]:null};
-// la parte che tocca oggi: la prima non ancora tutta colorata
-const prossima=k=>{const i=D[k].parti.findIndex((p,a)=>p.s.some((_,j)=>!so(k,a,j)));return i<0?0:i};
+/* memoria: come nell'app. c: idea -> {s: volte ricordata, q: giorno in cui torna, ok: detta tutta almeno una volta, u: ultimo giorno} */
+for(const k in D)D[k].nome=D[k].nome[0].toUpperCase()+D[k].nome.slice(1);
+let S={};try{S=JSON.parse(localStorage.getItem('tavole-2'))||{}}catch{}
+for(const x of['c','w','n','r','f'])if(!S[x]||typeof S[x]!='object')S[x]={};
+const salva=()=>{try{localStorage.setItem('tavole-2',JSON.stringify(S))}catch{}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),gg=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const DOPO=[1,3,7,14],K=Object.keys(D),card=(k,id)=>{const[a,i]=id.split('.');return D[k].parti[a].s[i]},ids=(k,a)=>D[k].parti[a].s.map((_,i)=>a+'.'+i),C=(k,id)=>S.c[k+id],ok=(k,id)=>!!C(k,id)?.ok;
+const fatta=(k,a)=>ids(k,a).every(id=>ok(k,id)),nuova=k=>D[k].parti.findIndex((_,a)=>!fatta(k,a)),tutti=k=>D[k].parti.flatMap((_,a)=>ids(k,a));
+const daRidire=k=>tutti(k).filter(id=>ok(k,id)&&C(k,id).q<=gg()).sort((a,b)=>C(k,a).q<C(k,b).q?-1:1);
+const cose=n=>n===1?'una cosa':n+' cose',ess=c=>c.u.filter(x=>x[0]!=='~'),piu=c=>c.u.filter(x=>x[0]==='~').map(x=>x.slice(1));
+/* parole d'aiuto: quelle in grassetto nel testo, oppure quelle scelte da lui */
+const pul=t=>t.replace(/<[^>]+>/g,'').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu,''),parole=(k,id)=>S.w[k+id]||[...card(k,id).x.matchAll(/<b>(.*?)<\/b>/g)].map(m=>pul(m[1])).slice(0,4);
+/* disegni */
+const sch=f=>!/<img/.test(f)||/schema|arte-schema|green-18/.test(f);
+function dis(f,modo='pieno',alt=''){const s=sch(f),im=/<img/.test(f),h=(im?/<img[^>]*>/.exec(f)[0].replace(/ (width|height)="\d+"/g,'').replace(/alt="[^"]*"/,`alt="${E(alt)}" loading="lazy"`):f),cl='dis'+(s?' sch':'')+(im?'':' sv');
+ return modo==='apre'?`<div class="${cl} apre">${h.replace(/alt="[^"]*"/,'alt=""')}<div class="col ${s?'':'dis'}">${h}</div></div>`.replace('<img ','<img data-l '):`<div class="${cl}${modo==='lin'?' lin':''}">${h}</div>`}
+const v=(f,modo,cap,alt,cl='')=>`<div class="v ${cl} ${sch(f)?'larga':''}">${dis(f,modo,alt)}${cap?`<p class="cap">${cap}</p>`:''}</div>`;
+const figP=(k,a)=>{const s=D[k].parti[a].s;return(s.find(x=>!sch(x.f))||s[0]).f},cop=k=>card(k,COP[k]).f;
+/* voce */
+let au=null;const zitto=()=>{if(au){au.pause();au=null}const b=$('.asc.on');if(b){b.classList.remove('on');b.lastChild.textContent='Ascolta'}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)zitto()});
+const ASC='<button class="asc"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg><span>Ascolta</span></button>';
+function voce(src){const b=$('.asc');if(!b)return;b.onclick=()=>{if(au)return zitto();au=new Audio(src);const via=()=>{au=null;b.classList.remove('on');b.lastChild.textContent='Ascolta'};au.onended=via;au.onerror=()=>{via();b.lastChild.textContent='Audio non disponibile'};au.play().catch(()=>{if(au)via()});b.classList.add('on');b.lastChild.textContent='Ferma'}}
+/* tema: segue il dispositivo, finché non lo cambia lui */
+let T;try{T=localStorage.getItem('tavole-tema2')}catch{}const scuro=matchMedia('(prefers-color-scheme:dark)'),tema=()=>document.documentElement.dataset.tema=T||(scuro.matches?'notte':'giorno');tema();scuro.addEventListener('change',tema);
+const tasto=()=>`<button class="tondo" data-tema-b>${tema()==='notte'?'Giorno':'Notte'}</button>`,temaB=()=>su('[data-tema-b]',e=>{T=tema()==='notte'?'giorno':'notte';try{localStorage.setItem('tavole-tema2',T)}catch{}tema();e.target.textContent=T==='notte'?'Giorno':'Notte'});
+/* pagine: «indietro» del telefono torna alla pagina prima */
+let SE=null,tm=0;
+const vai=h=>{if(location.hash===h)pagina();else location.hash=h};
+function pagina(){zitto();clearTimeout(tm);const[p,k]=location.hash.slice(1).split('/');if(p==='studio'&&SE)return passo();if(p==='esercizi')return esercizi(k);if(p==='materie')return D[k]?argomento(k):materie();oggi()}
+addEventListener('hashchange',pagina);N.onclick=e=>{const p=e.target.dataset.p;if(p)vai('#'+p)};
+function mostra(h,nav){zitto();clearTimeout(tm);M.innerHTML=h;N.hidden=!nav;[...N.children].forEach(b=>b.dataset.p===nav?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);const t=$('h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true});document.title=t.textContent+' · Tavole'}}
+/* ── Oggi ── */
 const GI=['dom','lun','mar','mer','gio','ven','sab'],GL=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],ME=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function oggi(){const d=new Date(),k0=iso(d),G=window.TABELLA?.giorni||[],g=G.find(x=>x.d===k0)||G.find(x=>x.d>k0&&x.a.length);
- const L=(g?.a||[]).map(a=>({a,k:kDi(a)})),q=L.findIndex(x=>x.k),P=q<0?{k:'storia',a:['','',20]}:L[q],ALT=L.filter(x=>x!==P).slice(0,2),pa=prossima(P.k);
- const V=(window.VERIFICHE||[]).filter(v=>v.date&&v.date>=k0&&!v.page).sort((a,b)=>a.date<b.date?-1:1);
- const giorni=[...Array(3)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return x});
- M.innerHTML=`<div class="pg"><div class="alto"><h1>${GL[d.getDay()]} ${d.getDate()} ${ME[d.getMonth()]}</h1>${tasto()}</div><div class="casa"><section style="--c:${COL[P.k]}">
- <div class="v eroe">${dis(figura(P.k,pa))}<div class="did"><h2>${E(D[P.k].nome)}</h2><p>Parte ${pa+1} di ${D[P.k].parti.length}: ${E(D[P.k].parti[pa].n)}</p><p>${P.a[2]} minuti</p><button class="via" data-via>Comincia</button></div></div>
- <p class="basta">Se oggi fai solo una cosa, fai questa.</p></section><section>${ALT.length?`<h2 class="lb">Poi</h2><div class="due">${ALT.map(({a,k})=>`<button class="v ${k?'':'tinta'}" style="--c:${k?COL[k]:'#e6c561'}" data-alt="${k||''}"><span class="in ${k?'':'tinta'}" style="display:block">${k?dis(figura(k,prossima(k))):`<span class="gros" aria-hidden="true">${E((/p{1,2}\. ?\d+/.exec(a[1])||[a[0]])[0])}</span>`}<span class="did" style="display:block"><h3>${E(k?D[k].nome:a[0])}</h3><p>${E(k?D[k].parti[prossima(k)].n:a[1])}</p></span></span></button>`).join('')}</div>`:''}
- <h2 class="lb">Che cosa arriva</h2><div class="gg">${giorni.map((x,i)=>`<div class="g ${i?'':'og'}">${GI[x.getDay()]}<b>${x.getDate()}</b></div>`).join('')}${V.slice(0,4).map(v=>{const x=new Date(v.date+'T12:00'),k={Green:'green',Fisica:'fisica',Arte:'arte',Storia:'storia',Epica:'epica'}[Object.keys({Green:1,Fisica:1,Arte:1,Storia:1,Epica:1}).find(z=>v.title.includes(z))];return`<div class="g ve" style="--c:${COL[k]||'#dfe3ee'}">${GI[x.getDay()]} <b style="display:inline">${x.getDate()}</b><br>${E(v.title)}</div>`}).join('')}</div></section></div></div>`;
- nav('oggi');temaB();$('[data-via]').onclick=()=>studia(P.k,pa);A('[data-alt]',b=>b.onclick=()=>b.dataset.alt?studia(b.dataset.alt,prossima(b.dataset.alt)):avviso())}
-function avviso(){M.insertAdjacentHTML('beforeend','<p role="status" style="position:fixed;left:16px;right:16px;bottom:84px;background:var(--tx);color:var(--carta);padding:14px 18px;border-radius:6px;max-width:560px;margin:auto">Questo si fa sul libro. Nel prototipo non si apre.</p>');setTimeout(()=>{const p=$('p[role=status]');if(p)p.remove()},3000)}
-function materie(){M.innerHTML=`<div class="pg"><div class="alto"><h1>Che cosa vuoi studiare?</h1></div><div class="mm">${Object.keys(D).map(k=>`<button class="v" style="--c:${COL[k]}" data-k="${k}">${dis(cop(k))}<span class="did" style="display:block"><h3>${E(D[k].nome)}</h3><p>${MAT[k]}, ${D[k].parti.length} parti</p></span></button>`).join('')}</div></div>`;nav('materie');A('[data-k]',b=>b.onclick=()=>cosaSo(b.dataset.k))}
-function cosaSo(k){if(!k){M.innerHTML=`<div class="pg"><div class="alto"><h1>Le tue tavole</h1></div><p style="margin-bottom:16px;max-width:60ch">Ogni idea è una vignetta. È solo a linee finché non la ricordi. Quando la dici senza guardare, prende colore.</p><div class="mm">${Object.keys(D).map(k=>{const t=D[k].parti.flatMap((p,a)=>p.s.map((_,i)=>so(k,a,i))),n=t.filter(Boolean).length;return`<button class="v" style="--c:${COL[k]}" data-k="${k}">${dis(cop(k),n?'pieno':'lin')}<span class="did" style="display:block"><h3>${E(D[k].nome)}</h3><p>${n?n+' a colori, '+(t.length-n)+' da colorare':'Ancora da cominciare'}</p></span></button>`}).join('')}</div></div>`;nav('so');A('[data-k]',b=>b.onclick=()=>cosaSo(b.dataset.k));return}
- M.innerHTML=`<div class="pg" style="--c:${COL[k]}"><div class="alto"><h1>${E(D[k].nome)}</h1><button class="tondo" data-ind>Indietro</button></div>${D[k].parti.map((p,a)=>`<div class="riga"><h3>${a+1}. ${E(p.n)}</h3>${p.s.every((_,i)=>so(k,a,i))?`<button data-r="${a}">Racconta</button>`:`<button data-a="${a}">Studia</button>`}</div><div class="tav" style="--n:${p.s.length}">${p.s.map((c,i)=>`<div class="v" style="--s:${(SP[p.s.length]||"")[i]||1}" title="${E(c.t)}">${dis(c.f,so(k,a,i)?'pieno':'lin')}</div>`).join('')}</div>`).join('')}</div>`;nav('so');$('[data-ind]').onclick=()=>cosaSo();A('[data-a]',b=>b.onclick=()=>studia(k,+b.dataset.a));A('[data-r]',b=>b.onclick=()=>racconta(k,+b.dataset.r))}
-// ── studio: guarda → scegli le parole → copri e dillo → controlla
-function racconta(k,a){const P=D[k].parti[a];let i=0;nav(null);const vai=()=>{const c=P.s[i],u=i===P.s.length-1;M.innerHTML=`<div class="st" style="--c:${COL[k]}"><div class="te"><button class="tondo" data-esci>Esci</button><p><b>${E(P.n)}</b>Racconta: disegno ${i+1} di ${P.s.length}</p></div><div class="pz" aria-hidden="true">${P.s.map((_,j)=>`<i class="${j<i?'ok':j===i?'qui':''}"></i>`).join('')}</div><div class="sc rac"><div class="v">${dis(c.f)}</div><div class="la"><p class="fa" id="ri">Che cosa succede qui? Dillo a voce.</p><div class="giu" style="display:grid;gap:10px"><button class="pi" data-le>Non ricordo: fammi leggere</button><button class="gr" data-pr>${u?'Ho raccontato tutto':'Avanti'}</button></div></div></div></div>`;scrollTo(0,0);$('[data-esci]').onclick=()=>cosaSo(k);$('[data-le]').onclick=e=>{$('#ri').outerHTML=`<p class="le">${E(c.r)}</p>`;e.target.hidden=true};$('[data-pr]').onclick=()=>u?cosaSo(k):(i++,vai())};vai()}
-function studia(k,a){const P=D[k].parti[a];let coda=P.s.map((_,i)=>i),par={},fatte=new Set,rip=0;nav(null);
- const testa=(i,che)=>`<div class="te"><button class="tondo" data-esci>Esci</button><p><b>${E(P.n)}</b>${che}</p></div><div class="pz" aria-hidden="true">${P.s.map((_,j)=>`<i class="${fatte.has(j)?'ok':j===i?'qui':''}"></i>`).join('')}</div>`;
- const metti=(h)=>{zitto();M.innerHTML=`<div class="st" style="--c:${COL[k]}">${h}</div>`;scrollTo(0,0);$('[data-esci]').onclick=()=>{zitto();oggi()}};
- function voce(src){const b=$('.asc');b.onclick=()=>{if(au){zitto();b.classList.remove('on');b.lastChild.textContent='Ascolta';return}au=new Audio(src);const fine=()=>{b.classList.remove('on');b.lastChild.textContent='Ascolta';au=null};au.onended=fine;au.onerror=fine;au.play().catch(fine);b.classList.add('on');b.lastChild.textContent='Ferma'}}
- function guarda(i){const c=P.s[i],sc=par[i]=par[i]||new Set;
-  // le parole si toccano direttamente nel testo
-  const box=document.createElement('div');box.innerHTML=c.x;let n=0;const giro=nd=>[...nd.childNodes].map(x=>x.nodeType===3?x.textContent.split(/(\s+)/).map(w=>/[\p{L}\d]/u.test(w)?`<button data-w="${n++}" aria-pressed="false">${E(w)}</button>`:E(w)).join(''):`<b>${giro(x)}</b>`).join('');const t=giro(box);
-  metti(testa(i,`Idea ${i+1} di ${P.s.length}: leggi e guarda`)+`<div class="sc"><div class="v">${dis(c.f)}</div><div class="la"><button class="asc"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Ascolta</button><p class="le">${t}</p><p style="color:var(--tx2)">Tocca da 2 a 4 parole che ti aiutano a ricordare.</p><div class="giu"><button class="gr" data-av>Copri e dillo</button></div></div></div>`);
-  const agg=()=>{const z=sc.size;const b=$('[data-av]');b.disabled=z<2;b.textContent=z<2?`Scegli le parole: ${z} di 4`:'Copri e dillo'};
-  A('[data-w]',b=>{b.setAttribute('aria-pressed',sc.has(b.dataset.w+'|'+b.textContent));b.onclick=()=>{const v=b.dataset.w+'|'+b.textContent;sc.has(v)?sc.delete(v):sc.size<4&&sc.add(v);b.setAttribute('aria-pressed',sc.has(v));agg()}});agg();voce(c.v);$('[data-av]').onclick=()=>copri(i)}
- const mie=i=>[...par[i]].sort((x,y)=>parseInt(x)-parseInt(y)).map(x=>x.split('|')[1].replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu,''));
- function copri(i){const c=P.s[i];let aiuto=0;const pr=mie(i);
-  metti(testa(i,`Idea ${i+1} di ${P.s.length}: dillo senza guardare`)+`<div class="sc"><div class="v" id="vv"><div class="gu"><h2>${E(c.d)}</h2></div></div><div class="la"><p class="fa">Rispondi a voce, con parole tue.</p><div class="pa" id="pp"></div><div class="giu" style="display:grid;gap:10px"><button class="pi" data-ai>Dammi un aiuto</button><button class="gr" data-co>L’ho detto: controlla</button></div></div></div>`);
-  $('[data-ai]').onclick=e=>{aiuto++;if(aiuto===1){$('#vv').innerHTML=dis(c.f,'lin')+`<div class="gu bas"><h2>${E(c.d)}</h2></div>`;e.target.textContent='Fammi vedere le mie parole'}else{$('#pp').innerHTML=pr.map(w=>`<span>${E(w)}</span>`).join('');e.target.hidden=true}};
-  $('[data-co]').onclick=()=>controlla(i)}
- function controlla(i){const c=P.s[i];metti(testa(i,`Idea ${i+1} di ${P.s.length}: controlla`)+`<div class="sc ctr"><div class="v">${dis(c.f,'apre')}</div><div class="la"><p class="fa">${E(c.d)}</p><p class="le">${E(c.r)}</p><button class="asc"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Ascolta</button><div class="giu"><p style="margin-bottom:6px;color:var(--tx2)">Le tue parole</p><div class="pa" style="margin-bottom:14px">${mie(i).map(w=>`<span>${E(w)}</span>`).join('')}</div><p style="margin-bottom:8px;font-weight:700">L’avevi detto?</p><div class="du"><button class="gr" data-si>Sì, c’era</button><button class="pi" style="min-height:60px" data-no>Mancava qualcosa</button></div></div></div></div>`);voce(c.v);
-  $('[data-si]').onclick=()=>{fatte.add(i);S[k+a+'_'+i]=1;salva();coda.shift();avanti()};$('[data-no]').onclick=()=>{coda.shift();coda.push(i);rip++;avanti()}}
- function avanti(){if(!coda.length)return fine();const i=coda[0];par[i]?copri(i):guarda(i)}
- function fine(){metti(`<div class="te"><button class="tondo" data-esci>Esci</button><p><b>${E(P.n)}</b>${E(D[k].nome)}</p></div><h1 style="font-size:38px;margin-top:8px">Questa tavola è tua</h1><p style="margin-top:8px">Hai detto ${P.s.length} idee senza guardare.</p><div class="fin">${P.s.map(c=>`<div class="v">${dis(c.f,'apre')}</div>`).join('')}</div><div class="la"><p class="fa">Ultima prova: racconta tutto guardando solo i disegni.</p><p>È come un’interrogazione, ma con le immagini davanti.</p><div class="giu" style="display:grid;gap:10px"><button class="gr" data-ra>Racconta la tavola</button><button class="pi" data-ca>Basta così per oggi</button></div></div>`);$('[data-ca]').onclick=oggi;$('[data-ra]').onclick=()=>racconta(k,a)}
- avanti()}
-oggi();
+const par=(a,p)=>new URLSearchParams(a[4]||'').get(p),att=(a,i,g)=>{const k=/^studia/.test(a[3])&&D[par(a,'a')]?par(a,'a'):null,n=+par(a,'n')||1,r=!!par(a,'r');return{a,i,k,n,r,g}};
+const chiusa=x=>x.k?(x.r&&tutti(x.k).some(id=>ok(x.k,id))?S.r[gg()+x.k]:(S.n[gg()+x.k]||0)>=x.n||(nuova(x.k)<0&&!daRidire(x.k).length)):S.f[x.g+'_'+x.i];
+const parteDi=k=>{const a=nuova(k);return a<0?null:{a,p:D[k].parti[a],i:ids(k,a).findIndex(id=>!ok(k,id)),t:ids(k,a).length,m:ids(k,a).some(id=>ok(k,id))}};
+const INI=['finisco merenda','torno a casa','finisco di cenare','spengo il telefono'];
+function oggi(){const d=new Date(),k0=gg(),G=window.TABELLA?.giorni||[],g=G.find(x=>x.d===k0),L=(g?.a||[]).map((a,i)=>att(a,i,k0)),ap=L.filter(x=>!chiusa(x)),P=ap.find(x=>x.k),pross=G.find(x=>x.d>k0&&x.a.some(a=>att(a).k)),PX=pross&&att(pross.a.find(a=>att(a).k));
+ const rip=K.filter(k=>!L.some(x=>x.k===k)&&daRidire(k).length),V=(window.VERIFICHE||[]).filter(x=>x.date&&x.date>=k0&&!x.page).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+ const data=s=>{const x=new Date(s+'T12:00');return GI[x.getDay()]+' '+x.getDate()+' '+ME[x.getMonth()]};
+ let testo='',eroe='';
+ if(P){const k=P.k,q=parteDi(k),r=daRidire(k).length,tut=P.r&&tutti(k).some(id=>ok(k,id));
+  eroe=`<div style="--c:${COL[k]}"><div class="v eroe">${dis(q&&!tut?figP(k,q.a):cop(k)).replace('class="dis','class="dis tag')}<div class="cap"><h2>${E(D[k].nome)}</h2>${tut?'<p>Oggi ripeti quello che hai studiato.</p>':q?`<p>${q.m?`L’ultima volta eri qui: ${E(q.p.n)}, idea ${q.i+1} di ${q.t}.`:`Parte ${q.a+1} di ${D[k].parti.length}: ${E(q.p.n)}.`}</p>`:''}<p>${P.a[2]} minuti${P.n>1&&!tut?`, ${P.n} parti`:''}.${r&&!tut?` Prima ridici ${cose(Math.min(r,6))}.`:''}</p><button class="gr" data-via>${q?.m&&!tut?'Riprendi':'Comincia'}</button></div></div><p class="dopo">Se oggi fai solo una cosa, fai questa.</p></div>`}
+ else{const lib=g&&!g.a.length,fin=g&&g.a.length&&!ap.length,tit=lib?'Oggi è libero':fin?'Per oggi hai finito':ap.length?'Qui hai finito':rip.length?'Oggi basta ridire':'Oggi non c’è niente in programma';
+  eroe=`<div><h2 style="font-size:32px">${tit}</h2><p style="margin-top:8px">${ap.length?'Restano le cose da fare sul libro.':PX?`Si riparte ${data(pross.d)}, da ${E(D[PX.k].nome)}.`:'Se vuoi, scegli un argomento da Materie.'}</p></div>`}
+ const righe=[...ap.filter(x=>x!==P).map(x=>x.k?`<button data-k="${x.k}" style="--c:${COL[x.k]}"><span class="mini">${dis(cop(x.k))}</span><span class="tt"><b>${E(D[x.k].nome)}</b><span class="d">${E(x.a[1])}, ${x.a[2]} minuti</span></span></button>`:`<details><summary><span class="q" style="--c:${TABELLA.colori[x.a[0]]||'#767c8c'}"></span><span class="tt"><b>${E(x.a[0])}</b><span class="d">${E(x.a[1])}, ${x.a[2]} minuti</span></span></summary><div>${x.a[5]?`<p>${x.a[5]}</p>`:''}${x.a[6]?`<p>${x.a[6]}</p>`:''}${x.a[3]?'<p>Questa si fa nell’app di sempre.</p>':''}<button class="pi" data-f="${x.i}">Fatto</button></div></details>`),...rip.map(k=>`<button data-k="${k}" data-solo="1" style="--c:${COL[k]}"><span class="mini">${dis(cop(k))}</span><span class="tt"><b>${E(D[k].nome)}</b><span class="d">Da ridire oggi: ${cose(daRidire(k).length)}</span></span></button>`)];
+ const cosa=P?D[P.k].nome:'';
+ mostra(`<div class="pg"><div class="alto"><h1>${GL[d.getDay()]} ${d.getDate()} ${ME[d.getMonth()]}</h1>${tasto()}</div><div class="casa"><section>${eroe}
+ ${P?`<div class="piano" id="pn"></div>`:''}</section><section>${righe.length?`<h2 class="lb">${P?'Poi':'Ancora da fare'}</h2><div class="rg">${righe.join('')}</div>`:''}
+ ${!P&&PX&&parteDi(PX.k)?`<h2 class="lb">Se vuoi andare avanti</h2><div class="rg"><button data-k="${PX.k}" style="--c:${COL[PX.k]}"><span class="mini">${dis(cop(PX.k))}</span><span class="tt"><b>${E(D[PX.k].nome)}</b><span class="d">${E(parteDi(PX.k).p.n)}</span></span></button></div>`:''}
+ ${V.length?`<h2 class="lb">Che cosa arriva</h2><div class="rg">${V.map(x=>`<div><span class="tt"><b>${data(x.date)}</b><span class="d">${E(x.title)}</span></span></div>`).join('')}</div>`:''}</section></div></div>`,'oggi');
+ temaB();su('[data-via]',()=>P.r&&tutti(P.k).some(id=>ok(P.k,id))?ripeti(P.k):studia(P.k,P.n));A('[data-k]',b=>b.onclick=()=>b.dataset.solo?studia(b.dataset.k,0):studia(b.dataset.k,L.find(x=>x.k===b.dataset.k)?.n||1));A('[data-f]',b=>b.onclick=()=>{S.f[k0+'_'+b.dataset.f]=1;salva();oggi()});
+ if(P)piano(cosa)}
+/* il piano in una frase: la sceglie lui */
+function piano(cosa,apri){const b=document.getElementById('pn');if(!b)return;const s=S.p!=null&&!apri;
+ b.innerHTML=s?`<p><b>Quando ${INI[S.p]}, apro ${E(cosa)} e faccio la prima idea.</b></p><button class="tondo" style="margin-top:10px" data-c>Cambia</button>`:`<p><b>Quando cominci?</b></p><div class="sce">${INI.map((x,i)=>`<button data-i="${i}">Quando ${x}</button>`).join('')}</div>`;
+ b.onclick=e=>{const x=e.target.dataset;if('c'in x)piano(cosa,1);else if('i'in x){S.p=+x.i;salva();piano(cosa)}}}
+/* ── Materie ── */
+function materie(){mostra(`<div class="pg"><div class="alto"><h1>Che cosa vuoi studiare?</h1></div><div class="mm">${K.map(k=>{const t=tutti(k),n=t.filter(id=>ok(k,id)).length,r=daRidire(k).length;return`<button class="v" style="--c:${COL[k]}" data-k="${k}">${dis(cop(k),n?'pieno':'lin')}<span class="cap" style="display:block">${E(D[k].nome)}<small>${r?'Da ridire oggi: '+cose(r):n?'Niente da ridire oggi':'Da cominciare'}</small></span></button>`}).join('')}</div></div>`,'materie');A('[data-k]',b=>b.onclick=()=>vai('#materie/'+b.dataset.k))}
+function argomento(k){const r=daRidire(k).length,q=parteDi(k);
+ mostra(`<div class="pg" style="--c:${COL[k]}"><div class="alto"><h1>${E(D[k].nome)}</h1><button class="tondo" data-ind>Indietro</button></div><p style="max-width:44em">${E(D[k].intro)}</p><div class="giu" style="margin-top:16px;max-width:560px">${r?`<button class="gr" data-rid>Ridici ${cose(Math.min(r,6))}</button>`:''}${q?`<button class="${r?'pi':'gr'}" data-a="${q.a}">${q.m?`Riprendi: ${E(q.p.n)}, idea ${q.i+1} di ${q.t}`:`Studia: ${E(q.p.n)}`}</button>`:''}${tutti(k).some(id=>ok(k,id))?'<button class="pi" data-tut>Ripeti tutto quello che hai studiato</button>':''}${k==='fisica'?'<button class="pi" data-es>Esercizi: da un esempio a farli da solo</button>':''}</div>
+ ${D[k].parti.map((p,a)=>`<section class="parte"><h2>${a+1}. ${E(p.n)}</h2>${fatta(k,a)?`<div class="du"><button class="pi" data-a="${a}" data-r="1">Studia di nuovo</button><button class="pi" data-rac="${a}">Racconta</button></div>`:`<button class="pi" data-a="${a}">${ids(k,a).some(id=>ok(k,id))?'Riprendi':'Studia'}</button>`}<div class="tav" style="--n:${Math.min(p.s.length,6)}">${p.s.map((c,i)=>{const id=a+'.'+i,o=ok(k,id),t=o&&C(k,id).q<=gg();return`<div class="v ${o?'fat':''}">${dis(c.f,o?'pieno':'lin')}<p class="cap">${E(c.t)}<small>${t?'Da ridire oggi':o?'Detta tutta':'Da studiare'}</small></p></div>`}).join('')}</div></section>`).join('')}</div>`,'materie');
+ su('[data-ind]',()=>vai('#materie'));su('[data-rid]',()=>studia(k,0));su('[data-tut]',()=>ripeti(k));su('[data-es]',()=>vai('#esercizi'));A('[data-a]',b=>b.onclick=()=>parte(k,+b.dataset.a,!!b.dataset.r));A('[data-rac]',b=>b.onclick=()=>racconta(k,+b.dataset.rac))}
+/* ── Una seduta: una coda di passi ── */
+const gruppi=n=>({1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[3,2,2],8:[3,3,2]}[n]||[n]);
+function passiParte(k,a,da){const tot=ids(k,a),q=[];if(da.length===tot.length)q.push({t:'capisci',a});let j=0;gruppi(da.length).forEach((n,g,G)=>{const b=da.slice(j,j+=n);b.forEach(id=>{if(card(k,id).x)q.push({t:'leggi',id})});b.forEach(id=>q.push({t:'dillo',id}));if(!g&&da.length>5)q.push({t:'meta',a})});q.push({t:'fine',a});return q}
+function parte(k,a,di){const da=di?ids(k,a):ids(k,a).filter(id=>!ok(k,id));SE={k,a,n:1,di:!!di,Q:passiParte(k,a,da),man:{},det:new Set};vai('#studio')}
+/* n = parti nuove di oggi; 0 = solo ridire */
+function studia(k,n=1){const r=daRidire(k).slice(0,6),a=nuova(k),nu=n&&a>=0&&(S.n[gg()+k]||0)<n||(n&&a>=0&&!r.length);SE={k,a:nu?a:-1,n,Q:[...r.map(id=>({t:'dillo',id,v:1})),...(nu?passiParte(k,a,ids(k,a).filter(id=>!ok(k,id))):[{t:'fine',a:-1}])],man:{},det:new Set,rip:r};vai('#studio')}
+function ripeti(k){const t=tutti(k).filter(id=>ok(k,id)&&!(C(k,id).u===gg()&&S.rp===gg()+k)).sort((a,b)=>C(k,a).s-C(k,b).s);S.rp=gg()+k;salva();SE={k,a:-1,n:0,tutto:1,Q:[...t.map(id=>({t:'dillo',id,v:1})),{t:'fine',a:-1}],man:{},det:new Set,rip:t};vai('#studio')}
+const testa=(che)=>{const{k,a,Q,rip,det}=SE,s=Q[0],lista=s?.v?rip:a>=0?ids(k,a):rip||[],i=lista.indexOf(s?.id),tit=s?.v?'Da ridire: '+D[k].nome:a>=0?D[k].parti[a].n:D[k].nome;
+ return`<div class="te"><button class="tondo" data-esci>Esci</button><div><h1>${E(tit)}</h1><p>${che==='idea'?`Idea ${i+1} di ${lista.length}: `:''}${{leggi:'leggi e guarda',dillo:'dillo senza guardare',contr:'controlla'}[SE.fase]||''}</p></div></div>${lista.length>1&&lista.length<13?`<div class="pz" aria-hidden="true">${lista.map((id,j)=>`<i class="${det.has(id)||(!s?.v&&a>=0&&ok(k,id)&&!SE.di)?'ok':j===i?'qui':''}"></i>`).join('')}</div>`:''}`};
+const scena=h=>{mostra(`<div class="st" style="--c:${COL[SE.k]}">${h}</div>`);su('[data-esci]',()=>{vai('#oggi')})};
+const avanti=()=>{SE.Q.shift();passo()};
+function passo(){const s=SE.Q[0];if(!s)return vai('#oggi');({capisci,leggi,dillo,meta,fine})[s.t](s)}
+function capisci({a}){const{k}=SE,p=D[k].parti[a],pr=a===0;SE.fase='';
+ scena(testa('')+`<div class="la">${pr?`<div><p class="piu">Si parte da una che sai già. Rispondi a voce.</p><h2 style="font-size:24px;margin-top:4px">${E(D[k].avvio)}</h2></div>`:''}${p.foto?`<figure>${p.foto[0].replace(/<\/?div>/g,'')}</figure>`:''}<div class="ps"><p class="fa">Di che cosa parla questa parte</p><p class="le">${E(p.z)}</p>${p.nota?`<p class="piu">${E(p.nota)}</p>`:''}</div><div id="vd"></div><div class="giu"><button class="gr" data-ok>Comincio</button><button class="pi" data-vi>Prima guardo il video</button></div></div>`);
+ su('[data-ok]',avanti);su('[data-vi]',e=>{document.getElementById('vd').innerHTML=`<video controls playsinline autoplay src="${SITO+p.video}" poster="${SITO+p.video.replace('.mp4','.jpg')}"></video>`;e.target.hidden=true;$('video').onerror=()=>{document.getElementById('vd').innerHTML='<p class="fa">Il video non si apre. Puoi cominciare lo stesso.</p>'}})}
+function leggi(s){const{k}=SE,c=card(k,s.id);SE.fase='leggi';
+ scena(testa('idea')+`<div class="sc">${v(c.f,'pieno',E(c.t),c.t)}<div class="la"><p class="le" id="tx">${c.x}</p>${c.foto?`<figure>${c.foto.replace(/<\/?div>/g,'')}</figure>`:''}<div class="file">${c.v?ASC:''}<button class="asc" style="border-color:transparent;font-weight:400;text-decoration:underline;padding:0 4px" data-cp>Cambia le parole colorate</button></div><div class="giu"><button class="gr" data-ok>Avanti</button></div></div></div>`);
+ if(c.v)voce(c.v);su('[data-ok]',avanti);su('[data-cp]',e=>{e.currentTarget.hidden=true;cambia(k,s.id)})}
+/* le parole d'aiuto si possono cambiare, ma non serve */
+function cambia(k,id){const t=document.getElementById('tx'),c=card(k,id);let w=parole(k,id);t.className='le tocca';
+ t.innerHTML=c.x.split(/(<b>.*?<\/b>)/).map(z=>/^<b>/.test(z)?`<button data-w>${E(pul(z))}</button>`:z.split(/(\s+)/).map(y=>pul(y).length>3||/\d/.test(y)?E(y).replace(E(pul(y)),`<button data-w>${E(pul(y))}</button>`):E(y)).join('')).join('')+'<span class="piu" role="status" style="display:block;margin-top:10px" id="ps">Tocca da 2 a 4 parole. Ti torneranno utili come aiuto.</span>';
+ const agg=()=>t.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',w.includes(b.textContent)));agg();
+ t.onclick=e=>{if(!('w'in e.target.dataset))return;const x=e.target.textContent;document.getElementById('ps').textContent='Tocca da 2 a 4 parole. Ti torneranno utili come aiuto.';if(w.includes(x))w=w.filter(z=>z!==x);else if(w.length<4)w=[...w,x];else document.getElementById('ps').textContent='Sono già 4. Per cambiarne una, prima toccala per toglierla.';S.w[k+id]=w;salva();agg()}}
+function dillo(s){const{k}=SE,c=card(k,s.id),n=ess(c).length,w=parole(k,s.id);SE.fase='dillo';s.aiuto=0;
+ scena(testa('idea')+`<div class="sc"><div class="dom"><h2>${E(c.d)}</h2></div><div class="la"><p class="fa">${s.torna?'Riprova questa. Rispondi a voce.':'Rispondi a voce, con parole tue.'}</p><div class="aiu" id="ai" aria-live="polite"></div><div class="giu"><button class="gr" data-co>L’ho detto: controlla</button><button class="pi" data-ai style="visibility:hidden">Dammi un aiuto</button></div></div></div>`);
+ const b=$('[data-ai]'),box=document.getElementById('ai');tm=setTimeout(()=>b.style.visibility='',4000);
+ /* prima quante cose sono, poi le sue parole una alla volta, poi il disegno se non svela, infine la risposta */
+ const passi=[()=>box.insertAdjacentHTML('beforeend',`<p class="fa" style="font-weight:400">${n===1?'È una cosa sola.':`Sono ${n} cose.`}</p><div class="pa"></div>`),...w.map(x=>()=>box.querySelector('.pa').insertAdjacentHTML('beforeend',`<span>${E(x)}</span>`)),...(c.sv||sch(c.f)?[]:[()=>box.insertAdjacentHTML('beforeend',v(c.f,'lin','','Il disegno di questa idea, senza colori'))])];
+ const nome=()=>{const j=s.aiuto;b.textContent=j===0?'Dammi un aiuto':j<=w.length?(j===1?'Dammi una parola':'Un’altra parola'):j<passi.length?'Mostrami il disegno':'Fammi leggere la risposta'};
+ b.onclick=()=>{if(s.aiuto>=passi.length){s.letta=1;return controlla(s)}passi[s.aiuto++]();nome()};su('[data-co]',()=>controlla(s))}
+function controlla(s){const{k}=SE,c=card(k,s.id),u=ess(c),p=piu(c),si=new Set,gia=ok(k,s.id);SE.fase='contr';
+ scena(testa('idea')+`<div class="sc pic"><div id="vg" style="display:contents">${v(c.f,'lin',E(c.t),c.t)}</div><div class="la"><p class="fa">${E(c.d)}</p>${s.letta?'':'<p>Tocca quello che hai detto.</p>'}<div class="id">${u.map((x,i)=>s.letta?`<p class="le" style="margin:0">${E(x)}</p>`:`<button data-u="${i}" aria-pressed="false">${E(x)}</button>`).join('')}</div>${p.length?`<div class="piu"><p>In più, se te lo chiedono:</p><ul>${p.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`:''}${c.v?`<div class="file">${ASC}</div>`:''}<div class="giu"><p role="status" id="st" class="piu"></p><button class="gr" data-fi></button></div></div></div>`);
+ if(c.v)voce(c.v);const b=$('[data-fi]'),st=document.getElementById('st'),ult=(SE.man[s.id]||0)>=1;
+ const agg=()=>{const t=si.size===u.length,m=u.filter((_,i)=>!si.has(i));b.textContent=t?'C’era tutto: avanti':ult?'La ridico domani':si.size?'Manca qualcosa: la ridico dopo':'Non mi veniva: la ridico dopo';st.textContent=t?'Hai detto tutto.':si.size?'Manca: '+m[0]+(m.length>1?' (e altro)':''):''; const g=document.getElementById('vg');if(t&&!g.dataset.o){g.dataset.o=1;g.innerHTML=v(c.f,'apre',E(c.t),c.t)}else if(!t&&g.dataset.o){delete g.dataset.o;g.innerHTML=v(c.f,'lin',E(c.t),c.t)}};
+ if(gia&&!s.letta)st.textContent='';A('[data-u]',x=>x.onclick=()=>{const i=+x.dataset.u;si.has(i)?si.delete(i):si.add(i);x.setAttribute('aria-pressed',si.has(i));agg()});agg();b.onclick=()=>esito(s,si.size===u.length)}
+function esito(s,tutto){const{k,Q,man}=SE,id=s.id,x=S.c[k+id]||{s:0};Q.shift();x.u=gg();
+ if(tutto){SE.det.add(id);if(man[id])x.s=0;else if(s.v||!x.ok){if(s.aiuto<2)x.s=Math.min(x.s+1,4);else x.s=Math.max(1,x.s?x.s-1:1)}x.ok=1;x.q=gg(DOPO[Math.max(x.s,1)-1]);if(s.aiuto>1)x.q=gg(1)}
+ else{x.s=0;x.q=gg(1);man[id]=(man[id]||0)+1;if(man[id]<2){let j=-1,z=0;for(let i=0;i<Q.length&&z<2;i++)if(Q[i].t==='dillo'){z++;j=i}if(z<2)j=Q.findIndex(y=>y.t==='fine')-1;Q.splice(j+1,0,{t:'dillo',id,v:s.v,torna:1})}}
+ S.c[k+id]=x;salva();passo()}
+function meta({a}){const{k}=SE;SE.fase='';const n=ids(k,a).filter(id=>SE.det.has(id)).length;scena(testa('')+`<div class="la"><h2 style="font-size:32px">Prima metà fatta</h2><p class="le">Puoi fermarti qui. ${n?`Hai già detto ${n===1?'un’idea':n+' idee'}.`:''} La prossima volta riparti da questo punto.</p><div class="giu"><button class="gr" data-ok>Continuo</button><button class="pi" data-ba>Basta per oggi</button></div></div>`);su('[data-ok]',avanti);su('[data-ba]',()=>vai('#oggi'))}
+function fine(s){const{k,a,man,det,n}=SE;SE.fase='';
+ if(!s.gia){s.gia=1;if(a>=0&&fatta(k,a)&&!SE.di)S.n[gg()+k]=(S.n[gg()+k]||0)+1;if(SE.tutto)S.r[gg()+k]=1;salva()}
+ const m=Object.keys(man),d=[...det],q=parteDi(k),altra=a>=0&&n>1&&q&&(S.n[gg()+k]||0)<n&&!q.m;
+ scena(`<div class="te"><button class="tondo" data-esci>Esci</button><p>${E(D[k].nome)}</p></div><div class="la"><h1 style="font-size:32px;letter-spacing:-.02em">${altra?'Questa parte è fatta':a>=0&&!fatta(k,a)?'Ti fermi qui':'Per oggi hai finito'}</h1>${d.length?`<p class="le">Oggi hai spiegato ${d.length===1?'un’idea':d.length+' idee'}.</p>`:''}${m.length?`<div><p class="fa">Domani si riparte da qui:</p><ul style="padding-left:22px;margin-top:4px">${m.map(id=>`<li>${E(card(k,id).t)}</li>`).join('')}</ul></div>`:'<p>Le domande tornano domani, poi dopo qualche giorno.</p>'}${d.length?`<div class="tav" style="--n:6">${d.slice(0,6).map(id=>`<div class="v fat">${dis(card(k,id).f)}<p class="cap">${E(card(k,id).t)}</p></div>`).join('')}</div>`:''}<div class="giu">${altra?`<button class="gr" data-al>Parte dopo: ${E(q.p.n)}</button><button class="pi" data-ch>Basta per oggi</button>`:'<button class="gr" data-ch>Chiudi</button>'}${a>=0&&fatta(k,a)?'<button class="pi" data-ra>Racconta guardando i disegni</button>':''}</div></div>`);
+ su('[data-ch]',()=>vai('#oggi'));su('[data-ra]',()=>racconta(k,a));su('[data-al]',()=>{SE={k,a:q.a,n,Q:passiParte(k,q.a,ids(k,q.a).filter(id=>!ok(k,id))),man:{},det:new Set};passo()})}
+/* racconta: un disegno alla volta, la domanda resta scritta */
+function racconta(k,a){SE={k,a,n:1,Q:[{t:'rac'}],man:{},det:new Set};const L=ids(k,a);let i=0;location.hash!=='#racconta'&&history.pushState(null,'','#racconta');
+ const uno=()=>{const id=L[i],c=card(k,id),u=i===L.length-1;mostra(`<div class="st" style="--c:${COL[k]}"><div class="te"><button class="tondo" data-esci>Esci</button><div><h1>${E(D[k].parti[a].n)}</h1><p>Racconta: disegno ${i+1} di ${L.length}</p></div></div><div class="pz" aria-hidden="true">${L.map((_,j)=>`<i class="${j<i?'ok':j===i?'qui':''}"></i>`).join('')}</div><div class="sc">${v(c.f,'pieno','',c.sv?'Disegno':c.t)}<div class="la"><p class="fa">${E(c.d)}</p><p class="piu">Raccontalo a voce, come all’interrogazione.</p><div class="aiu" id="ai" aria-live="polite"></div><div class="giu"><button class="gr" data-pr>${u?'Ho finito':'Avanti'}</button><button class="pi" data-le>Controlla le idee</button></div></div></div></div>`);
+  su('[data-esci]',()=>vai('#materie/'+k));su('[data-pr]',()=>u?vai('#materie/'+k):(i++,uno()));
+  su('[data-le]',e=>{document.getElementById('ai').innerHTML=`<ul style="padding-left:22px">${ess(c).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;const b=e.currentTarget;b.textContent='Questa la ridico domani';b.onclick=()=>{const x=S.c[k+id];if(x){x.s=0;x.q=gg(1);salva()}b.textContent='Segnata per domani';b.disabled=true}})};uno()}
+/* ── Fisica: da un esempio svolto a farlo da solo ── */
+const num=t=>{const x=t.trim().replace(/\s/g,'').replace('.',',');return x},giusta=(t,r)=>r.split('|').some(z=>num(t).toLowerCase()===z.toLowerCase()||(/^[\d.,]+$/.test(num(t))&&/^[\d,]+$/.test(z)&&z[0]!=='='&&Math.abs(num(t).replace(',','.')-z.replace(',','.'))<1e-9));
+function esercizi(x){const[t,i]=(x||'').split('-');if(t==='m')return svolgi(ESEMPI.misti[i],'Mescolati',+i,ESEMPI.misti.length,9,'m',i);if(t&&ESEMPI.tipi[t])return svolgi(ESEMPI.tipi[t].e[i],ESEMPI.tipi[t].n,+i,4,[0,1,2,9][i],t,i);
+ mostra(`<div class="pg" style="--c:${COL.fisica}"><div class="alto"><h1>Esercizi di fisica</h1><button class="tondo" data-ind>Indietro</button></div><p style="max-width:42em">Prima guardi un esempio svolto. Poi i passaggi li scrivi tu, uno in più ogni volta.</p>${ESEMPI.tipi.map((z,t)=>`<section class="parte"><h2>${E(z.n)}</h2><div class="rg">${['Guarda un esempio svolto','Scrivi l’ultimo passaggio','Scrivi gli ultimi due','Fallo da solo'].map((w,i)=>`<button data-x="${t}-${i}"><span class="q"></span><span class="tt"><b>${w}</b>${S.f['es'+t+'-'+i]?'<span class="d">Fatto</span>':''}</span></button>`).join('')}</div></section>`).join('')}<section class="parte"><h2>Mescolati</h2><p>Da fare un altro giorno. Prima devi capire che tipo di problema è.</p><div class="rg" style="margin-top:10px">${ESEMPI.misti.map((_,i)=>`<button data-x="m-${i}"><span class="q"></span><span class="tt"><b>Problema ${i+1}</b>${S.f['esm-'+i]?'<span class="d">Fatto</span>':''}</span></button>`).join('')}</div></section><p class="piu" style="margin-top:26px">👉 I numeri di questi esercizi sono nostri: non sono quelli dei compiti.</p></div>`,'materie');
+ su('[data-ind]',()=>vai('#materie/fisica'));A('[data-x]',b=>b.onclick=()=>vai('#esercizi/'+b.dataset.x))}
+function svolgi(e,nome,i,n,vuoti,t,ix){let j=0;const R=e.r,da=Math.max(0,R.length-vuoti),mis=t==='m';
+ mostra(`<div class="st" style="--c:${COL.fisica}"><div class="te"><button class="tondo" data-esci>Esci</button><div><h1>${E(nome)}</h1><p>${mis?`Problema ${i+1} di ${n}`:vuoti===0?'Esempio svolto':vuoti===9?'Da solo':vuoti===1?'L’ultimo passaggio è tuo':'Gli ultimi due sono tuoi'}</p></div></div><div class="la"><p class="le">${E(e.x)}</p><div id="tp"></div><div id="pp" style="display:grid;gap:18px" aria-live="polite"></div><div class="giu"><button class="gr" data-ok>Avanti</button></div></div></div>`);
+ su('[data-esci]',()=>vai('#esercizi'));const box=document.getElementById('pp'),B=$('[data-ok]');
+ const chiudi=()=>{S.f['es'+t+'-'+ix]=1;salva();const dopo=+ix+1<n;B.textContent=dopo?(mis?'Problema dopo':'Prossimo'):'Ho finito';B.onclick=()=>vai(dopo?`#esercizi/${t}-${+ix+1}`:'#esercizi');box.insertAdjacentHTML('beforeend',`<p class="fa">${vuoti===0?'Adesso spiega a voce i passaggi, in ordine.':'Qual è stato il primo passo? Dillo a voce.'}</p>`)};
+ const metti=()=>{if(j>=R.length)return chiudi();const[d,f,h]=R[j],mio=j>=da;const riga=document.createElement('div');riga.className='ps';let q=0;
+  riga.innerHTML=`<p>${j+1}. ${E(d)}</p><p class="fo">${E(f).replace(/\{([^}]*)\}/g,(_,r)=>mio?`<input type="text" inputmode="${/^[\d,]/.test(r)?'decimal':'text'}" autocomplete="off" autocapitalize="off" aria-label="Passaggio ${j+1}, casella ${++q}" data-r="${r}">`:`<i>${r.split('|')[0]}</i>`)}</p>${mio?`<details><summary class="piu" style="min-height:44px;cursor:pointer">Dammi un indizio</summary><p>${E(h)}</p></details><p role="status" class="piu"></p>`:''}`;box.append(riga);j++;let prove=0;
+  if(!mio){B.textContent='Avanti';B.onclick=metti;if(j>1)riga.scrollIntoView({block:'nearest'})}
+  else{B.textContent='Controlla';const st=riga.querySelector('[role=status]'),I=[...riga.querySelectorAll('input')];if(j>1)I[0]?.focus({preventScroll:true});riga.scrollIntoView({block:'nearest'});
+   B.onclick=()=>{let ko=0;I.forEach(x=>{const g=giusta(x.value,x.dataset.r);x.classList.toggle('no',!g);if(!g)ko++});if(!ko){I.forEach(x=>x.readOnly=true);st.textContent='Giusto.';return metti()}prove++;st.textContent=I.some(x=>!x.value.trim())?'Riempi la casella tratteggiata.':'Ricontrolla la casella tratteggiata.';riga.querySelector('details').open=prove>1||riga.querySelector('details').open;if(prove>2&&!riga.querySelector('[data-es0]')){riga.insertAdjacentHTML('beforeend','<button class="pi" data-es0>Riguarda un esempio svolto</button>');riga.querySelector('[data-es0]').onclick=()=>vai('#esercizi/'+(mis?e.t:t)+'-0')}}}};
+ if(mis){document.getElementById('tp').innerHTML=`<p class="fa">Che tipo di problema è?</p><div class="id" style="margin-top:10px">${ESEMPI.tipi.map((z,q)=>`<button data-t="${q}" aria-pressed="false">${E(z.n)}</button>`).join('')}</div><p role="status" class="piu" style="margin-top:8px"></p>`;B.hidden=true;const st=$('#tp [role=status]');A('[data-t]',b=>b.onclick=()=>{if(+b.dataset.t===e.t){A('[data-t]',x=>x.hidden=x!==b);b.setAttribute('aria-pressed','true');st.textContent='';B.hidden=false;metti()}else st.textContent='Guarda che cosa ti chiede: '+ESEMPI.tipi[b.dataset.t].q+' Qui è così?'})}else metti()}
+pagina();
 </script>
 </body>
 </html>
