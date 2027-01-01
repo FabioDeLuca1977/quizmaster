@@ -24,7 +24,7 @@
 <script src="data/registry.js"></script>
 <script src="data/ripasso.js?v=37"></script>
 <script src="data/verifiche.js?v=37"></script>
-<script src="data/argomenti.js?v=37"></script>
+<script src="data/argomenti.js?v=38"></script>
 <script src="data/tabella.js?v=39"></script>
 <script src="data/studia.js?v=37"></script>
 <script src="data/inglese/lezioni.js"></script>
@@ -96,7 +96,7 @@
 <!-- SPAGNOLO — reading esame -->
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
 
 /* ═══════════════════════════════════════════════════════
    DESIGN — «social & storie»
@@ -700,6 +700,21 @@ span.cz { min-width:0; cursor:default; } .cz.ok { border:2px solid #0b7a4b; back
 .so li.s0 { opacity:.7; }
 .so p { margin:8px 0; }
 .so a { color:inherit; display:inline-flex; align-items:center; min-height:44px; font-weight:800; }
+/* ════════ CARTA: home, materie e progressi come nel prototipo «Tavole» ════════ */
+body.carta { --bg:#fff; --card:#fff; --card2:#eceef3; --ln:#d9dce5; --ln2:#767c8c; --tx:#14161f; --mu:#4b5060; --mu2:#4b5060; background:#fff; color:#14161f; font-family:Lexend,system-ui,sans-serif; }
+body.carta .wm em { color:#6d28d9; } body.carta .btn-f { background:#14161f; color:#fff; border-radius:8px; } body.carta .mark { background:#14161f; color:#fff; } body.carta .install { color:#4b5060; } body.carta .hello { letter-spacing:-.02em; font-size:1.7rem; font-weight:800; }
+body.carta :is(.sec-sw) { background:#eceef3; border:0; border-radius:12px; } body.carta .sec-sw button { color:#4b5060; border-radius:9px; } body.carta .sec-sw button.on { background:#14161f; color:#fff; }
+body.carta :is(.rip-item,.og-l,.act,.pg-s,.resume,.back,.btn-o,.install b,.fasi button,.who) { color:#14161f; } body.carta .btn-o { background:#eceef3; }
+body.carta :is(.rip-item,.arg,.rip-det summary,.act) { border:2px solid #14161f; border-radius:8px; background:#fff; } body.carta .rip-item.big .rip-play { background:color-mix(in srgb, var(--acc) 22%, #fff); }
+body.carta .og { border:3px solid #14161f; border-radius:8px; background:color-mix(in srgb, var(--acc) 20%, #fff); color:#14161f; padding:16px; } body.carta .og h2 { font-size:1.5rem; font-weight:800; } body.carta .og-go { background:#14161f; color:#fff; border-radius:8px; } body.carta .og-r { color:#14161f; } body.carta .og.fine { background:#dff3e5; }
+body.carta .arg { border-width:3px; padding:0; overflow:hidden; margin-bottom:16px; } .ar-t { display:flex; gap:12px; align-items:center; padding:12px; border-bottom:3px solid #14161f; box-shadow:inset 7px 0 0 var(--acc); padding-left:19px; } .ar-t > div:last-child { min-width:0; flex:1; }
+.ar-c { flex:0 0 92px; height:92px; border:2px solid #14161f; background:#fff; display:grid; place-items:center; overflow:hidden; font-size:2.6rem; color:#14161f; } .ar-c :is(img,svg) { width:100%; height:100%; object-fit:cover; display:block; } .ar-c svg { object-fit:contain; padding:5px; }
+.ar-t .ar-m { font-size:.92rem; } .ar-t .ar-q { color:#14161f !important; font-weight:700 !important; margin-top:3px; } body.carta .arg h3 { font-size:1.2rem; font-weight:800; line-height:1.2; }
+body.carta .arg .fasi { margin:0; padding:10px; } body.carta .fasi button { border-radius:8px; min-height:104px; padding:10px 4px; background:color-mix(in srgb, var(--acc) 14%, #fff); } body.carta .fasi b { font-weight:800; font-size:1.06rem; } body.carta .fasi small { color:#4b5060; }
+body.carta .ver-step b, body.carta .rip-topic { color:#14161f; } body.carta .rip-item.seen .rip-play { background:#a7e3bf; }
+.ver-hd,.rip-det { overflow-wrap:break-word; }
+@media (min-width:900px) { body.carta .wrap { max-width:960px; } .ar-g { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; } body.carta .ar-g .arg { margin:0; } }
+@media (max-width:420px) { .ar-c { flex-basis:78px; height:78px; } }
 </style>
 </head>
 <body>
@@ -1239,6 +1254,12 @@ function subjList() {
     .sort((a, b) => (a.ora.length ? 0 : 1) - (b.ora.length ? 0 : 1) || (a.ora.map(x => x.fino).sort()[0] || '').localeCompare(b.ora.map(x => x.fino).sort()[0] || ''));
 }
 const inFase = (a, f) => { const z = FASI.find(x => x[0] === f)[4]; return a.its.filter(x => z.includes(sezOf(x))).length + (f === 'verifica' ? a.ts.length : 0); };
+// la figura di ogni argomento: presa dalle schede di «Studia»; dove non c'è, l'icona della materia
+const COPERTINE = { green:'green:1.1', persiane:'storia:3.0', misura:'fisica:0.4', epica:'epica:4.2', poleis:'poleis:4.3', sparta:'sparta:1.0', micenei:'arte:0.0', g3:'g3:0.0', triangoli:'geometria:2.1', criteri:'geometria:3.0', assiomi:'geometria:4.1', espressioni:'espressioni:0.1' };
+const copertina = (a, s) => { const m = /^(\w+):(\d+)\.(\d+)$/.exec(COPERTINE[a.id] || ''), f = m && window.STUDIA?.[m[1]]?.parti[m[2]]?.i[m[3]]?.[3];
+  return `<div class="ar-c" aria-hidden="true">${/<(img|svg)/.test(f || '') ? f.replace(/src="(?!http|\.\.)/g, 'src="ripasso/').replace(/src="\.\.\//g, 'src="') : a.id === 'myday' ? '⏰' : s.icon}</div>`; };
+const perQuando = a => { const d = a.per ?? a.fino; if (!d) return ''; const x = dayOf(d); return `Per ${GIORNI_IT[x.getDay()]} ${x.getDate()} ${x.toLocaleDateString('it-IT', { month:'long' })}${verDays({ date:d })}`; };
+const cartaArg = (s, a) => `<section class="arg" style="--acc:${s.color}"><div class="ar-t">${copertina(a, s)}<div><p class="ar-m">${cap(s.id)}</p><h3>${escHtml(a.t)}</h3><p class="ar-q">${perQuando(a) || escHtml(a.sub || '')}</p></div></div>${fasiBtn(s.id, a)}</section>`;
 // i tre pulsanti; se una parte non c'è, si dice
 const fasiBtn = (subj, a) => `<div class="fasi">${FASI.map(([k, ico, n, d]) => { const c = inFase(a, k);
   return `<button ${c ? `onclick="openRipasso('${subj}','${a.id}','${k}')"` : 'disabled'}><span class="fa-i" aria-hidden="true">${ico}</span><b>${n}</b><small>${!c ? 'Qui non c’è ancora' : k === 'sintesi' && !a.its.some(x => x.sez === 'mappa') ? 'Tutto in breve' : d}</small></button>`; }).join('')}</div>`;
@@ -1259,7 +1280,7 @@ function openRipasso(subj, top, fase) {
       G.ripTop = null;
       bk.textContent = '← Materie'; bk.onclick = () => openRipasso();
       const ora = tp.filter(x => x.ora), poi = tp.filter(x => x.poi && !x.arc), arc = tp.filter(x => x.arc && !x.ora), alt = tp.filter(x => !x.ora && !x.poi && !x.arc), f = x => riga(s.icon, s.color, x.t, x.sub, `openRipasso('${subj}','${x.id}')`);
-      el.innerHTML = `<h2 class="rip-h">${s.icon} ${cap(subj)}</h2>` + [['Adesso', ora], ['Più avanti', poi], ['Altri argomenti', alt]].map(([n, L]) => L.length ? `<div class="lbl">${n}</div>` + L.map(n === 'Altri argomenti' ? f : x => `<section class="arg" style="--acc:${s.color}"><h3>${escHtml(x.t)}</h3>${x.sub ? `<p>${escHtml(x.sub)}</p>` : ''}${fasiBtn(subj, x)}</section>`).join('') : '').join('') +
+      el.innerHTML = `<h2 class="rip-h">${s.icon} ${cap(subj)}</h2>` + [['Adesso', ora], ['Più avanti', poi], ['Altri argomenti', alt]].map(([n, L]) => L.length ? `<div class="lbl">${n}</div>` + L.map(n === 'Altri argomenti' ? f : x => cartaArg(s, x)).join('') : '').join('') +
         (ora.length + poi.length + alt.length ? '' : '<p class="rip-sub">Adesso qui non c’è niente da fare.</p>') +
         (arc.length ? `<details class="rip-det"${G.arcOp ? ' open' : ''}><summary>📦 Già fatti <small>${arc.length}</small></summary><p class="rip-sub">Sono finiti. Aprili solo se vuoi ripassare.</p>${arc.map(f).join('')}</details>` : '') +
         (tp.some(x => x.ts.length) ? `<button class="btn btn-o rip-tutti" onclick="selSubj('${subj}')">Tutti i quiz di ${cap(subj)}</button>` : '');
@@ -1327,17 +1348,22 @@ function buildVerHome() {
       (!n && x.a.length > 1 ? '<p class="og-n">Giornata difficile? Basta questa.</p>' : '');
   } else o += `<div class="og fine" ${G.fatto ? 'role="status"' : ''}><h2>${finito ? 'Per oggi hai finito' : x ? escHtml(x.l || 'Oggi niente da fare') : 'Oggi niente in tabella'}</h2>${finito ? '<p>Hai fatto tutte le cose di oggi. Puoi fermarti qui.</p>' : ''}</div>`;
   const altre = x ? x.a.map((a, m) => ({ a, m })).filter(z => z.m !== n) : [];
-  if (altre.length) o += `<div class="lbl">${finito ? 'Fatte oggi' : 'Le altre di oggi'}</div>` + altre.map(({ a, m }) => { const ok = S[tabId(a)];
-    return `<button class="og-l ${ok ? 'ok' : ''}" style="--acc:${col(a)}" onclick="inizia(${i},${m})"><span aria-hidden="true">${ok ? '✓' : m + 1}</span><span><b>${escHtml(a[0])}</b> ${escHtml(a[1])}${ok ? '<i class="og-v"> (fatto)</i>' : ''}</span></button>`; }).join('');
+  if (altre.length) o += `<details class="rip-det"><summary>${finito ? 'Fatte oggi' : 'Le altre di oggi: ' + [...new Set(altre.map(z => z.a[0]))].map(escHtml).join(', ')}</summary>` + altre.map(({ a, m }) => { const ok = S[tabId(a)];
+    return `<button class="og-l ${ok ? 'ok' : ''}" style="--acc:${col(a)}" onclick="inizia(${i},${m})"><span aria-hidden="true">${ok ? '✓' : m + 1}</span><span><b>${escHtml(a[0])}</b> ${escHtml(a[1])}${ok ? '<i class="og-v"> (fatto)</i>' : ''}</span></button>`; }).join('') + '</details>';
+  // le materie da fare: per ognuna Studio, Verifica, Sintesi
+  const mat = subjList().flatMap(s => s.tp.filter(a => a.ora || (a.poi && !a.arc)).map(a => ({ s, a }))).sort((p, q) => ((p.a.per ?? p.a.fino) || '9').localeCompare((q.a.per ?? q.a.fino) || '9'));
+  const mo = mat.filter(z => z.a.ora && z.a.per !== ''), ms = mat.filter(z => z.a.ora && z.a.per === ''), mp = mat.filter(z => z.a.poi);
+  if (mo.length) o += '<div class="lbl">Scegli la materia e che cosa vuoi fare</div><div class="ar-g">' + mo.map(z => cartaArg(z.s, z.a)).join('') + '</div>';
+  [['Più avanti', mp], ['Senza una data', ms]].forEach(([t, L]) => { if (L.length) o += `<details class="rip-det"><summary>${t}: ${L.map(z => escHtml(z.a.t)).join(', ')}</summary><div class="ar-g">${L.map(z => cartaArg(z.s, z.a)).join('')}</div></details>`; });
   // quello che è rimasto indietro (una cosa, la più urgente) e, a giornata finita, quello che si può anticipare
   const dopo = (v, dove, segno) => `<button class="og-l" style="--acc:${col(v.a)}" onclick="inizia(${v.k},${v.n})"><span aria-hidden="true">${segno}</span><span><b>${escHtml(v.a[0])}</b> ${escHtml(v.a[1])} <span class="og-d">${v.a[2]} minuti, ${dove} ${GIORNI_IT[dayOf(v.d).getDay()]} ${dayOf(v.d).getDate()}</span></span></button>`;
   const ind = G_.length ? TABELLA.indietro(S, k) : [], av = G_.length && n < 0 ? TABELLA.avanti(S, k) : [];
-  if (ind.length) o += '<div class="lbl">Da recuperare, una alla volta</div>' + dopo(ind[0], 'era di', '↺') + (ind.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#indietro">Vedi le altre da recuperare</a>' : '');
-  if (av.length) o += '<div class="lbl">Se vuoi andare avanti</div>' + dopo(av[0], 'è di', '›') + (av.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#avanti">Scegli un’altra cosa</a>' : '');
+  if (ind.length) o += `<details class="rip-det"><summary>Da recuperare, una alla volta <small>${ind.length}</small></summary>` + dopo(ind[0], 'era di', '↺') + (ind.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#indietro">Vedi le altre da recuperare</a>' : '') + '</details>';
+  if (av.length) o += '<details class="rip-det"><summary>Andare avanti con la tabella</summary>' + dopo(av[0], 'è di', '›') + (av.length > 1 ? '<a class="og-t og-p" href="ripasso/tabella-di-lavoro.html#avanti">Scegli un’altra cosa</a>' : '') + '</details>';
   const ver = finito ? [] : (window.VERIFICHE || []).filter(v => !v.page && v.date && dayOf(v.date) >= t0).sort((a, b) => a.date < b.date ? -1 : 1);
   const riga = v => { const s = verSubj(v);
     return `<button class="rip-item big" style="--acc:${s.subjectColor}" onclick="openVer('${v.id}')"><span class="rip-play">${v.icon || s.subjectIcon}</span><span class="rip-txt"><b>${escHtml(v.title)}</b><span>${escHtml(v.when)}${verDays(v)}</span></span><span class="rip-go" aria-hidden="true">›</span></button>`; };
-  if (ver.length) o += '<div class="lbl">La prossima verifica</div>' + riga(ver[0]) + (ver.length > 1 ? `<details class="rip-det"><summary>Vedi tutte</summary>${ver.slice(1).map(riga).join('')}</details>` : '');
+  if (ver.length) o += `<details class="rip-det"><summary>Le prossime verifiche <small>${ver.length}</small></summary>${ver.map(riga).join('')}</details>`;
   if (G_.length) o += '<a class="og-t" href="ripasso/tabella-di-lavoro.html#tutti">Tutti i giorni della tabella</a>';
   el.innerHTML = o;
 }
@@ -2598,6 +2624,7 @@ function showScr(id) {
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
   document.body.classList.toggle('story', ['s-quiz','s-res','s-login'].includes(id));
+  document.body.classList.toggle('carta', ['s-home','s-rip','s-ver','s-prog'].includes(id));
   if (id !== 's-quiz') closeSheet();
   if (id === 's-login') setColor(DEF_ACC);
   window.scrollTo(0,0);

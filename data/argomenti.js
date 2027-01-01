@@ -4,6 +4,7 @@
 //  - t: nome;  sub: capitolo o pagine
 //  - fino: fino a questo giorno sta in «Adesso», poi passa da solo nell’archivio «Già fatti»
 //  - fatto: true = argomento finito senza data: sta nell’archivio «Già fatti»
+//  - per: (facoltativo) la data da mostrare, se è diversa da «fino»; "" = nessuna data
 //  - da: (facoltativo) entra in «Adesso» solo da questo giorno
 //  - topics: valori di "topic" in ripasso.js;  tests: id dei quiz
 //  Un topic o un quiz non elencato qui compare in fondo alla materia, in «Altro».
@@ -17,7 +18,7 @@ window.ARGOMENTI = {
     { id: "misure", fatto: true, t: "Grandezze e misure", sub: "Cap. 1", tests: ["misure-cap1", "misure-cap1-problemi", "scienze-giochi"] }
   ],
   "storia": [
-    { id: "persiane", t: "Le guerre persiane", sub: "Slide e libro, pp. 214-220", fino: "2027-01-21", topics: ["Le guerre persiane (per giovedì 7 gennaio)"] },
+    { id: "persiane", t: "Le guerre persiane", sub: "Slide e libro, pp. 214-220", fino: "2027-01-21", per: "2027-01-07", topics: ["Le guerre persiane (per giovedì 7 gennaio)"] },
     { id: "poleis", t: "Minoici, Micenei e le poleis", sub: "Cap. 5 e 6", da: "2027-01-11", fino: "2027-01-21", topics: ["Cap. 5-6 · Minoici, Micenei e Grecia delle poleis"] },
     { id: "sparta", t: "Sparta e Atene", sub: "Cap. 7", da: "2027-01-15", fino: "2027-01-21", topics: ["Cap. 7 · Sparta e Atene (per mercoledì 9 e giovedì 10)"] },
     { id: "geostoria", fatto: true, t: "Egizi, Ebrei, Fenici, popolazione", sub: "Geostoria", topics: ["Verifica di geostoria · Egizi, Ebrei, Fenici, demografia"], tests: ["geostoria-unico"] },
@@ -30,7 +31,7 @@ window.ARGOMENTI = {
   ],
   "matematica": [
     { id: "g3", t: "Rette perpendicolari e parallele", sub: "Geometria, cap. G3", fino: "2027-01-07", topics: ["Geometria · cap. G3 Rette perpendicolari e parallele"] },
-    { id: "triangoli", t: "I triangoli", sub: "Geometria, cap. G2", fino: "2027-01-07",
+    { id: "triangoli", t: "I triangoli", sub: "Geometria, cap. G2", fino: "2027-01-07", per: "",
       topics: ["Geometria · cap. G2 Triangoli", "Geometria · compito di mercoledì 16 dicembre", "Geometria · le dimostrazioni"], tests: ["geometria-simulazione"] },
     { id: "criteri", t: "I criteri di congruenza", sub: "Geometria", topics: ["Geometria euclidea · criteri di congruenza"], items: ["pdf-2"], tests: ["bma-1", "criteri-1", "criteri-2", "criteri-3"] },
     { id: "assiomi", t: "Gli assiomi", sub: "Geometria, cap. G1", topics: ["Geometria euclidea · cap. G1"], items: ["html-1", "pdf-1"], tests: ["assiomi-completa-1", "assiomi-completa-2", "assiomi-g1", "assiomi-g1-enunciati"] },
@@ -47,7 +48,7 @@ window.ARGOMENTI = {
     { id: "narrativo", t: "Il testo narrativo", sub: "Antologia", topics: ["Antologia · il testo narrativo"], tests: ["ant-modello", "ant-sequenze", "ant-spazio-personaggi", "ant-voce", "ant-parole", "ant-stili", "ant-verifica"] }
   ],
   "inglese": [
-    { id: "myday", t: "My day", sub: "Vocaboli, ore, present simple", fino: "2027-01-31",
+    { id: "myday", t: "My day", sub: "Vocaboli, ore, present simple", fino: "2027-01-31", per: "",
       topics: ["My day: vocaboli, ore, present simple (schede di dicembre)", "Daily routine · scheda del prof (1 dicembre)", "Word list p. 146 (per il 4 dicembre)"], tests: ["en-present-simple", "en-avverbi"] },
     { id: "schede", t: "Esercizi sulle schede", sub: "Dalle schede dell’insegnante: 12 parti", topics: ["Esercizi sulle schede dell’insegnante"], items: ["en-gt-1", "en-l1", "en-l2", "en-l3", "en-l4"] },
     { id: "regole", fatto: true, t: "Le regole di base", sub: "To be, have got, plurali, possessivi", topics: ["Grammar test · venerdì 27 novembre", "Da stampare", "Ripasso generale di grammatica"], tests: ["en-be-have", "en-plurali", "en-possessivi", "en-continuous", "en-verifica"] },
