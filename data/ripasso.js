@@ -788,7 +788,7 @@ window.REVIEW = [
     "icon": "🏃",
     "color": "#c2410c",
     "items": [
-      { "id": "map-sm-test", "sez": "mappa", "topic": "Verifica di giovedì 10 dicembre", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=motorie", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
+      { "id": "map-sm-test", "sez": "mappa", "topic": "Verifica di giovedì 10 dicembre", "title": "🗺️ La mappa con la voce", "html": "ripasso/sintesi.html#a=motorie", "pages": "Tutto l’argomento in una mappa. Guarda il video, poi tocca quello che vuoi rivedere" },
       { "id": "sm-test", "sez": "es", "topic": "Verifica di giovedì 10 dicembre", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=motorie", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "sm-scheda", "topic": "Verifica di giovedì 10 dicembre", "title": "🏃 Il linguaggio delle scienze motorie: la scheda", "html": "ripasso/scienze-motorie-linguaggio.html", "pages": "Assi, piani, atteggiamenti, posizioni, movimenti, ossa e muscoli (dalle slide del prof)" },
       { "id": "sm-scheda-pdf", "topic": "Verifica di giovedì 10 dicembre", "title": "🖨️ La scheda da stampare (3 pagine)", "pdf": "stampa/scienze-motorie-linguaggio.pdf", "pdfPages": 3, "pages": "Tutte le schermate su carta, con i nomi di ossa e muscoli" }
@@ -816,7 +816,7 @@ window.REVIEW = [
     "icon": "🇬🇧",
     "color": "#7c3aed",
     "items": [
-      { "id": "map-en-schede-test", "sez": "mappa", "topic": "Esercizi sulle schede dell’insegnante", "title": "🗺️ La mappa", "html": "ripasso/sintesi.html#a=schede", "pages": "Tutto l’argomento in una mappa. Tocca quello che vuoi rivedere" },
+      { "id": "map-en-schede-test", "sez": "mappa", "topic": "Esercizi sulle schede dell’insegnante", "title": "🗺️ La mappa con la voce", "html": "ripasso/sintesi.html#a=schede", "pages": "Tutto l’argomento in una mappa. Guarda il video, poi tocca quello che vuoi rivedere" },
       { "id": "en-schede-test", "sez": "es", "topic": "Esercizi sulle schede dell’insegnante", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=inglese", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
       { "id": "map-myday-test", "sez": "mappa", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "🗺️ La mappa con la voce", "html": "ripasso/sintesi.html#a=myday", "pages": "Tutto l’argomento in una mappa. Guarda il video, poi tocca quello che vuoi rivedere" },
       { "id": "myday-test", "sez": "es", "topic": "My day: vocaboli, ore, present simple (schede di dicembre)", "title": "❓ Test a domande", "html": "ripasso/allenati.html#a=inglese", "pages": "Frasi da completare, frasi da unire, risposte da scegliere" },
