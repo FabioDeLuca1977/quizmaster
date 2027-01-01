@@ -46,7 +46,7 @@ const libro=e=>{S.e[pa+'.'+coda[es]]=1;save();return `<p class="ms" role="status
 function parti(a,solo){pa=a;coda=solo||P[a].e.map((_,j)=>j);salt=[];es=0;apri()}
 function apri(){ri=0;er=0;fatte=[];const e=P[pa].e[coda[es]];tr=S.d[pa+'.'+coda[es]]||[];
   mostra(testa(A.lista?`Come il n. ${e.n} del libro`:`Esercizio ${es+1} di ${coda.length}`)+`<p class="dove">Parte ${pa+1}: ${P[pa].n}</p><div class="co"><div><h2>${e.t}</h2><p class="es">${bello(e.x)}</p>${e.g?`<div class="fig">${e.g}</div>`:''}<div id="ri"></div><div id="az"></div></div>
-  <div class="fo"><p class="fa">Il tuo foglio per i calcoli</p><button class="b" id="ap" data-foglio>Apri il foglio</button><div id="fg" hidden><div class="st"><button class="b" data-penna aria-pressed="true">Penna</button><button class="b" data-gomma aria-pressed="false">Gomma</button><button class="b" data-ind>Annulla</button><button class="b" data-pul>Foglio nuovo</button></div><canvas id="cv" aria-label="Foglio a quadretti per scrivere a mano"></canvas></div></div></div>`,1);
+  <div class="fo"><p class="fa">Il tuo foglio per i calcoli</p><button class="b" id="ap" data-foglio>Apri il foglio</button><div id="fg" hidden><div class="st"><button class="b" data-penna aria-pressed="true">Penna</button><button class="b" data-riga aria-pressed="false">Riga</button><button class="b" data-gomma aria-pressed="false">Gomma</button><button class="b" data-ind>Annulla</button><button class="b" data-pul>Foglio nuovo</button></div><p class="dove" id="ar" hidden>Linea dritta: parti da un punto, trascina e lascia dove finisce.</p><canvas id="cv" aria-label="Foglio a quadretti per scrivere a mano"></canvas></div></div></div>`,1);
   righe();if(innerWidth>=700||tr.length)foglio()}
 function righe(fuoco){const e=P[pa].e[coda[es]];sl=[];
   document.getElementById('ri').innerHTML=e.r.slice(0,ri+1).map((r,j)=>{S.t=fatte[j];const ok=j<ri;return `<div class="li ${ok?'ok':'on'}"><small>${bello(r[0])}${ok?' ✓':''}</small><div class="ri">${riga(r[1],ok?'ok':'')}</div></div>`}).join('');delete S.t;
@@ -64,12 +64,18 @@ function controlla(){const r=P[pa].e[coda[es]].r[ri],inp=[...M.querySelectorAll(
 function dopo(){es++;if(es<coda.length)return apri();S.f[pa]=1;save();
   mostra(testa('Fatto')+`<h1>Hai finito</h1>${salt.length?`<p>Questi li hai lasciati per dopo. Puoi rifarli con chi ti aiuta:</p>${salt.map(j=>`<p class="es">${P[pa].e[j].t}</p>`).join('')}<button class="go" data-ancora>Riprova questi</button>`:'<p>Hai scritto tutti i passaggi.</p>'}${P[pa+1]?`<button class="go no" data-parte="${pa+1}">Parte dopo: ${P[pa+1].n}</button>`:''}${torna()||'<button class="go no" data-menu>Per ora basta</button>'}`)}
 /* ---- il foglio a quadretti: tratti {g:gomma, p:[x,y,…]} in larghezza 1000 ---- */
-let tr=[],cur=null,gomma=false,cx=null,penna=false;
-function foglio(){document.getElementById('ap').hidden=true;document.getElementById('fg').hidden=false;gomma=false;const c=document.getElementById('cv');misura();
-  c.onpointerdown=e=>{if(e.pointerType==='pen'&&!penna){penna=true;c.style.touchAction='pan-y'}if(penna&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch{}cur={g:gomma||e.buttons===32?1:0,p:[]};tr.push(cur);punto(e)};
-  c.onpointermove=e=>{if(!cur||(penna&&e.pointerType==='touch'))return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(punto)};
-  c.onpointerup=c.onpointercancel=()=>{if(!cur)return;cur=null;S.d[pa+'.'+coda[es]]=tr;save()}}
+let tr=[],cur=null,gomma=false,rigaOn=false,cx=null,penna=false;
+function foglio(){document.getElementById('ap').hidden=true;document.getElementById('fg').hidden=false;gomma=rigaOn=false;const c=document.getElementById('cv');misura();
+  c.onpointerdown=e=>{if(e.pointerType==='pen'&&!penna){penna=true;c.style.touchAction='pan-y'}if(penna&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch{}cur={g:gomma||e.buttons===32?1:0,p:[]};if(rigaOn&&!cur.g){cur.r=1;cur.p=[...attacca(e),0,0];cur.p[2]=cur.p[0];cur.p[3]=cur.p[1];tr.push(cur);return}tr.push(cur);punto(e)};
+  c.onpointermove=e=>{if(!cur||(penna&&e.pointerType==='touch'))return;if(cur.r){const q=attacca(e,cur.p);cur.p[2]=q[0];cur.p[3]=q[1];return ridis()}const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(punto)};
+  c.onpointerup=c.onpointercancel=()=>{if(!cur)return;if(cur.r&&Math.hypot(cur.p[2]-cur.p[0],cur.p[3]-cur.p[1])<15){tr.pop();ridis()}cur=null;S.d[pa+'.'+coda[es]]=tr;save()}}
 function misura(){const c=document.getElementById('cv');if(!c||!c.offsetWidth)return;const d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;cx=c.getContext('2d');cx.lineCap=cx.lineJoin='round';ridis()}
+/* la riga si aggancia: alle punte delle altre linee, agli incroci dei quadretti, all'orizzontale e alla verticale */
+function attacca(e,da){const c=document.getElementById('cv'),b=c.getBoundingClientRect(),k=1000/c.clientWidth;let x=e.clientX-b.left-2,y=e.clientY-b.top-2,m=14,v=null;
+  for(const t of tr)if(t.r&&t!==cur)for(let i=0;i<4;i+=2){const d=Math.hypot(t.p[i]/k-x,t.p[i+1]/k-y);if(d<m){m=d;v=[t.p[i],t.p[i+1]]}}if(v)return v;
+  const gx=Math.round(x/26)*26,gy=Math.round(y/26)*26;if(Math.hypot(gx-x,gy-y)<9){x=gx;y=gy}
+  else if(da){const X=da[0]/k,Y=da[1]/k,dx=Math.abs(x-X),dy=Math.abs(y-Y);if(dy<dx*.08)y=Y;else if(dx<dy*.08)x=X}
+  return[Math.round(x*k),Math.round(y*k)]}
 function punto(e){const c=e.target,b=c.getBoundingClientRect(),k=1000/c.clientWidth;cur.p.push(Math.round((e.clientX-b.left-2)*k),Math.round((e.clientY-b.top-2)*k));segno(cur,Math.max(0,cur.p.length-4))}
 function segno(t,da=0){const k=cx.canvas.width/1000,d=devicePixelRatio||1;cx.globalCompositeOperation=t.g?'destination-out':'source-over';cx.strokeStyle='#1e3a8a';cx.lineWidth=(t.g?28:3)*d;cx.beginPath();cx.moveTo(t.p[da]*k,t.p[da+1]*k);for(let i=da;i<t.p.length;i+=2)cx.lineTo(t.p[i]*k+.01,t.p[i+1]*k);cx.stroke()}
 function ridis(){cx.clearRect(0,0,cx.canvas.width,cx.canvas.height);tr.forEach(t=>segno(t))}
@@ -78,7 +84,7 @@ let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWid
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input.k'))return;e.preventDefault();const l=[...M.querySelectorAll('input.k')],v=l.find(k=>!k.value.trim());v?v.focus():controlla()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('menu'in d)A.lista&&M.querySelector('.co')?elenco(pa):menu();else if('parte'in d)(A.lista?elenco:parti)(+d.parte);else if('da'in d)parti(pa,P[pa].e.map((_,j)=>j).slice(+d.da));else if('ok'in d)controlla();else if('dopo'in d)dopo();else if('salta'in d){salt.push(coda[es]);dopo()}else if('ancora'in d)parti(pa,salt);
-  else if('foglio'in d)foglio();else if('penna'in d||'gomma'in d){gomma='gomma'in d;M.querySelector('[data-penna]').setAttribute('aria-pressed',!gomma);M.querySelector('[data-gomma]').setAttribute('aria-pressed',gomma)}
+  else if('foglio'in d)foglio();else if('penna'in d||'gomma'in d||'riga'in d){gomma='gomma'in d;rigaOn='riga'in d;M.querySelector('[data-penna]').setAttribute('aria-pressed',!gomma&&!rigaOn);M.querySelector('[data-riga]').setAttribute('aria-pressed',rigaOn);document.getElementById('ar').hidden=!rigaOn;M.querySelector('[data-gomma]').setAttribute('aria-pressed',gomma)}
   else if('ind'in d||'pul'in d){'ind'in d?tr.pop():tr.length=0;S.d[pa+'.'+coda[es]]=tr;save();ridis()}});
 if(H.get('p')!==null&&P[+H.get('p')])(A.lista?elenco:parti)(+H.get('p'));else menu();
 </script></body></html>
