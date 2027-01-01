@@ -37,13 +37,13 @@ window.VERIFICHE = [
       { k: "Da sabato 2 a lunedì 4 · Studia", d: "Una parte al giorno, circa 15 minuti",
         items: ["fis-studia", "fis-riass"] },
       { k: "Sabato 9 · Studia, poi esercizi", d: "Le ultime due parti. Pausa. Poi le regole per gli esercizi, p. 73 n. 26 e p. 74 n. 29",
-        items: ["fis-studia", "fis-es-p73-pdf", "fis-es-p73"] },
+        items: ["fis-studia", "fis-es-p73-pdf", "fis-libro"] },
       { k: "Domenica 10 · Le domande che tornano, poi esercizi", d: "Circa 10 minuti di domande. Pausa. Poi p. 73 n. 19 e 20",
-        items: ["fis-studia", "fis-es-p73"] },
+        items: ["fis-studia", "fis-libro"] },
       { k: "Lunedì 11 · Le domande che tornano", d: "Circa 10 minuti, a libro chiuso",
         items: ["fis-studia"] },
       { k: "Martedì 12 e mercoledì 13", d: "Gli esercizi dove ti sei fermato. Mercoledì «Ripeti tutto»",
-        items: ["fis-es-p73", "fis-studia"] }
+        items: ["fis-libro", "fis-studia"] }
     ]
   },
   {
@@ -161,7 +161,7 @@ window.VERIFICHE = [
       { k: "2 · Storia a voce", d: "Le 3 domande di Sparta alla fine della sintesi, senza guardare",
         items: ["sto7-sintesi-html"] },
       { k: "3 · Fisica (se c'è tempo)", d: "Esercizi di p. 73: n. 19, 20, 26, 29 (il 29 è a p. 74; sono per giovedì). Comincia dal 26",
-        items: ["fis-es-p73-pdf", "fis-es-p73"] }
+        items: ["fis-es-p73-pdf", "fis-libro"] }
     ]
   },
   {
@@ -182,7 +182,7 @@ window.VERIFICHE = [
       { k: "3 · Scienze motorie", d: "Ripassa la scheda e rispondi alle 3 domande finali: domani c'è la verifica",
         items: ["sm-scheda"] },
       { k: "4 · Fisica", d: "Gli esercizi di p. 73-74 (n. 19, 20, 26, 29), se martedì non li hai finiti",
-        items: ["fis-es-p73-pdf", "fis-es-p73"] }
+        items: ["fis-es-p73-pdf", "fis-libro"] }
     ]
   },
   {
@@ -231,11 +231,11 @@ window.VERIFICHE = [
       { k: "Venerdì 11", d: "Slide da 1 a metà: strumenti, portata, sensibilità, errori. Poi le domande ✋",
         items: ["fis-slide-m1", "fis-pdf-m1"] },
       { k: "Sabato 12", d: "Valore medio ed errore assoluto. Rifai l'esercizio 26 senza aiuti",
-        items: ["fis-html-m1", "fis-es-p73"] },
+        items: ["fis-html-m1", "fis-libro"] },
       { k: "Lunedì 14", d: "Cifre significative e come si scrive una misura. Rifai il 20",
-        items: ["fis-html-m1", "fis-es-p73"] },
+        items: ["fis-html-m1", "fis-libro"] },
       { k: "Martedì 15", d: "Incertezza relativa e percentuale. Rifai il 29 e il 19",
-        items: ["fis-html-m1", "fis-es-p73"] },
+        items: ["fis-html-m1", "fis-libro"] },
       { k: "Mercoledì 16", d: "Con il tutor: fatti interrogare su tutto il capitolo e guarda il voto",
         items: ["fis-interr-m1"] }
     ]
