@@ -20,12 +20,12 @@ input.k:focus{border-color:var(--c);outline:3px solid #bfdbfe}input.k.no{border-
 canvas{display:block;width:100%;height:430px;border:2px solid #94a3b8;border-radius:12px;background-color:#fff;background-image:linear-gradient(#dbe4ee 1px,transparent 1px),linear-gradient(90deg,#dbe4ee 1px,transparent 1px);background-size:26px 26px;touch-action:none;cursor:crosshair}
 @media(min-width:900px){main.due{max-width:1180px}.due .co{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.due .fo{position:sticky;top:10px;margin-top:8px}.due canvas{height:min(66vh,640px)}}
 </style></head><body><main id="m"></main>
-<script src="../data/scrivi.js"></script>
+<script src="../data/scrivi.js?v=2"></script>
 <script>
 /* gli esercizi sono in ../data/scrivi.js. Indirizzo: #a=argomento &p=parte */
-const H=new URLSearchParams(location.hash.slice(1)),Q=SCRIVI[H.get('a')]?H.get('a'):Object.keys(SCRIVI)[0],A=SCRIVI[Q],P=A.parti,M=document.getElementById('m'),KEY='quizmaster:scrivi:'+Q;
+const H=new URLSearchParams(location.hash.slice(1)),Q=SCRIVI[H.get('a')]?H.get('a'):Object.keys(SCRIVI)[0],A=SCRIVI[Q],P=A.parti,M=document.getElementById('m'),KEY='quizmaster:scrivi:'+Q,TAB=/^\d+\.\d+$/.test(H.get('t')||'')?H.get('t'):'';
 document.title=A.nome;document.documentElement.style.setProperty('--c',A.c);
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}for(const k of['f','d'])if(!S[k]||typeof S[k]!='object')S[k]={};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}for(const k of['f','d','e'])if(!S[k]||typeof S[k]!='object')S[k]={};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const mostra=(h,due)=>{M.className=due?'due':'';M.innerHTML=h;scrollTo(0,0)};
 let pa=0,es=0,ri=0,er=0,salt=[],coda=[],sl=[];
 /* ---- le caselle ---- */
@@ -37,17 +37,21 @@ const bello=s=>s.replace(/\[\[(.*?)\|\|(.*?)\]\]/g,'<span class="z"><span>$1</sp
 const riga=(s,stato)=>{let n=0;return bello(s.replace(/\{([^}]*)\}/g,(_,a)=>{const p=a.split('|')[0].replace(/^=/,'').split('~')[0],j=n++;if(stato==='ok')return '\u0001'+j+'\u0002';sl[j]=a;return '\u0003'+j+'\u0004'})).replace(/\u0001(\d+)\u0002/g,(_,j)=>`<b>${(S.t||{})[j]||''}</b>`).replace(/\u0003(\d+)\u0004/g,(_,j)=>{const p=sl[j].split('|')[0].replace(/^=/,'').split('~')[0],w=/[a-z]{4}/i.test(p),nu=/^[\d,]+$/.test(p)&&Q!=='espressioni';return `<input class="k${w?' w':p.length>4?' x':''}" data-k="${j}" type="text" inputmode="${nu?'decimal':'text'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Casella ${+j+1}">`})};
 /* ---- schermate ---- */
 const testa=d=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${A.nome}<br><b>${d}</b></span></div>`;
-function menu(){mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>${A.nome}</h1><p>Scrivi le risposte nelle caselle, un passaggio alla volta. Per i calcoli c’è un foglio a quadretti: ci scrivi con il dito o con la penna.</p><p class="fa">Scegli una parte. Puoi fermarti quando vuoi.</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]?'fatta':p.e.length+(p.e.length>1?' esercizi':' esercizio')}</span></button>`).join('')}${A.studia.startsWith('..')?'':`<a class="go no" href="${A.studia}">Prima voglio rivedere le regole</a>`}<p class="dove">Da: ${A.dove}</p>`)}
+function menu(){mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>${A.nome}</h1><p>${A.intro||'Scrivi le risposte nelle caselle, un passaggio alla volta. Per i calcoli c’è un foglio a quadretti: ci scrivi con il dito o con la penna.'}</p><p class="fa">Scegli una parte. Puoi fermarti quando vuoi.</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]||(A.lista&&p.e.every((_,j)=>S.e[a+'.'+j]))?'fatta':p.e.length+(p.e.length>1?' esercizi':' esercizio')}</span></button>`).join('')}${A.studia.startsWith('..')?'':`<a class="go no" href="${A.studia}">Prima voglio rivedere le regole</a>`}<p class="dove">Da: ${A.dove}</p>`)}
 let fatte=[];
+/* con A.lista ogni parte ha il suo elenco: un esercizio qui, poi quello del libro sul quaderno */
+const torna=()=>TAB?`<a class="go no" href="tabella-di-lavoro.html#fatto=${TAB}">Per oggi basta: torna alla tabella</a>`:'';
+function elenco(a){pa=a;const L=P[a].e,q=L.findIndex((_,j)=>!S.e[a+'.'+j]);mostra(`<div class="top"><button class="b" data-menu>‹ Tutte le parti</button></div><h1>${P[a].n}</h1><p>${A.intro}</p>${q<0?'':`<button class="go" data-da="${q}">${q?'Continua':'Comincia'}: ${L[q].t}</button>`}${torna()}<p class="fa">Oppure scegli un esercizio</p>${L.map((e,j)=>`<button class="r" data-da="${j}"><span>${e.t}</span><span class="dove" style="white-space:nowrap">n. ${e.n}${S.e[a+'.'+j]?' ✓':''}</span></button>`).join('')}<p class="dove">Il numero è quello dell’esercizio del libro. Con ✓ vedi quelli già fatti qui.</p>`)}
+const libro=e=>{S.e[pa+'.'+coda[es]]=1;save();return `<p class="ms" role="status">Qui hai finito.</p><div class="li on"><small>Ora sul quaderno</small><p><b>Fai il n. ${e.n} di p. ${e.p} del libro.</b></p><p>${e.m}</p>${e.anche?`<p>${e.anche}</p>`:''}</div>`};
 function parti(a,solo){pa=a;coda=solo||P[a].e.map((_,j)=>j);salt=[];es=0;apri()}
 function apri(){ri=0;er=0;fatte=[];const e=P[pa].e[coda[es]];tr=S.d[pa+'.'+coda[es]]||[];
-  mostra(testa(`Esercizio ${es+1} di ${coda.length}`)+`<p class="dove">Parte ${pa+1}: ${P[pa].n}</p><div class="co"><div><h2>${e.t}</h2><p class="es">${bello(e.x)}</p>${e.g?`<div class="fig">${e.g}</div>`:''}<div id="ri"></div><div id="az"></div></div>
+  mostra(testa(A.lista?`Come il n. ${e.n} del libro`:`Esercizio ${es+1} di ${coda.length}`)+`<p class="dove">Parte ${pa+1}: ${P[pa].n}</p><div class="co"><div><h2>${e.t}</h2><p class="es">${bello(e.x)}</p>${e.g?`<div class="fig">${e.g}</div>`:''}<div id="ri"></div><div id="az"></div></div>
   <div class="fo"><p class="fa">Il tuo foglio per i calcoli</p><button class="b" id="ap" data-foglio>Apri il foglio</button><div id="fg" hidden><div class="st"><button class="b" data-penna aria-pressed="true">Penna</button><button class="b" data-gomma aria-pressed="false">Gomma</button><button class="b" data-ind>Annulla</button><button class="b" data-pul>Foglio nuovo</button></div><canvas id="cv" aria-label="Foglio a quadretti per scrivere a mano"></canvas></div></div></div>`,1);
   righe();if(innerWidth>=700||tr.length)foglio()}
 function righe(fuoco){const e=P[pa].e[coda[es]];sl=[];
   document.getElementById('ri').innerHTML=e.r.slice(0,ri+1).map((r,j)=>{S.t=fatte[j];const ok=j<ri;return `<div class="li ${ok?'ok':'on'}"><small>${bello(r[0])}${ok?' ✓':''}</small><div class="ri">${riga(r[1],ok?'ok':'')}</div></div>`}).join('');delete S.t;
   const az=document.getElementById('az');
-  if(ri>=e.r.length){az.innerHTML=`<p class="ms" role="status">Esercizio finito.</p><p>Se vuoi, copia sul quaderno l’ultima riga.</p><button class="go" data-dopo>${es+1<coda.length?'Prossimo esercizio':'Ho finito'}</button>`;az.lastChild.scrollIntoView({block:'nearest'})}
+  if(ri>=e.r.length){az.innerHTML=(A.lista?libro(e):'<p class="ms" role="status">Esercizio finito.</p><p>Se vuoi, copia sul quaderno l’ultima riga.</p>')+`<button class="go" data-dopo>${es+1<coda.length?(A.lista?'Poi: prossimo esercizio':'Prossimo esercizio'):'Ho finito'}</button>`;if(A.lista)az.insertAdjacentHTML('beforeend','<button class="go no" data-menu>Torna all’elenco</button>');az.lastChild.scrollIntoView({block:'nearest'})}
   else{az.innerHTML='<div class="ms" id="ms" role="status"></div><button class="go" data-ok>Controlla</button><div id="sa"></div>';if(fuoco){const k=M.querySelector('input.k');k.focus({preventScroll:true});M.querySelector('.li.on').scrollIntoView({block:'center'})}}}
 function controlla(){const r=P[pa].e[coda[es]].r[ri],inp=[...M.querySelectorAll('input.k')],ms=document.getElementById('ms');
   const vuota=inp.find(k=>!k.value.trim());if(vuota){ms.textContent=inp.length>1?'C’è ancora una casella vuota.':'Scrivi nella casella.';vuota.focus();return}
@@ -58,7 +62,7 @@ function controlla(){const r=P[pa].e[coda[es]].r[ri],inp=[...M.querySelectorAll(
   if(er>2)document.getElementById('sa').innerHTML='<button class="go no" data-salta>Lo lascio per dopo</button>';
   inp.find((k,j)=>es2[j]!==1).select()}
 function dopo(){es++;if(es<coda.length)return apri();S.f[pa]=1;save();
-  mostra(testa('Fatto')+`<h1>Hai finito</h1>${salt.length?`<p>Questi li hai lasciati per dopo. Puoi rifarli con chi ti aiuta:</p>${salt.map(j=>`<p class="es">${P[pa].e[j].t}</p>`).join('')}<button class="go" data-ancora>Riprova questi</button>`:'<p>Hai scritto tutti i passaggi.</p>'}${P[pa+1]?`<button class="go no" data-parte="${pa+1}">Parte dopo: ${P[pa+1].n}</button>`:''}<button class="go no" data-menu>Per ora basta</button>`)}
+  mostra(testa('Fatto')+`<h1>Hai finito</h1>${salt.length?`<p>Questi li hai lasciati per dopo. Puoi rifarli con chi ti aiuta:</p>${salt.map(j=>`<p class="es">${P[pa].e[j].t}</p>`).join('')}<button class="go" data-ancora>Riprova questi</button>`:'<p>Hai scritto tutti i passaggi.</p>'}${P[pa+1]?`<button class="go no" data-parte="${pa+1}">Parte dopo: ${P[pa+1].n}</button>`:''}${torna()||'<button class="go no" data-menu>Per ora basta</button>'}`)}
 /* ---- il foglio a quadretti: tratti {g:gomma, p:[x,y,…]} in larghezza 1000 ---- */
 let tr=[],cur=null,gomma=false,cx=null,penna=false;
 function foglio(){document.getElementById('ap').hidden=true;document.getElementById('fg').hidden=false;gomma=false;const c=document.getElementById('cv');misura();
@@ -73,8 +77,8 @@ let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWid
 /* ---- */
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input.k'))return;e.preventDefault();const l=[...M.querySelectorAll('input.k')],v=l.find(k=>!k.value.trim());v?v.focus():controlla()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('menu'in d)menu();else if('parte'in d)parti(+d.parte);else if('ok'in d)controlla();else if('dopo'in d)dopo();else if('salta'in d){salt.push(coda[es]);dopo()}else if('ancora'in d)parti(pa,salt);
+  if('menu'in d)A.lista&&M.querySelector('.co')?elenco(pa):menu();else if('parte'in d)(A.lista?elenco:parti)(+d.parte);else if('da'in d)parti(pa,P[pa].e.map((_,j)=>j).slice(+d.da));else if('ok'in d)controlla();else if('dopo'in d)dopo();else if('salta'in d){salt.push(coda[es]);dopo()}else if('ancora'in d)parti(pa,salt);
   else if('foglio'in d)foglio();else if('penna'in d||'gomma'in d){gomma='gomma'in d;M.querySelector('[data-penna]').setAttribute('aria-pressed',!gomma);M.querySelector('[data-gomma]').setAttribute('aria-pressed',gomma)}
   else if('ind'in d||'pul'in d){'ind'in d?tr.pop():tr.length=0;S.d[pa+'.'+coda[es]]=tr;save();ridis()}});
-if(H.get('p')!==null&&P[+H.get('p')])parti(+H.get('p'));else menu();
+if(H.get('p')!==null&&P[+H.get('p')])(A.lista?elenco:parti)(+H.get('p'));else menu();
 </script></body></html>
