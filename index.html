@@ -22,11 +22,11 @@
      ═══════════════════════════════════════════════════════ -->
 <script src="data/config.js"></script>
 <script src="data/registry.js"></script>
-<script src="data/ripasso.js?v=42"></script>
+<script src="data/ripasso.js?v=43"></script>
 <script src="data/verifiche.js?v=38"></script>
 <script src="data/argomenti.js?v=39"></script>
 <script src="data/tabella.js?v=42"></script>
-<script src="data/studia.js?v=37"></script>
+<script src="data/studia.js?v=38"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
 <script src="data/inglese/lezioni-mappe.js"></script>
@@ -1286,7 +1286,7 @@ function subjList() {
 }
 const inFase = (a, f) => { const z = FASI.find(x => x[0] === f)[4]; return a.its.filter(x => z.includes(sezOf(x))).length + (f === 'verifica' ? a.ts.length : 0); };
 // la figura di ogni argomento: presa dalle schede di «Studia»; dove non c'è, l'icona della materia
-const COPERTINE = { green:'green:1.1', persiane:'storia:3.0', misura:'fisica:0.4', epica:'epica:4.2', poleis:'poleis:4.3', sparta:'sparta:1.0', micenei:'arte:0.0', g3:'g3:0.0', triangoli:'geometria:2.1', criteri:'geometria:3.0', assiomi:'geometria:4.1', espressioni:'espressioni:0.1' };
+const COPERTINE = { formanomi:'nomi:0.2', green:'green:1.1', persiane:'storia:3.0', misura:'fisica:0.4', epica:'epica:4.2', poleis:'poleis:4.3', sparta:'sparta:1.0', micenei:'arte:0.0', g3:'g3:0.0', triangoli:'geometria:2.1', criteri:'geometria:3.0', assiomi:'geometria:4.1', espressioni:'espressioni:0.1' };
 const copertina = (a, s) => { const m = /^(\w+):(\d+)\.(\d+)$/.exec(COPERTINE[a.id] || ''), f = m && window.STUDIA?.[m[1]]?.parti[m[2]]?.i[m[3]]?.[3];
   return `<div class="ar-c" aria-hidden="true">${/<(img|svg)/.test(f || '') ? f.replace(/src="(?!http|\.\.)/g, 'src="ripasso/').replace(/src="\.\.\//g, 'src="') : a.id === 'myday' ? '⏰' : s.icon}</div>`; };
 const perQuando = a => { const d = a.per ?? a.fino; if (!d) return ''; const x = dayOf(d); return `Per ${GIORNI_IT[x.getDay()]} ${x.getDate()} ${x.toLocaleDateString('it-IT', { month:'long' })}${verDays({ date:d })}`; };
