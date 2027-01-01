@@ -23,8 +23,8 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 <script src="../data/studia.js"></script>
 <script src="../data/allenati.js"></script>
 <script>
-/* le domande sono in ../data/allenati.js, le schede e i disegni in ../data/studia.js. Indirizzo: #a=argomento  &p=parte (0, 1, 2…) */
-const H=new URLSearchParams(location.hash.slice(1)),QUALE=ALLENATI[H.get('a')]?H.get('a'):Object.keys(ALLENATI)[0],EX=ALLENATI_SCHEDE[QUALE],ARG=EX||STUDIA[QUALE],CASA=EX?EX.studia:'studia.html#a='+QUALE,E=ALLENATI[QUALE],P=ARG.parti,M=document.getElementById('m'),KEY='quizmaster:allenati:'+QUALE;
+/* le domande sono in ../data/allenati.js, le schede e i disegni in ../data/studia.js. Indirizzo: #a=argomento  &p=parte (0, 1, 2…)  &t=giorno.attività (dalla tabella)  &imp=1 parte dalle cose importanti */
+const H=new URLSearchParams(location.hash.slice(1)),QUALE=ALLENATI[H.get('a')]?H.get('a'):Object.keys(ALLENATI)[0],EX=ALLENATI_SCHEDE[QUALE],ARG=EX||STUDIA[QUALE],CASA=EX?EX.studia:'studia.html#a='+QUALE,E=ALLENATI[QUALE],P=ARG.parti,M=document.getElementById('m'),KEY='quizmaster:allenati:'+QUALE,TAB=/^\d+\.\d+$/.test(H.get('t')||'')?H.get('t'):'';
 document.title='Test a domande · '+ARG.nome;document.documentElement.style.setProperty('--c',ARG.c);
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}if(!S.f||typeof S.f!='object')S.f={};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -32,10 +32,10 @@ const card=(a,k)=>P[a].i[k],TP=a=>['i','b','f','q'].filter(t=>E[a][t].length),fi
 const COSA={i:['Che cosa mostra il disegno?','Guarda il disegno segnato. Tocca le parole giuste.'],b:['Completa le frasi','Tocca la parola che manca.'],f:['Unisci le frasi','Guarda l’inizio segnato. Tocca la fine giusta.'],q:['Scegli la risposta','Tocca la risposta giusta.']};
 /* Q: esercizi della seduta; n: a che punto è; m: schede da rileggere */
 let Q=[],n=0,mm=new Map(),parte=-1,extra=0,att=0,prove=0;
-const testa=d=>`<div class="top"><button class="b" data-menu>‹ Esci</button><span class="dove">${ARG.nome}<br><b>${d}</b></span></div>`;
+const testa=d=>`<div class="top"><button class="b" data-menu>‹ ${TAB?'Tabella':'Esci'}</button><span class="dove">${ARG.nome}<br><b>${d}</b></span></div>`;
 const scheda=(a,k)=>`<div class="br"><b>${card(a,k)[1]}</b><br>${card(a,k)[2]}</div>`;
 const mostra=h=>{M.innerHTML=h;scrollTo(0,0)};
-function menu(){Q=[];mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>Test a domande: ${ARG.nome}</h1><p>Disegni, parole che mancano, frasi da unire, risposte da scegliere. Se sbagli, riprovi subito.</p><p class="fa">Scegli una parte che hai già studiato:</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]?'fatta':'›'}</span></button>`).join('')}${IMP.length?'<button class="go" data-imp>Le cose più importanti: 10 domande</button>':''}<button class="go${IMP.length?' no':''}" data-tutto>Un po’ di tutto: 8 domande</button><a class="go no" href="${CASA}">Prima voglio studiare</a><p class="dove">Da: ${ARG.dove}</p>`)}
+function menu(){if(TAB){location.href='tabella-di-lavoro.html#giorno='+TAB.split('.')[0];return}Q=[];mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>Test a domande: ${ARG.nome}</h1><p>Disegni, parole che mancano, frasi da unire, risposte da scegliere. Se sbagli, riprovi subito.</p><p class="fa">Scegli una parte che hai già studiato:</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]?'fatta':'›'}</span></button>`).join('')}${IMP.length?'<button class="go" data-imp>Le cose più importanti: 10 domande</button>':''}<button class="go${IMP.length?' no':''}" data-tutto>Un po’ di tutto: 8 domande</button><a class="go no" href="${CASA}">Prima voglio studiare</a><p class="dove">Da: ${ARG.dove}</p>`)}
 function via(a){extra=0;parte=a;mm=new Map();n=0;const e=E[a];Q=[...TP(a).filter(t=>t!=='q').map(t=>({t,a,x:mix(e[t])})),...mix(e.q).map(x=>({t:'q',a,x}))];passo()}
 /* una domanda sola, con tre risposte prese dalla stessa parte */
 const sola=(t,a,x)=>t==='q'?{t,a,x}:{t,a,x,uno:1,op:mix([risp(t,x),...mix(E[a][t].filter(y=>risp(t,y)!==risp(t,x))).slice(0,2).map(y=>risp(t,y))])};
@@ -68,11 +68,11 @@ function scegli(b){const s=Q[n],o=s.op[+b.dataset.op],d=document.getElementById(
   if(o!==s.g){sbaglia(s.t,s.a,s.x);b.disabled=true;b.textContent='✗ '+o;d.innerHTML='<p class="ms">Non è questa. Riprova.</p>';return}
   M.querySelectorAll('[data-op]').forEach(z=>z.disabled=true);b.classList.add('si');b.textContent='✓ '+o;d.innerHTML='<p class="ms">Sì, è giusto. Ecco la scheda:</p>'+scheda(s.a,s.x[0])+avanti();d.lastChild.scrollIntoView({block:'nearest'})}
 function fine(){if(parte>=0){S.f[parte]=1;save()}const m=[...mm.values()],sp=P[0].l;
-  mostra(testa('Fatto')+`<h1>Hai finito</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Rileggile:</p>${m.map(z=>scheda(z.a,z.x[0])).join('')}<button class="go" data-ancora>Riprova solo queste</button>`:'<p>Hai risposto a tutto al primo colpo.</p>'}${parte>=0&&!extra&&E[parte].p?`<button class="go no" data-altre>Altre ${E[parte].p.length} domande su questa parte</button>`:''}${parte>=0?`<a class="go no" href="${CASA}${sp?'&sp=1':''}">${EX?'Riguarda la scheda':sp?'Riguarda la spiegazione':'Torna a Studia'}</a>`:''}${parte>=0&&P[parte+1]?`<button class="go no" data-parte="${parte+1}">Parte dopo: ${P[parte+1].n}</button>`:''}<button class="go no" data-menu>Per ora basta</button>`)}
+  mostra(testa('Fatto')+`<h1>Hai finito</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Rileggile:</p>${m.map(z=>scheda(z.a,z.x[0])).join('')}<button class="go" data-ancora>Riprova solo queste</button>`:'<p>Hai risposto a tutto al primo colpo.</p>'}${parte>=0&&!extra&&E[parte].p?`<button class="go no" data-altre>Altre ${E[parte].p.length} domande su questa parte</button>`:''}${parte>=0?`<a class="go no" href="${CASA}${sp?'&sp=1':''}">${EX?'Riguarda la scheda':sp?'Riguarda la spiegazione':'Torna a Studia'}</a>`:''}${parte>=0&&P[parte+1]?`<button class="go no" data-parte="${parte+1}">Parte dopo: ${P[parte+1].n}</button>`:''}${TAB?`<a class="go${m.length?' no':''}" href="tabella-di-lavoro.html#fatto=${TAB}">Ho finito: torna alla tabella</a>`:'<button class="go no" data-menu>Per ora basta</button>'}`)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if('menu'in d)menu();else if('parte'in d)via(+d.parte);else if('tutto'in d)tutto();else if('altre'in d)altre(parte);else if('imp'in d)importanti();
   else if('sel'in d){att=+d.sel;prove=0;document.getElementById('ms').textContent='';lista()}
   else if('da'in d)tocca(Q[n].op[+d.da]);else if('op'in d)scegli(b);else if('avanti'in d){n++;passo()}
   else if('ancora'in d){const v=[...mm.values()];Q=mix(v.map(z=>sola(z.t,z.a,z.x)));mm=new Map();n=0;passo()}});
-if(H.get('p')!==null&&E[+H.get('p')])via(+H.get('p'));else menu();
+if(H.get('p')!==null&&E[+H.get('p')])via(+H.get('p'));else if(H.get('imp')&&IMP.length)importanti();else menu();
 </script></body></html>
