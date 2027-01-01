@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>QuizMaster</title>
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#14161f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -715,9 +715,40 @@ body.carta .ver-step b, body.carta .rip-topic { color:#14161f; } body.carta .rip
 .ver-hd,.rip-det { overflow-wrap:break-word; }
 @media (min-width:900px) { body.carta .wrap { max-width:960px; } .ar-g { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; } body.carta .ar-g .arg { margin:0; } }
 @media (max-width:420px) { .ar-c { flex-basis:78px; height:78px; } }
+/* ════════ CARTA anche nei quiz, nei risultati, nelle lezioni e all'accesso ════════ */
+body.carta { --grad:#fff; --soft:#14161f; } body.carta::before { display:none; } /* sull'iPhone l'ora è bianca: sotto serve una striscia scura */ body.carta::after { content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:#14161f; z-index:9990; pointer-events:none; }
+body.carta .segs i { height:6px; background:#d9dce5; } body.carta .segs i::after { background:#14161f !important; }
+body.carta .q-av { border:2px solid #14161f; background:color-mix(in srgb, var(--acc) 22%, #fff); border-radius:8px; } body.carta :is(.q-num,.q-tag,.num-hint,.g-lab,.g-empty,.st-note,.sl,.r-kick,.r-ringl,.r-title,.rv-a,.rv-exp,.lg-sub,.lg-lab,.lg-note) { opacity:1; color:#4b5060; }
+body.carta :is(.q-x,.btn-txt,.tmr-c,.les-x,.les-ask,.les-n,.ask) { background:#eceef3; color:#14161f; border-color:#767c8c; } body.carta .q-x { width:46px; height:46px; } body.carta .tmr-c.red { background:#14161f; color:#fff; animation:none; }
+body.carta .q-text { text-shadow:none; font-weight:800; font-size:1.45rem; line-height:1.28; letter-spacing:-.01em; } body.carta .q-card { padding:20px 2px 20px; } body.carta .q-img { border:2px solid #14161f; border-radius:8px; }
+body.carta :is(.opt,.g-chip) { background:#fff; border:2px solid #14161f; border-radius:8px; color:#14161f; -webkit-backdrop-filter:none; backdrop-filter:none; font-weight:600; } body.carta .opt:hover:not(:disabled) { background:color-mix(in srgb, var(--acc) 10%, #fff); }
+body.carta :is(.ok-lbl,.g-chip b) { background:color-mix(in srgb, var(--acc) 22%, #fff); color:#14161f; }
+body.carta .opts.done .opt:not(.correct):not(.wrong), body.carta .opt:disabled:not(.correct):not(.wrong) { opacity:1; border-color:#c3c7d2; color:#4b5060; }
+body.carta .opt.correct, body.carta .g-chip.ok { background:#dff3e5 !important; border:3px solid #0b7a4b !important; color:#0b4d31; } body.carta :is(.opt.correct .ok-lbl,.g-chip.ok b) { background:#0b7a4b; color:#fff; }
+body.carta .opt.wrong, body.carta .g-chip.ko { background:#fdeaec !important; border:3px solid #c62842 !important; color:#7d1526; } body.carta :is(.opt.wrong .ok-lbl,.g-chip.ko b) { background:#c62842; color:#fff; }
+body.carta .g-chip.in { background:color-mix(in srgb, var(--acc) 16%, #fff); } body.carta .g-chip.in b { background:#14161f; color:#fff; } body.carta .pl-pool .g-chip.sel { background:#14161f; color:#fff; outline:0; } body.carta .g-seq { border-color:#767c8c; border-radius:8px; }
+body.carta :is(.num-in,.def-in,.lg-in) { background:#fff; color:#14161f; border:2px solid #14161f; border-radius:8px; } body.carta :is(.num-in,.def-in,.lg-in):focus { outline:3px solid #2f7bff; outline-offset:2px; } body.carta :is(.num-in,.def-in).correct { border:3px solid #0b7a4b; background:#dff3e5; } body.carta :is(.num-in,.def-in).wrong { border:3px solid #c62842; background:#fdeaec; }
+body.carta :is(.num-in,.def-in,.lg-in)::placeholder { color:#656b7b; opacity:1; } body.carta .num-hint { font-size:.9rem; } body.carta .num-hint.warn { background:#fdeaec; color:#7d1526; border:2px solid #c62842; border-radius:8px; }
+body.carta :is(.num-go,.g-go,.lg-go,.btn,.btn-next,.btn-s) { border-radius:8px; } body.carta :is(.num-go,.g-go,.lg-go,.btn-next,.fb-go) { background:#14161f; color:#fff; } body.carta :is(.num-go,.g-go,.btn-next):disabled { opacity:1; background:#d9dce5; color:#4b5060; }
+body.carta :is(.g-row,.steps .st-done,.steps .st-cur) { background:#fff; border:2px solid #767c8c; border-radius:8px; } body.carta .steps .st-cur { border:3px solid #14161f; } body.carta :is(.g-row.ok,.steps .st-done.ok) { background:#dff3e5; border-color:#0b7a4b; } body.carta :is(.g-row.ko,.steps .st-done.ko) { background:#fdeaec; border-color:#c62842; }
+body.carta .st-q b { background:#14161f; color:#fff; } body.carta .g-pill { border:2px solid #767c8c; color:#14161f; background:#fff; border-radius:8px; min-height:44px; } body.carta .g-pill.on { background:#14161f; border-color:#14161f; color:#fff; } body.carta .g-pill.right { outline:3px solid #0b7a4b; }
+body.carta .cz-txt { border:2px solid #14161f; border-radius:8px; } body.carta .cz { border-color:#767c8c; background:#eceef3; } body.carta .cz.cur { border-color:#14161f; background:color-mix(in srgb, var(--acc) 22%, #fff); } body.carta .cz.ok { background:#dff3e5; border-color:#0b7a4b; color:#0b4d31; } body.carta .cz.ko { background:#fdeaec; border-color:#c62842; color:#7d1526; } body.carta .pl-board { border:2px solid #14161f; border-radius:8px; } body.carta .pl-tag.ok { background:#0b7a4b; } body.carta .pl-tag.ko { background:#c62842; }
+body.carta .sheet { border-radius:0; border-top:3px solid #14161f; box-shadow:none; } body.carta .sheet:has(.fb.ok.on) { background:#dff3e5; } body.carta .sheet:has(.fb.ko.on) { background:#fdeaec; } body.carta .sheet::before { background:#767c8c; } body.carta .fb-exp { color:#14161f; font-size:1rem; } body.carta .fb.ok .fb-main { color:#0b4d31; } body.carta .fb.ko .fb-main { color:#7d1526; } body.carta .swipe-hint { color:#4b5060; }
+body.carta .rd-sheet { border:2px solid #14161f; border-radius:8px; } body.carta .rd-photo { font-style:normal; color:#4b5060; } body.carta .txt-ov { background:#fff; }
+body.carta .r-ring { background:conic-gradient(var(--acc) calc(var(--p) * 1%), #d9dce5 0); } body.carta .r-ring-in { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } body.carta .stat { background:#fff; border:2px solid #14161f; border-radius:8px; } body.carta .btn-w { background:#c9f0d6; color:#14161f; }
+body.carta .rv { background:#fff; border:2px solid #d9dce5; border-left:6px solid #767c8c; border-radius:8px; } body.carta .rv.ok { border-left-color:#0b7a4b; } body.carta .rv.ko { border-left-color:#c62842; }
+body.carta :is(.db-card,.dg,.so) { border:2px solid #14161f; border-radius:8px; background:#fff; } body.carta .db-counter, body.carta .db-status, body.carta .db-num { background:#eceef3; color:#14161f; } body.carta .db-card.ok .db-num { background:#0b7a4b; color:#fff; } body.carta .db-card.ko .db-num { background:#c62842; color:#fff; } body.carta .db-chosen { background:#fdeaec; } body.carta .db-correct { background:#dff3e5; } body.carta .db-chosen .dc-lbl { color:#7d1526; } body.carta .db-correct .dc-lbl { color:#0b4d31; } body.carta :is(.db-exp,.dg-r) { background:#f4f5f8; } body.carta .db-exp .de-tag { color:#14161f; } body.carta .db-nav .btn-o { background:#eceef3; } body.carta .dg-sub b { color:#14161f; }
+body.carta .les-bar { background:#fff; border-bottom:3px solid #14161f; } body.carta .les-x { width:44px; height:44px; } body.carta .les-dots i { background:#c3c7d2; } body.carta .les-dots i.on { background:#14161f; } body.carta :is(.ls-rule > div,.ls-steps li,.ls-calc > div) { background:#f4f5f8; border:2px solid #d9dce5; border-radius:8px; } body.carta .ls-steps li::before { background:#14161f; color:#fff; } body.carta :is(.ls-why,.ls-warn) { background:#f4f5f8; } body.carta .ls-warn { background:#fdeaec; } body.carta .ls-res { background:#dff3e5; border:2px solid #0b7a4b; border-radius:8px; color:#14161f; } body.carta .ls-col tr.sum td { border-color:#14161f; color:#14161f; }
+/* le figure sono disegnate con linee chiare: restano su una lavagna scura */
+body.carta :is(.ls-fig,.anm-svg) { background:#14161f; color:#fff; border-radius:8px; } body.carta .anm-chips button { border:2px solid #767c8c; color:#14161f; border-radius:8px; min-height:44px; } body.carta .anm-chips button.on { background:#14161f; color:#fff; } body.carta .anm-dots i { background:#c3c7d2; } body.carta .anm-dots i.on { background:#14161f; }
+body.carta .test-item { border:3px solid #14161f; border-radius:8px; } body.carta .ti-cover { height:auto; min-height:84px; flex-direction:row-reverse; align-items:center; gap:12px; background:color-mix(in srgb, var(--acc) 20%, #fff); border-bottom:3px solid #14161f; } body.carta .ti-cover::after { display:none; } body.carta .ti-name { text-shadow:none; font-weight:800; flex:1; } body.carta :is(.ti-badge,.ti-subj,.ti-lampo) { background:#eceef3; color:#14161f; } body.carta .ti-bar { background:#d9dce5; }
+/* i dati delle lezioni hanno colori chiari scritti dentro: su carta diventano scuri, tranne che nelle figure */
+body.carta .ls-slide :not(svg):not(svg *):not(.btn) { color:inherit !important; } body.carta .ls-slide .ls-k, body.carta .ls-slide .ls-k.ex { background:color-mix(in srgb, var(--acc) 20%, #fff); border:2px solid #14161f; border-radius:8px; color:#14161f !important; font-size:.8rem; } body.carta .ls-steps li::before { color:#fff; } body.carta .ls-calc b { text-decoration:underline 6px color-mix(in srgb, var(--acc) 35%, #fff); text-underline-offset:-2px; text-decoration-skip-ink:none; }
+body.carta #anm-semp, body.carta #anm-semp * { color:#14161f !important; } body.carta .anm-in { padding-top:calc(env(safe-area-inset-top) + 82px); } body.carta .st-cur .num-row { margin-bottom:8px; }
+body.carta .lg-logo { background:#14161f; color:#fff; box-shadow:none; border-radius:16px; transform:none; } body.carta .lg-hi { font-weight:800; font-size:2.1rem; letter-spacing:-.02em; line-height:1.1; }
 </style>
 </head>
-<body>
+<body class="carta">
 <div class="wrap">
 
 <header class="logo">
@@ -2624,7 +2655,6 @@ function showScr(id) {
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
   document.getElementById(id).classList.add('on');
   document.body.classList.toggle('story', ['s-quiz','s-res','s-login'].includes(id));
-  document.body.classList.toggle('carta', ['s-home','s-rip','s-ver','s-prog'].includes(id));
   if (id !== 's-quiz') closeSheet();
   if (id === 's-login') setColor(DEF_ACC);
   window.scrollTo(0,0);
@@ -2638,7 +2668,7 @@ function quitQuiz() {
 function restart() { reportAttempt(false); (G.replay || (() => startQuiz(G.testData.id)))(); }
 function setColor(c) {
   document.documentElement.style.setProperty('--acc',c);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0b0e1a');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#14161f');
 }
 
 // ═══════════════════════════════════════════════════════
