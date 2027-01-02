@@ -24,8 +24,8 @@
 <script src="data/registry.js"></script>
 <script src="data/ripasso.js?v=45"></script>
 <script src="data/verifiche.js?v=38"></script>
-<script src="data/argomenti.js?v=39"></script>
-<script src="data/tabella.js?v=42"></script>
+<script src="data/argomenti.js?v=40"></script>
+<script src="data/tabella.js?v=43"></script>
 <script src="data/studia.js?v=39"></script>
 <script src="data/inglese/lezioni.js"></script>
 <script src="data/inglese/esercizi.js"></script>
@@ -710,6 +710,7 @@ body.carta .og { border:3px solid #14161f; border-radius:8px; background:color-m
 body.carta .arg { border-width:3px; padding:0; overflow:hidden; margin-bottom:16px; } .ar-t { display:flex; gap:12px; align-items:center; padding:12px; border-bottom:3px solid #14161f; box-shadow:inset 7px 0 0 var(--acc); padding-left:19px; } .ar-t > div:last-child { min-width:0; flex:1; }
 .ar-c { flex:0 0 92px; height:92px; border:2px solid #14161f; background:#fff; display:grid; place-items:center; overflow:hidden; font-size:2.6rem; color:#14161f; } .ar-c :is(img,svg) { width:100%; height:100%; object-fit:cover; display:block; } .ar-c svg { object-fit:contain; padding:5px; }
 .ar-t .ar-m { font-size:.92rem; } .ar-t .ar-q { color:#14161f !important; font-weight:700 !important; margin-top:3px; } body.carta .arg h3 { font-size:1.2rem; font-weight:800; line-height:1.2; }
+body.carta .cr { padding:10px 10px 0; } body.carta .arg .cr p { margin:0 0 6px; font-size:.95rem; font-weight:700; color:#14161f; } .cr a { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:48px; padding:8px 12px; margin-bottom:8px; border:2px solid #14161f; border-radius:8px; background:#fff; color:#14161f; font-weight:700; line-height:1.3; text-decoration:none; } .cr a span:last-child { font-size:1.4rem; }
 body.carta .arg .fasi { margin:0; padding:10px; } body.carta .fasi button { border-radius:8px; min-height:104px; padding:10px 4px; background:color-mix(in srgb, var(--acc) 14%, #fff); } body.carta .fasi b { font-weight:800; font-size:1.06rem; } body.carta .fasi small { color:#4b5060; }
 body.carta .ver-step b, body.carta .rip-topic { color:#14161f; } body.carta .rip-item.seen .rip-play { background:#a7e3bf; }
 .ver-hd,.rip-det { overflow-wrap:break-word; }
@@ -1290,7 +1291,10 @@ const COPERTINE = { formanomi:'nomi:0.2', green:'green:1.1', persiane:'storia:3.
 const copertina = (a, s) => { const m = /^(\w+):(\d+)\.(\d+)$/.exec(COPERTINE[a.id] || ''), f = m && window.STUDIA?.[m[1]]?.parti[m[2]]?.i[m[3]]?.[3];
   return `<div class="ar-c" aria-hidden="true">${/<(img|svg)/.test(f || '') ? f.replace(/src="(?!http|\.\.)/g, 'src="ripasso/').replace(/src="\.\.\//g, 'src="') : a.id === 'myday' ? '⏰' : s.icon}</div>`; };
 const perQuando = a => { const d = a.per ?? a.fino; if (!d) return ''; const x = dayOf(d); return `Per ${GIORNI_IT[x.getDay()]} ${x.getDate()} ${x.toLocaleDateString('it-IT', { month:'long' })}${verDays({ date:d })}`; };
-const cartaArg = (s, a) => `<section class="arg" style="--acc:${s.color}"><div class="ar-t">${copertina(a, s)}<div><p class="ar-m">${cap(s.id)}</p><h3>${escHtml(a.t)}</h3><p class="ar-q">${perQuando(a) || escHtml(a.sub || '')}</p></div></div>${fasiBtn(s.id, a)}</section>`;
+// i compiti con le parole del registro: un tocco e si apre la pagina giusta
+const compitiReg = a => !a.compiti?.length ? '' : `<div class="cr"><p>📘 Sul registro c’è scritto:</p>${a.compiti.map(([t, d]) => { const it = reviewItem(d)?.it, h = it ? it.html : d;
+  return `<a href="${h}"${it ? ` onclick="markSeen('${d}')"` : ''}><span>${escHtml(t)}</span><span aria-hidden="true">›</span></a>`; }).join('')}</div>`;
+const cartaArg = (s, a) => `<section class="arg" style="--acc:${s.color}"><div class="ar-t">${copertina(a, s)}<div><p class="ar-m">${cap(s.id)}</p><h3>${escHtml(a.t)}</h3><p class="ar-q">${perQuando(a) || escHtml(a.sub || '')}</p></div></div>${compitiReg(a)}${fasiBtn(s.id, a)}</section>`;
 // i tre pulsanti; se una parte non c'è, si dice
 const fasiBtn = (subj, a) => `<div class="fasi">${FASI.map(([k, ico, n, d]) => { const c = inFase(a, k);
   return `<button ${c ? `onclick="openRipasso('${subj}','${a.id}','${k}')"` : 'disabled'}><span class="fa-i" aria-hidden="true">${ico}</span><b>${n}</b><small>${!c ? 'Qui non c’è ancora' : k === 'sintesi' && !a.its.some(x => x.sez === 'mappa') ? 'Tutto in breve' : d}</small></button>`; }).join('')}</div>`;
