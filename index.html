@@ -711,6 +711,7 @@ body.carta .arg { border-width:3px; padding:0; overflow:hidden; margin-bottom:16
 .ar-c { flex:0 0 92px; height:92px; border:2px solid #14161f; background:#fff; display:grid; place-items:center; overflow:hidden; font-size:2.6rem; color:#14161f; } .ar-c :is(img,svg) { width:100%; height:100%; object-fit:cover; display:block; } .ar-c svg { object-fit:contain; padding:5px; }
 .ar-t .ar-m { font-size:.92rem; } .ar-t .ar-q { color:#14161f !important; font-weight:700 !important; margin-top:3px; } body.carta .arg h3 { font-size:1.2rem; font-weight:800; line-height:1.2; }
 body.carta .cr { padding:10px 10px 0; } body.carta .arg .cr p { margin:0 0 6px; font-size:.95rem; font-weight:700; color:#14161f; } .cr a { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:48px; padding:8px 12px; margin-bottom:8px; border:2px solid #14161f; border-radius:8px; background:#fff; color:#14161f; font-weight:700; line-height:1.3; text-decoration:none; } .cr a span:last-child { font-size:1.4rem; }
+#sug { margin-top:12px; } .sug-b { display:block; width:100%; min-height:52px; border:2px solid #b45309; border-radius:8px; background:#fff8e6; color:#14161f; font:inherit; font-weight:700; padding:10px 14px; margin:8px 0; cursor:pointer; } .sug-t { border:2px solid #b45309; border-radius:8px; background:#fff8e6; color:#14161f; padding:10px 14px; line-height:1.45; } .sug-g { color:#14161f; line-height:1.4; margin:8px 2px; font-size:1rem; } .opt.via { opacity:.35; text-decoration:line-through; }
 body.carta .arg .fasi { margin:0; padding:10px; } body.carta .fasi button { border-radius:8px; min-height:104px; padding:10px 4px; background:color-mix(in srgb, var(--acc) 14%, #fff); } body.carta .fasi b { font-weight:800; font-size:1.06rem; } body.carta .fasi small { color:#4b5060; }
 body.carta .ver-step b, body.carta .rip-topic { color:#14161f; } body.carta .rip-item.seen .rip-play { background:#a7e3bf; }
 .ver-hd,.rip-det { overflow-wrap:break-word; }
@@ -897,6 +898,7 @@ body.carta .lg-logo { background:#14161f; color:#fff; box-shadow:none; border-ra
     <div class="q-text" id="q-text"></div>
   </div>
   <div class="opts" id="opts"></div>
+  <div id="sug"></div>
 </div>
 <div class="sheet" id="sheet">
   <div class="sheet-in">
@@ -934,6 +936,7 @@ body.carta .lg-logo { background:#14161f; color:#fff; box-shadow:none; border-ra
       <div class="stat"><div class="sv" id="r-ok"></div><div class="sl">giuste</div></div>
       <div class="stat"><div class="sv" id="r-ko"></div><div class="sl">sbagliate</div></div>
     </div>
+    <p class="sug-g" id="r-pt"></p>
     <div id="r-diag"></div>
     <div class="btn-row">
       <button class="btn btn-w" id="btn-wa" onclick="sendToDad()">📤 Manda a papà</button>
@@ -1631,6 +1634,7 @@ function startQuiz(testId) {
 function runQuiz(list, ordered) {
   G.qs    = ordered ? [...list] : shuffle([...list]);
   G.idx   = 0; G.score = 0; G.ans = [];
+  G.learn = !loadSess().some(x => x.testId === G.testData.id && x.subj === G.testData.subject);   // la prima volta: giro per imparare
   G.t0    = Date.now(); G.sent = false;
   G.attemptId = (window.crypto?.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2));
 
@@ -1719,7 +1723,7 @@ function renderQ() {
     ).join('');
   }
 
-  hideFB();
+  hideFB(); G.sug = 0; drawSug();
   document.getElementById('btn-next').classList.remove('on');
   document.getElementById('btn-next').textContent = 'Avanti →'; G.defRetry = false; G.defTry = 0;
   document.getElementById('btn-txt').classList.toggle('on', isReading());
@@ -1739,6 +1743,49 @@ function renderQ() {
   }
 }
 
+// ═══════════════════════════════════════════════════════
+//  SUGGERIMENTI
+//  La prima volta (G.learn) è un giro per imparare: suggerimenti liberi, niente punti.
+//  Dalla seconda ogni risposta giusta vale 2 punti; con un suggerimento ne vale 1.
+// ═══════════════════════════════════════════════════════
+function drawSug(txt) {
+  const q = G.qs[G.idx], el = document.getElementById('sug'), done = document.getElementById('btn-next').classList.contains('on') && !!G.sug;
+  const primo = !G.ans.length && !G.sug && !G.learn;
+  const ancora = isStepsQ(q) || isGameQ(q), puo = !isOpenQ(q) && !(q.options && q.options.length < 3) && (!G.sug || ancora);
+  el.innerHTML = (txt ? `<div class="sug-t" role="status"><b>💡 Suggerimento</b><br>${txt}</div>` : '')
+    + (puo && !done ? `<button class="sug-b" onclick="suggerisci()">💡 ${G.sug ? 'Un altro suggerimento' : 'Un suggerimento' + (G.learn ? '' : ' (−1 punto)')}</button>` : '')
+    + `<p class="sug-g">${G.learn ? '<b>Giro per imparare.</b> I suggerimenti sono liberi.' : '<b>Giro con i punti.</b> Un suggerimento toglie 1 punto.'}</p>`
+    + (primo ? '<button class="sug-b" onclick="G.learn=true;drawSug()">Prima un altro giro per imparare</button>' : '');
+}
+// la spiegazione della risposta, con il risultato nascosto
+function spiegaCoperta(p) {
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), a = String(p.answer ?? ''), t = String(p.answerText || ''), u = p.unit || '';
+  const v = [t, u && t.endsWith(u) ? t.slice(0, -u.length).trim() : '', a, a.replace('.', ','), a.replace(/\B(?=(\d{3})+(?!\d))/g, '.'), a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')].filter(x => x && x !== 'undefined').sort((x, y) => y.length - x.length);
+  let e = String(p.explanation || '').replace(/\s*\([^()]*p{1,2}\. ?[^()]*\)/g, '');
+  for (const x of new Set(v)) e = e.replace(new RegExp('(?<![\\d.,/])[-−]?' + esc(x.replace(/^[-−]/, '')) + '(?![\\d/]|[.,]\\d)', 'g'), '…');
+  e = e.replace(/([=≈]\s*)[^=≈;:.]*?…[^=≈;]*$/, '$1…');
+  return /[a-zà-ù]{3}|[=:×·+]/i.test(e.replace(/…/g, '')) && e.replace(/[…\s.«»]/g, '').length > 11 && e.includes('…') ? e : '';
+}
+const GUIDA_NUM = 'Quali numeri conosci? Che cosa devi trovare? Quale regola li collega? Scrivila su un foglio, poi metti i numeri.';
+function suggerisci() {
+  const q = G.qs[G.idx]; if (!q || document.getElementById('btn-next').classList.contains('on')) return;
+  let t = '';
+  const inizio = x => { const w = String(x).trim(), n = w.split(/\s+/).length; return `Comincia con «${escHtml(w[0])}»${n > 1 ? ` e ha ${n} parole` : ` e ha ${w.length} lettere`}.`; };
+  if (isStepsQ(q)) t = mathify(spiegaCoperta(q.steps[G.st.k] || {}) || GUIDA_NUM);
+  else if (isOrderQ(q)) { let k = 0; while (k < G.ord.seq.length && G.ord.seq[k].i === k) k++; t = k < q.items.length ? `Al posto ${k + 1} va «${mathify(q.items[k])}».` : 'È già in ordine: conferma.'; }
+  else if (isClassQ(q)) { const i = G.cls.order.find(i => G.cls.sel[i] !== q.items[i].c); t = i === undefined ? 'È tutto a posto: conferma.' : `«${mathify(q.items[i].t)}» va in «${escHtml(q.categories[q.items[i].c])}».`; }
+  else if (isPlaceQ(q)) { const i = q.items.findIndex((x, i) => G.plc.at[x.z] !== i); t = i < 0 ? 'È tutto a posto: conferma.' : `«${escHtml(q.items[i].t)}» va al posto ${escHtml(plZoneName(q, q.items[i].z))}.`; }
+  else if (isClozeQ(q)) { const w = clozeWords(q), k = w.findIndex((x, k) => G.clz.at[k] === null || G.clz.words[G.clz.at[k]] !== x); t = k < 0 ? 'La frase è giusta: conferma.' : `La parola numero ${k + 1} comincia con «${escHtml(w[k][0])}».`; }
+  else if (isDefineQ(q)) t = `Comincia così: «${escHtml(q.answerText.split(/\s+/).slice(0, 4).join(' '))}…»`;
+  else if (isTextQ(q)) t = inizio(q.answerText || q.accept[0]);
+  else if (isNumQ(q)) t = mathify(spiegaCoperta(q) || GUIDA_NUM);
+  else {                                                     // a scelta: toglie una risposta sbagliata
+    const w = shuffle(G._opts.map((o, i) => i).filter(i => G._opts[i].orig !== G._corrOrig))[0], b = document.querySelectorAll('.opt')[w];
+    b.disabled = true; b.classList.add('via'); t = `Ho tolto una risposta sbagliata. Ne restano ${G._opts.length - 1}.`;
+  }
+  G.sug++; drawSug(t);
+}
+
 function pick(di) {
   if (Date.now() < (G.lockUntil || 0) || !G._opts) return;
   stopTmr();
@@ -1754,6 +1801,7 @@ function pick(di) {
     G.score += pts;
   }
 
+  if (G.sug && !G.learn) { G.score -= pts - Math.round(pts / 2); pts = Math.round(pts / 2); }
   G.ans.push({ q:q.q, ok, chosen:G._opts[di].text, correct:q.options[G._corrOrig], exp:q.explanation||'' });
 
   document.querySelectorAll('.opt').forEach((b,i) => {
@@ -2459,6 +2507,8 @@ function showFB(ok,pts,exp,timeout=false) {
     const r = marked.getBoundingClientRect(), room = innerHeight - sh - 12;
     if (r.bottom > room) window.scrollBy({ top: r.bottom - room, behavior:'smooth' });
   });
+  if (G.sug && G.ans.length) G.ans[G.ans.length - 1].sug = true;
+  document.getElementById('sug').innerHTML = '';
   answerFx(ok, pts, timeout);
 }
 
@@ -2510,6 +2560,9 @@ function showRes() {
   document.getElementById('r-ko').textContent    = tot-ok;
   document.getElementById('r-ring').style.setProperty('--p', pct); document.getElementById('r-pct').textContent = `${ok} su ${tot}`;
 
+  const pt = G.ans.reduce((n, a) => n + (isOpenAns(a) || !a.ok ? 0 : a.sug ? 1 : 2), 0), pv = loadSess().find(x => x.testId === G.testData.id && x.ptMax);
+  document.getElementById('r-pt').innerHTML = G.learn ? 'Era un giro per imparare. La prossima volta si contano i punti.'
+    : `<b>Punti: ${pt} su ${tot * 2}.</b>${pv ? ` L’altra volta: ${pv.pt} su ${pv.ptMax}.${pt / (tot * 2) > pv.pt / pv.ptMax ? ' Sei migliorato.' : ''}` : ''}`;
   document.getElementById('r-diag').innerHTML = diagMap();
   document.getElementById('review').innerHTML = G.ans.map((a,i) => isOpenAns(a) ? `
     <div class="rv">
@@ -2530,7 +2583,7 @@ function showRes() {
   // salva sessione + aggiorna best (chiave versionata)
   const subj=G.testData.subject, id=G.testData.id, ver=G.testData.version||1;
   const kind = !G.testData.virtual ? 'test' : /^ripasso/.test(id) ? 'ripasso' : 'lampo';
-  saveSess({ subj, subjColor:G.subj?.subjectColor, testId:id, testTitle:G.testData.title, score:G.score, pct, ok, tot, version:ver, kind });
+  saveSess({ subj, subjColor:G.subj?.subjectColor, testId:id, testTitle:G.testData.title, score:G.score, pct, ok, tot, version:ver, kind, ...(G.learn ? {} : { pt, ptMax: tot * 2 }) });
   const prev=getBest(subj,id,ver);
   if (!prev || pct>prev) localStorage.setItem(lsKeyBest(subj,id,ver), pct);
 
@@ -2572,7 +2625,7 @@ function buildItem(completed) {
     pct:       Math.round(ok / (G.qs.filter(q => !isOpenQ(q)).length || 1) * 100),
     score:     G.score,
     seconds:   Math.round((Date.now() - (G.t0||Date.now())) / 1000),
-    answers:   G.ans.map(a => ({ q:txt(a.q), chosen:txt(a.chosen), correct:txt(a.correct), ok:!!a.ok }))
+    answers:   G.ans.map(a => ({ q:txt(a.q), chosen:txt(a.chosen) + (a.sug ? ' (con un suggerimento)' : ''), correct:txt(a.correct), ok:!!a.ok }))
   };
 }
 // Dopo ogni risposta: copia del tentativo in corso. Se l'app viene chiusa a metà,

@@ -22,6 +22,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 </style></head><body><main id="m"></main>
 <script src="../data/studia.js"></script>
 <script src="../data/allenati.js"></script>
+<script src="punti.js?v=1"></script>
 <script>
 /* le domande sono in ../data/allenati.js, le schede e i disegni in ../data/studia.js. Indirizzo: #a=argomento  &p=parte (0, 1, 2…)  &t=giorno.attività (dalla tabella)  &imp=1 parte dalle cose importanti */
 const H=new URLSearchParams(location.hash.slice(1)),QUALE=ALLENATI[H.get('a')]?H.get('a'):Object.keys(ALLENATI)[0],EX=ALLENATI_SCHEDE[QUALE],ARG=EX||STUDIA[QUALE],CASA=EX?EX.studia:'studia.html#a='+QUALE,E=ALLENATI[QUALE],P=ARG.parti,M=document.getElementById('m'),KEY='quizmaster:allenati:'+QUALE,TAB=/^\d+\.\d+$/.test(H.get('t')||'')?H.get('t'):'';
@@ -36,21 +37,28 @@ const testa=d=>`<div class="top"><button class="b" data-menu>‹ ${TAB?'Tabella'
 const scheda=(a,k)=>`<div class="br"><b>${card(a,k)[1]}</b><br>${card(a,k)[2]}</div>`;
 const mostra=h=>{M.innerHTML=h;scrollTo(0,0)};
 function menu(){if(TAB){location.href='tabella-di-lavoro.html#giorno='+TAB.split('.')[0];return}Q=[];mostra(`<div class="top"><a class="b" href="../index.html">‹ App</a></div><h1>Test a domande: ${ARG.nome}</h1><p>Disegni, parole che mancano, frasi da unire, risposte da scegliere. Se sbagli, riprovi subito.</p><p class="fa">Scegli una parte che hai già studiato:</p>${P.map((p,a)=>`<button class="r" data-parte="${a}"><span>${a+1}. ${p.n}</span><span class="dove">${S.f[a]?'fatta':'›'}</span></button>`).join('')}${IMP.length?'<button class="go" data-imp>Le cose più importanti: 10 domande</button>':''}<button class="go${IMP.length?' no':''}" data-tutto>Un po’ di tutto: 8 domande</button><a class="go no" href="${CASA}">Prima voglio studiare</a><p class="dove">Da: ${ARG.dove}</p>`)}
-function via(a){extra=0;parte=a;mm=new Map();n=0;const e=E[a];Q=[...TP(a).filter(t=>t!=='q').map(t=>({t,a,x:mix(e[t])})),...mix(e.q).map(x=>({t:'q',a,x}))];passo()}
+const giro=k=>Giro.inizia(S,save,k,S.f[k]);
+function via(a){giro(''+a);extra=0;parte=a;mm=new Map();n=0;const e=E[a];Q=[...TP(a).filter(t=>t!=='q').map(t=>({t,a,x:mix(e[t])})),...mix(e.q).map(x=>({t:'q',a,x}))];passo()}
 /* una domanda sola, con tre risposte prese dalla stessa parte */
 const sola=(t,a,x)=>t==='q'?{t,a,x}:{t,a,x,uno:1,op:mix([risp(t,x),...mix(E[a][t].filter(y=>risp(t,y)!==risp(t,x))).slice(0,2).map(y=>risp(t,y))])};
-function tutto(){parte=-1;mm=new Map();n=0;const T=['i','b','f','q'],pa=[];while(pa.length<8)pa.push(...mix(P.map((_,a)=>a)));const visti=new Set();Q=pa.slice(0,8).map((a,j)=>{const t=TP(a).includes(T[j%4])?T[j%4]:'q',x=mix(E[a][t]).find(y=>!visti.has(a+'.'+y[0]))||E[a][t][0];visti.add(a+'.'+x[0]);return sola(t,a,x)});Q=mix(Q);passo()}
+function tutto(){giro('tutto');parte=-1;mm=new Map();n=0;const T=['i','b','f','q'],pa=[];while(pa.length<8)pa.push(...mix(P.map((_,a)=>a)));const visti=new Set();Q=pa.slice(0,8).map((a,j)=>{const t=TP(a).includes(T[j%4])?T[j%4]:'q',x=mix(E[a][t]).find(y=>!visti.has(a+'.'+y[0]))||E[a][t][0];visti.add(a+'.'+x[0]);return sola(t,a,x)});Q=mix(Q);passo()}
 /* domande in più: di una parte sola, oppure solo quelle sulle schede importanti */
-function altre(a){parte=a;mm=new Map();n=0;Q=mix(E[a].p).map(x=>({t:'q',a,x}));extra=1;passo()}
-function importanti(){parte=-1;mm=new Map();n=0;Q=mix(IMP).slice(0,10).map(z=>({...z}));passo()}
+function altre(a){giro('altre'+a);parte=a;mm=new Map();n=0;Q=mix(E[a].p).map(x=>({t:'q',a,x}));extra=1;passo()}
+function importanti(){giro('imp');parte=-1;mm=new Map();n=0;Q=mix(IMP).slice(0,10).map(z=>({...z}));passo()}
+/* il suggerimento: la scheda di quella domanda, con la risposta nascosta */
+const copri=(t,r)=>{const e=String(r).replace(/<[^>]+>/g,'').trim();if(!e)return t;const re=new RegExp('(?<![\\p{L}\\d])'+e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\.$/,'')+'(?![\\p{L}\\d])','giu');return String(t).split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(re,'<b>…</b>')).join('')};
+function suggerisci(){const s=Q[n],x=s.fatti?s.x[att]:s.x,c=card(s.a,x[0]),r=risp(s.t,x),h=`<b>${copri(c[1],r)}</b><br>${copri(c[2],r)}`;s.su[s.fatti?att:0]=1;
+  document.getElementById('su').innerHTML=`<div class="sug" role="status"><b>💡 Suggerimento.</b> ${h.includes('<b>…</b>')?'Rileggi la scheda. I puntini nascondono la risposta.':'Rileggi la scheda, poi scegli.'}<div style="margin-top:6px">${h}</div></div>`}
+const punti=(s,k)=>{Giro.conta(2-(s.su[k]||0)-(s.er[k]||0));const g=document.querySelector('[data-impara]');if(g)g.remove()};
+const tastoSu=()=>{const d=document.getElementById('su'),s=Q[n];if(!d)return;if(s.fatti&&att<0)d.innerHTML='';else if(s.fatti&&s.su[att])suggerisci();else d.innerHTML=Giro.tasto()};
 const sbaglia=(t,a,x)=>{const k=a+'.'+x[0];if(!mm.has(k))mm.set(k,{t,a,x});prove++};
-function passo(){const s=Q[n];prove=0;att=0;if(!s)return fine();
-  const cima=testa(`Domanda ${n+1} di ${Q.length}`)+(parte<0?`<p class="dove">${P[s.a].n}</p>`:`<p class="dove">Parte ${s.a+1}: ${P[s.a].n}</p>`);
+function passo(){const s=Q[n];prove=0;att=0;if(!s)return fine();s.su={};s.er={};
+  const cima=testa(`Domanda ${n+1} di ${Q.length}`)+(parte<0?`<p class="dove">${P[s.a].n}</p>`:`<p class="dove">Parte ${s.a+1}: ${P[s.a].n}</p>`)+`<div id="gr">${Giro.riga()}</div>`;
   if(s.t==='q'||s.uno){const x=s.x,op=s.op||(s.op=mix(x.slice(2,5)));s.g=s.t==='q'?x[2]:risp(s.t,x);
     const dom=s.t==='q'?`<h2>${x[1]}</h2>`:s.t==='i'?`<h2>${COSA.i[0]}</h2><div class="di solo">${fig(s.a,x)}</div>`:s.t==='b'?`<h2>Quale parola manca?</h2><div class="br"><small class="dove">${card(s.a,x[0])[1]}</small><br>${x[1]}<span class="v">…</span>${x[3]}</div>`:`<h2>Come continua?</h2><div class="br">${x[1]} …</div>`;
-    return mostra(cima+dom+`<p class="fa">Tocca la risposta giusta.</p><div class="sc">${op.map((o,j)=>`<button data-op="${j}">${o}</button>`).join('')}</div><div id="dopo" role="status"></div>`)}
+    return mostra(cima+dom+`<p class="fa">Tocca la risposta giusta.</p><div class="sc">${op.map((o,j)=>`<button data-op="${j}">${o}</button>`).join('')}</div><div id="dopo" role="status"></div><div id="su">${Giro.tasto()}</div>`)}
   s.fatti=[];s.op=s.op||mix(s.x.map(y=>risp(s.t,y)));
-  mostra(cima+`<h2>${COSA[s.t][0]}</h2><p>${COSA[s.t][1]}</p><div id="li"${s.t==='i'?' class="gr"':''}></div><p class="ms" id="ms" role="status"></p><div id="pa" class="${s.t==='f'?'sc':'pa'}"></div><div id="dopo"></div><div id="gia"></div>`);lista()}
+  mostra(cima+`<h2>${COSA[s.t][0]}</h2><p>${COSA[s.t][1]}</p><div id="li"${s.t==='i'?' class="gr"':''}></div><p class="ms" id="ms" role="status"></p><div id="pa" class="${s.t==='f'?'sc':'pa'}"></div><div id="su"></div><div id="dopo"></div><div id="gia"></div>`);lista()}
 function lista(){const s=Q[n],t=s.t;
   const righe=s.x.map((x,j)=>{const ok=s.fatti.includes(j),on=j===att&&!ok,c=card(s.a,x[0]);
     const h=t==='i'?`<div class="di">${fig(s.a,x)}</div>${ok?`<b>✓ ${x[1]}</b>`:on?'?':'&nbsp;'}`:t==='b'?`<small>${c[1]}</small>${x[1]}${ok?`<b>${x[2]}</b>`:'<span class="v">&nbsp;</span>'}${x[3]}${ok?' ✓':''}`:`${x[1]} ${ok?`<b>${x[2]}</b> ✓`:'…'}`;
@@ -58,21 +66,22 @@ function lista(){const s=Q[n],t=s.t;
   /* le frasi da completare: una alla volta, le parole subito sotto, quelle già fatte in fondo */
   document.getElementById('li').innerHTML=(t==='b'?(att<0?[]:[`<p class="dove">Frase ${s.fatti.length+1} di ${s.x.length}</p>`,righe[att]]):righe).join('');
   document.getElementById('gia').innerHTML=t==='b'?s.fatti.map(j=>righe[j]).reverse().join(''):'';
-  document.getElementById('pa').innerHTML=s.op.filter(o=>!s.fatti.some(j=>risp(t,s.x[j])===o)).map(o=>`<button data-da="${s.op.indexOf(o)}">${o}</button>`).join('')}
+  document.getElementById('pa').innerHTML=s.op.filter(o=>!s.fatti.some(j=>risp(t,s.x[j])===o)).map(o=>`<button data-da="${s.op.indexOf(o)}">${o}</button>`).join('');tastoSu()}
 const avanti=()=>`<button class="go" data-avanti>${n+1<Q.length?'Avanti':'Ho finito'}</button>`;
 function tocca(o){const s=Q[n],x=s.x[att],ms=document.getElementById('ms');
-  if(risp(s.t,x)===o){s.fatti.push(att);prove=0;ms.textContent='Sì, è giusto.';const r=s.x.map((_,j)=>j).filter(j=>!s.fatti.includes(j));att=r.length?(r.find(j=>j>att)??r[0]):-1;lista();
+  if(risp(s.t,x)===o){punti(s,att);s.fatti.push(att);prove=0;ms.textContent='Sì, è giusto.';const r=s.x.map((_,j)=>j).filter(j=>!s.fatti.includes(j));att=r.length?(r.find(j=>j>att)??r[0]):-1;lista();
     if(att<0){ms.textContent='Tutto a posto.';const d=document.getElementById('dopo');d.innerHTML=avanti();d.firstChild.scrollIntoView({block:'nearest'})}else document.querySelector('.x.on').scrollIntoView({block:'nearest'})}
-  else{sbaglia(s.t,s.a,x);if(prove<2)ms.textContent='Non è questa. Riprova.';else ms.innerHTML='Non è questa. Leggi qui, poi riprova.'+`<span style="font-weight:400">${scheda(s.a,x[0])}</span>`}}
+  else{sbaglia(s.t,s.a,x);s.er[att]=(s.er[att]||0)+1;if(prove<2)ms.textContent='Non è questa. Riprova.';else ms.innerHTML='Non è questa. Leggi qui, poi riprova.'+`<span style="font-weight:400">${scheda(s.a,x[0])}</span>`}}
 function scegli(b){const s=Q[n],o=s.op[+b.dataset.op],d=document.getElementById('dopo');
-  if(o!==s.g){sbaglia(s.t,s.a,s.x);b.disabled=true;b.textContent='✗ '+o;d.innerHTML='<p class="ms">Non è questa. Riprova.</p>';return}
-  M.querySelectorAll('[data-op]').forEach(z=>z.disabled=true);b.classList.add('si');b.textContent='✓ '+o;d.innerHTML='<p class="ms">Sì, è giusto. Ecco la scheda:</p>'+scheda(s.a,s.x[0])+avanti();d.lastChild.scrollIntoView({block:'nearest'})}
-function fine(){if(parte>=0){S.f[parte]=1;save()}const m=[...mm.values()],sp=P[0].l;
-  mostra(testa('Fatto')+`<h1>Hai finito</h1>${m.length?`<p>Queste ti sono scappate la prima volta. Rileggile:</p>${m.map(z=>scheda(z.a,z.x[0])).join('')}<button class="go" data-ancora>Riprova solo queste</button>`:'<p>Hai risposto a tutto al primo colpo.</p>'}${parte>=0&&!extra&&E[parte].p?`<button class="go no" data-altre>Altre ${E[parte].p.length} domande su questa parte</button>`:''}${parte>=0?`<a class="go no" href="${CASA}${sp?'&sp=1':''}">${EX?'Riguarda la scheda':sp?'Riguarda la spiegazione':'Torna a Studia'}</a>`:''}${parte>=0&&P[parte+1]?`<button class="go no" data-parte="${parte+1}">Parte dopo: ${P[parte+1].n}</button>`:''}${TAB?`<a class="go${m.length?' no':''}" href="tabella-di-lavoro.html#fatto=${TAB}">Ho finito: torna alla tabella</a>`:'<button class="go no" data-menu>Per ora basta</button>'}`)}
+  if(o!==s.g){sbaglia(s.t,s.a,s.x);s.er[0]=(s.er[0]||0)+1;b.disabled=true;b.textContent='✗ '+o;d.innerHTML='<p class="ms">Non è questa. Riprova.</p>';return}
+  punti(s,0);document.getElementById('su').innerHTML='';M.querySelectorAll('[data-op]').forEach(z=>z.disabled=true);b.classList.add('si');b.textContent='✓ '+o;d.innerHTML='<p class="ms">Sì, è giusto. Ecco la scheda:</p>'+scheda(s.a,s.x[0])+avanti();d.lastChild.scrollIntoView({block:'nearest'})}
+function fine(){if(Giro.k){S.f[Giro.k]=1;save()}const m=[...mm.values()],sp=P[0].l;
+  mostra(testa('Fatto')+`<h1>Hai finito</h1>${Giro.fine()}${m.length?`<p>Queste ti sono scappate la prima volta. Rileggile:</p>${m.map(z=>scheda(z.a,z.x[0])).join('')}<button class="go" data-ancora>Riprova solo queste</button>`:'<p>Hai risposto a tutto al primo colpo.</p>'}${parte>=0&&!extra&&E[parte].p?`<button class="go no" data-altre>Altre ${E[parte].p.length} domande su questa parte</button>`:''}${parte>=0?`<a class="go no" href="${CASA}${sp?'&sp=1':''}">${EX?'Riguarda la scheda':sp?'Riguarda la spiegazione':'Torna a Studia'}</a>`:''}${parte>=0&&P[parte+1]?`<button class="go no" data-parte="${parte+1}">Parte dopo: ${P[parte+1].n}</button>`:''}${TAB?`<a class="go${m.length?' no':''}" href="tabella-di-lavoro.html#fatto=${TAB}">Ho finito: torna alla tabella</a>`:'<button class="go no" data-menu>Per ora basta</button>'}`)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if('menu'in d)menu();else if('parte'in d)via(+d.parte);else if('tutto'in d)tutto();else if('altre'in d)altre(parte);else if('imp'in d)importanti();
+  else if('sug'in d)suggerisci();else if('impara'in d){Giro.impara=true;document.getElementById('gr').innerHTML=Giro.riga();tastoSu()}
   else if('sel'in d){att=+d.sel;prove=0;document.getElementById('ms').textContent='';lista()}
   else if('da'in d)tocca(Q[n].op[+d.da]);else if('op'in d)scegli(b);else if('avanti'in d){n++;passo()}
-  else if('ancora'in d){const v=[...mm.values()];Q=mix(v.map(z=>sola(z.t,z.a,z.x)));mm=new Map();n=0;passo()}});
+  else if('ancora'in d){const v=[...mm.values()];Giro.inizia(S,save,'',0);Q=mix(v.map(z=>sola(z.t,z.a,z.x)));mm=new Map();n=0;passo()}});
 if(H.get('p')!==null&&E[+H.get('p')])via(+H.get('p'));else if(H.get('imp')&&IMP.length)importanti();else menu();
 </script></body></html>
